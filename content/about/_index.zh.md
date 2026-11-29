@@ -23,6 +23,7 @@ reaction = false
 - [即时通讯与社会化评估](/zh/posts/im-and-socialized-evaluation/)
 - [被缚的普罗米修斯](/zh/posts/prometheus-bound/)
 - [汉谟拉比法典](/zh/posts/hammurabi-code/)
+- [面向现代分层存储的 Caching 技术漫谈](/zh/posts/caching-for-modern-tiered-storage/)
 
 ## 联系
 
