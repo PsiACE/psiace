@@ -5,8 +5,74 @@
     <link rel="self" type="application/atom+xml" href="https://psiace.me/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://psiace.me"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-03-30T00:00:00+00:00</updated>
+    <updated>2026-06-28T00:00:00+00:00</updated>
     <id>https://psiace.me/atom.xml</id>
+    <entry xml:lang="en">
+        <title>The Land of Nowhere</title>
+        <published>2026-06-28T00:00:00+00:00</published>
+        <updated>2026-06-28T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://psiace.me/posts/land-of-nowhere/"/>
+        <id>https://psiace.me/posts/land-of-nowhere/</id>
+        
+        <content type="html" xml:base="https://psiace.me/posts/land-of-nowhere/">&lt;blockquote&gt;
+&lt;p&gt;&quot;Now you have this big tree and you&#x27;re distressed because it&#x27;s useless. Why don&#x27;t you plant it in the Land of Nowhere, in the broad and borderless wilds...&quot; — Zhuangzi, &lt;em&gt;Free and Easy Wandering&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Six months on, looking back at &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;bubbuild&#x2F;bub&quot;&gt;bub&lt;&#x2F;a&gt; and &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;tape.systems&quot;&gt;tape.systems&lt;&#x2F;a&gt;, I want to share a few thoughts on self-evolution and agent infrastructure.&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;h2 id=&quot;two-questions&quot;&gt;Two Questions&lt;a class=&quot;zola-anchor&quot; href=&quot;#two-questions&quot; aria-label=&quot;Anchor link for: two-questions&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;I&#x27;ve been meaning to write something for a while, hesitating to start, until two interesting questions came up recently:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Is Tape just a coined buzzword?&lt;&#x2F;li&gt;
+&lt;li&gt;Will bub add some form of self-evolution?&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;The first question is easy to answer. Any attempt to model a problem requires naming the right abstractions. Tape offers a simple, sturdy model that can express the main concepts people use for agent context: sessions, topics, memory, shared team context, and more. It may sound like a freshly coined term, yet it didn&#x27;t come out of thin air.&lt;&#x2F;p&gt;
+&lt;p&gt;In its design, Entry and View are standard terms; Anchor and Handoff come as a pair already seen in other agents (think of them as checkpoints and they make immediate sense). The name &quot;Tape&quot; itself simply reflects its shape: an append-only log that sits close to observability. Projects like &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;papercomputeco&#x2F;tapes&quot;&gt;papercomputeco&#x2F;tapes&lt;&#x2F;a&gt; and &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;ServiceNow&#x2F;TapeAgents&quot;&gt;ServiceNow&#x2F;TapeAgents&lt;&#x2F;a&gt; reached for the same word for similar reasons.&lt;&#x2F;p&gt;
+&lt;p&gt;The second question is trickier, because what does &quot;self-evolution&quot; even mean for an agent? As a coding agent, bub—like many similar systems—can inspect its own traces, strip out noise, spot recurring instruction patterns, and distill reusable prompts and logic into scheduled routines. Features framed as &quot;dreaming,&quot; &quot;distilling,&quot; or &quot;crystallizing&quot; take careful design to produce those aha moments; they turn passive dependence on human input into something that feels self-directed, and they certainly deliver emotional appeal.&lt;&#x2F;p&gt;
+&lt;p&gt;Still, I suspect &quot;self-evolution&quot; went off track the moment we started calling user preference logs &quot;memory.&quot; Consumer-facing products naturally want names with intuition and pull. If we&#x27;re genuinely talking about evolution, I&#x27;m much more interested in how to represent agent traces cleanly so they can improve the models themselves—&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;badlogic&#x2F;pi-share-hf&quot;&gt;badlogic&#x2F;pi-share-hf&lt;&#x2F;a&gt; is a good example. After all, Agent = Model + Harness; I&#x27;m just not working on the model side right now.&lt;&#x2F;p&gt;
+&lt;p&gt;That isn&#x27;t the whole story of the past few months, though.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;endless-sessions&quot;&gt;Endless Sessions&lt;a class=&quot;zola-anchor&quot; href=&quot;#endless-sessions&quot; aria-label=&quot;Anchor link for: endless-sessions&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;When I first talked about Tape, all I wanted was a way to describe an unbounded session. Managing a sprawling list of separate sessions is hard, and you constantly need to pull back fragments from earlier ones.&lt;&#x2F;p&gt;
+&lt;p&gt;At the time, I didn&#x27;t think &quot;memory&quot; was a good mechanism, for two reasons:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Most memory products back then were little more than LLM-generated user profiles, and calibrating those outputs is notoriously hard.&lt;&#x2F;li&gt;
+&lt;li&gt;If there is only one active session, building a whole extra layer just to carry preferences across products or sessions is probably over-engineering.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;Recording everything as a structured log felt like the natural choice, because execution traces and tool feedback matter just as much as the chat messages themselves. After sitting with it for a while, I came to view memory as an index built on top of raw records—providing summaries and helping recall underlying facts. That perspective drew from Wey&#x27;s &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;mem.nowledge.co&#x2F;&quot;&gt;Nowledge Mem&lt;&#x2F;a&gt; as well as my earlier work on GraphRAG. Over the months since, plenty of memory systems have drifted toward using traces as their foundation as well.&lt;&#x2F;p&gt;
+&lt;p&gt;Because context windows are finite, we added Anchor and Handoff to mark task boundaries and step cleanly into a fresh window. Good designs tend to converge: Xiaomi&#x27;s MiMo Code recently laid out a similar idea for &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;mimo.xiaomi.com&#x2F;zh&#x2F;blog&#x2F;mimo-code-long-horizon&quot;&gt;unbounded sessions&lt;&#x2F;a&gt;, alongside Codex keeping compaction reliable over the past few months. While all of these aim for state continuity across long-running tasks, Tape had slightly broader ambitions—I even wrote a few variants and bub plugins to build consistent observability views and export datasets.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;old-structures-that-still-hold&quot;&gt;Old Structures That Still Hold&lt;a class=&quot;zola-anchor&quot; href=&quot;#old-structures-that-still-hold&quot; aria-label=&quot;Anchor link for: old-structures-that-still-hold&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;Beyond supporting bub&#x27;s group-chat and long-running workflows, Tape picked up some interesting community use cases and feedback.&lt;&#x2F;p&gt;
+&lt;p&gt;In &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;blog.scnace.me&#x2F;post&#x2F;tapextopic&#x2F;&quot;&gt;tape x topic&lt;&#x2F;a&gt;, Topic acts as a domain abstraction built on top of Tape&#x27;s primitives to handle lifecycle management and topic threading, including long-lived topics that span across context windows. In &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;blog.scnace.me&#x2F;post&#x2F;tapexbee&#x2F;&quot;&gt;tape x bee&lt;&#x2F;a&gt;, Bee models jobs, cron schedules, and workflows as profiled topics—so DAGs, templates, async tasks, and execution results all land back on the same Tape structure.&lt;&#x2F;p&gt;
+&lt;p&gt;Tape isn&#x27;t an outlier here. A few months later, &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2605.21997&quot;&gt;The Log is the Agent&lt;&#x2F;a&gt; also used an append-only event log as the source of truth to build a working graph supporting replay, fork, and lineage tracing.&lt;&#x2F;p&gt;
+&lt;p&gt;Agents need a more unified space of facts to support diverse capabilities—not just chat transcripts, ad-hoc memory, and retrieval results. That is the older structure Tape validated, and it still holds up.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;new-infra&quot;&gt;New Infra&lt;a class=&quot;zola-anchor&quot; href=&quot;#new-infra&quot; aria-label=&quot;Anchor link for: new-infra&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;Right now, many teams are building tighter context and data loops for agents.&lt;&#x2F;p&gt;
+&lt;p&gt;Directions like &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;mem9.ai&#x2F;&quot;&gt;mem9&lt;&#x2F;a&gt; and &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;db9.ai&#x2F;&quot;&gt;db9&lt;&#x2F;a&gt; wrap memory, search, databases, files, vectors, state, and observability into systems tailored for agents. There is real value there, though to me they still feel like application-layer answers to how an agent reads data, manages context, and closes feedback loops.&lt;&#x2F;p&gt;
+&lt;p&gt;Debating whether agents should manage context on top of a filesystem or a database feels somewhat narrow as well. One side points out that models are trained heavily on CLI tools like &lt;code&gt;grep&lt;&#x2F;code&gt; and &lt;code&gt;ls&lt;&#x2F;code&gt;, so a filesystem abstraction feels natural; the other emphasizes everything databases already solve well—scale, multi-tenancy, permissions, indexing, transactions, and queries. Even if a filesystem interface ends up built on top of a database, the debate itself shows we are still reaching for containers from the old world to understand how agents relate to data.&lt;&#x2F;p&gt;
+&lt;p&gt;Still, as frostming put it when we talked about sessions earlier: a session is just a cheap, handy abstraction for isolating context—if it works well, why throw it away and make life harder for yourself? The same goes for filesystems and databases. They are practical tools, and there is no reason to discard them just for the sake of conceptual purity.&lt;&#x2F;p&gt;
+&lt;p&gt;Handy as they are, I still think we should pay closer attention to the primitives that keep showing up whenever agents interact with data, such as branch and checkpoint. They aren&#x27;t features tied to a single app. They describe how an agent&#x27;s actions exist over time: how they are recorded, restored, forked, merged, re-entered, and assembled into context, observability views, or training data.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;durablestreams.com&#x2F;&quot;&gt;Durable Streams&lt;&#x2F;a&gt;, which I came across recently, is another interesting take. It calls itself a data primitive for the agent loop. Like &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;tape.systems&#x2F;&quot;&gt;Tape&lt;&#x2F;a&gt;, it approaches agent execution from an infrastructure angle; the difference is that Durable Streams focuses more on streaming protocol and transport primitives, whereas Tape cares more about how facts are recorded, organized, and derived.&lt;&#x2F;p&gt;
+&lt;p&gt;I&#x27;m also interested in &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;zed.dev&#x2F;blog&#x2F;introducing-deltadb&quot;&gt;DeltaDB&lt;&#x2F;a&gt;. Zed describes it as capturing every operation between commits so code, conversations, and edits can be traced back to one another. That is close to something Xuanwo and I talked through when he was building Luban: using Tape for collaboration so both humans and agents can drop anchors to mark key moments while every action stays tracked, forming a complete trail of how a task evolved.&lt;&#x2F;p&gt;
+&lt;p&gt;So this new infra isn&#x27;t meant to replace topics or workflows.&lt;&#x2F;p&gt;
+&lt;p&gt;It acknowledges that those structures work, and keeps asking what primitives sit underneath them—not how to wrap a database for agents, but how an agent&#x27;s stream of facts should exist in the first place.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;closing&quot;&gt;Closing&lt;a class=&quot;zola-anchor&quot; href=&quot;#closing&quot; aria-label=&quot;Anchor link for: closing&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;Huizi complained that the great tree was useless; Zhuangzi suggested planting it in the Land of Nowhere, where at least it would be spared the axe.&lt;&#x2F;p&gt;
+&lt;p&gt;Maybe bub and tape are much the same: no rush to be trimmed into something &quot;useful&quot; by today&#x27;s measuring stick. Better to let them sit in open ground for a while. Thanks to everyone who talked through these questions with me along the way.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>The Code of Hammurabi</title>
         <published>2026-03-30T00:00:00+00:00</published>

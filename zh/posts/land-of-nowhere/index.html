@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  
+  
+    
+  
+  <meta name="description" content="半年之后再看 bub 与 tape.systems：从自进化、无尽会话到新一代 Agent Infra 的底层原语。">
+
+  <title>无何有之乡</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="https://psiace.me/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://psiace.me/img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://psiace.me/img/apple-touch-icon.png">
+  
+  <style>
+
+  /* light mode colors */
+  body {
+    --primary-color: #5871a2;
+    --primary-pale-color: #5871a233;
+    --primary-decoration-color: #5871a210;
+    --bg-color: #ffffff;
+    --text-color: #2f3030;
+    --text-pale-color: #767676;
+    --text-decoration-color: #a9a9a9;
+    --highlight-mark-color: #5f75b020;
+
+    --callout-note-color: #5871a2;
+    --callout-tip-color: #268556;
+    --callout-important-color: #885fc9;
+    --callout-warning-color: #ab6632;
+    --callout-caution-color: #c64e4e;
+  }
+
+  /* dark mode colors */
+  body.dark {
+    --primary-color: #6f8fd1;
+    --primary-pale-color: #6f8fd166;
+    --primary-decoration-color: #6f8fd112;
+    --bg-color: #1c1c1c;
+    --text-color: #c1c1c1;
+    --text-pale-color: #848484;
+    --text-decoration-color: #5f5f5f;
+    --highlight-mark-color: #8296cb3b;
+
+    --callout-note-color: #6f8fd1;
+    --callout-tip-color: #47976f;
+    --callout-important-color: #9776cd;
+    --callout-warning-color: #ad7a52;
+    --callout-caution-color: #d06161;
+  }
+
+  /* typography */
+  body {
+    --main-font: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --code-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    --homepage-max-width: 768px;
+    --main-max-width: 768px;
+    --avatar-size: 60px;
+    --font-size: 16px;
+    --line-height: 1.75;
+    --img-border-radius: 0px;
+    --detail-border-radius: 0px;
+    --dark-mode-img-brightness: 0.75;
+    --dark-mode-chart-brightness: 0.75;
+    --inline-code-border-radius: 2px;
+    --inline-code-bg-color: var(--primary-decoration-color);
+    --block-code-border-radius: 0px;
+    --block-code-border-color: var(--primary-color);
+    --detail-border-color: var(--primary-color);
+  }
+
+  /* language switch */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-pale-color);
+  }
+
+  .lang-switch__label {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 0.75rem;
+    color: var(--text-pale-color);
+  }
+
+  .lang-switch__current {
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--primary-decoration-color);
+    border: 1px solid transparent;
+    color: var(--text-color);
+    font-size: 0.8rem;
+    letter-spacing: 0.01em;
+  }
+
+  .dark .lang-switch__current {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-color);
+  }
+
+  .lang-switch__link {
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--text-decoration-color);
+    font-size: 0.8rem;
+    color: var(--text-pale-color);
+    text-decoration: none;
+    transition: border 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+
+  .lang-switch__link:hover,
+  .lang-switch__link:focus-visible {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: var(--primary-pale-color);
+    outline: none;
+  }
+
+  /* archive provenance note (only rendered when a page sets extra.source_note) */
+  #source-note {
+    margin: 0 0 1.5em;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-pale-color);
+  }
+
+  #source-note a {
+    color: var(--text-pale-color);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--text-decoration-color);
+  }
+
+  #source-note a:hover,
+  #source-note a:focus-visible {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+  }
+
+  #post-info .lang-switch {
+    margin-left: auto;
+    margin-top: 0;
+    gap: 0.3rem;
+  }
+
+  #post-info .lang-switch__label {
+    display: none;
+  }
+
+  .homepage .lang-switch {
+    margin-top: 1rem;
+  }
+</style>
+
+  <link rel="stylesheet" href="https://psiace.me/main.css">
+  
+
+<link id="hl" rel="stylesheet" type="text/css" href="/giallo-light.css" />
+
+
+
+  
+</head>
+
+<body class="post">
+  
+  <script>
+    const theme = sessionStorage.getItem('theme');
+    const match = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if ((theme && theme == 'dark') || (!theme && match)) {
+      document.body.classList.add('dark');
+      const hl = document.querySelector('link#hl');
+      if (hl) hl.href = 'https://psiace.me/giallo-dark.css';
+    }
+  </script>
+  
+  
+
+
+
+
+
+<div id="wrapper">
+  <div id="blank"></div>
+  <aside>
+    
+    
+    <nav>
+      <ul>
+        
+        <li>
+          <a class="h2" href="#liang-ge-wen-ti">两个问题</a>
+          
+        </li>
+        
+        <li>
+          <a class="h2" href="#wu-jin-de-chang-hui-hua">无尽的长会话</a>
+          
+        </li>
+        
+        <li>
+          <a class="h2" href="#jiu-de-jie-gou">旧的结构</a>
+          
+        </li>
+        
+        <li>
+          <a class="h2" href="#xin-de-infra">新的 Infra</a>
+          
+        </li>
+        
+        <li>
+          <a class="h2" href="#jie-yu">结语</a>
+          
+        </li>
+        
+      </ul>
+    </nav>
+    
+    
+    <button id="back-to-top" aria-label="back to top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+
+    </button>
+    
+  </aside>
+  <main>
+    
+
+  
+
+
+
+  
+
+<header>
+  <nav>
+    <a id="back-link" href="https:&#x2F;&#x2F;psiace.me&#x2F;zh&#x2F;&#x2F;posts">← 返回</a>
+  </nav>
+</header>
+
+
+    <div>
+      
+      
+      
+      
+      <div id="copy-cfg" style="display: none;" data-copy-icon="&lt;svg xmlns=&quot;http:&#x2F;&#x2F;www.w3.org&#x2F;2000&#x2F;svg&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z&quot; fill=&quot;currentColor&quot;&gt;&lt;&#x2F;path&gt;&lt;&#x2F;svg&gt;
+" data-check-icon="&lt;svg xmlns=&quot;http:&#x2F;&#x2F;www.w3.org&#x2F;2000&#x2F;svg&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M10.0007 15.1709L19.1931 5.97852L20.6073 7.39273L10.0007 17.9993L3.63672 11.6354L5.05093 10.2212L10.0007 15.1709Z&quot; fill=&quot;currentColor&quot;&gt;&lt;&#x2F;path&gt;&lt;&#x2F;svg&gt;
+"></div>
+      
+      <article class="prose">
+        <h1>无何有之乡</h1>
+        <div id="post-info">
+          <div id="date">
+            <span id="publish">Jun 28, 2026</span>
+            </div>
+
+          
+          <div id="tags">
+            <a class="instant" href="https://psiace.me/zh/tags/agent/"><span>#</span>agent</a><a class="instant" href="https://psiace.me/zh/tags/bub/"><span>#</span>bub</a><a class="instant" href="https://psiace.me/zh/tags/tape/"><span>#</span>tape</a><a class="instant" href="https://psiace.me/zh/tags/context/"><span>#</span>context</a><a class="instant" href="https://psiace.me/zh/tags/infra/"><span>#</span>infra</a><a class="instant" href="https://psiace.me/zh/tags/architecture/"><span>#</span>architecture</a>
+          </div>
+          
+
+          
+          
+          
+
+
+
+  
+
+
+
+  
+
+
+
+
+  
+    
+    
+    
+      
+    
+    
+    
+  
+
+  
+
+
+  <div class="lang-switch" role="navigation" aria-label="语言">
+    <span class="lang-switch__label">语言:</span>
+    <span class="lang-switch__current">中文</span>
+    <a class="lang-switch__link" href="https://psiace.me/posts/land-of-nowhere/">English</a> 
+  </div>
+
+
+        </div>
+
+        
+        
+
+        
+
+        <blockquote>
+<p>今子有大树，患其无用，何不树之于无何有之乡，广莫之野…… ——《庄子·逍遥游》</p>
+<p>半年之后再回头看 <a rel="nofollow noreferrer external" href="https://github.com/bubbuild/bub">bub</a> 和 <a rel="nofollow noreferrer external" href="https://tape.systems">tape.systems</a>，想聊聊我对自进化和 Agent Infra 这些话题的一些看法。</p>
+</blockquote>
+<h2 id="liang-ge-wen-ti">两个问题<a class="zola-anchor" href="#liang-ge-wen-ti" aria-label="Anchor link for: liang-ge-wen-ti" style="visibility: hidden;"></a>
+</h2>
+<p>前些日子就已经想写些内容了，一直犹豫着没有起笔，但最近刚好有两个问题我觉得很有意思：</p>
+<ul>
+<li>问题一：tape 是不是只是生造的概念</li>
+<li>问题二：bub 会考虑实现一些自进化的能力吗</li>
+</ul>
+<p>第一个问题很好解释。在表征问题的过程中，必然要引入恰当的抽象和概念。Tape 提供了一个简单健壮的抽象模型，可以用来表达 Agent 上下文里常见的主要概念：会话、主题、记忆、上下文共享（Team）等等。尽管看起来像是一个生造的词条，但并非无根之木、无源之水。</p>
+<p>在设计上，Entry 和 View 都是相当通用的表达，Anchor 和 Handoff 是一组成对出现的概念，在其他 Agent 中也有采用，转述成 Checkpoint 就很好理解。至于 Tape 自身的命名，则和它的形式有关——作为可观测性的近似产物，采用追加记录的方式处理输入，像 <a rel="nofollow noreferrer external" href="https://github.com/papercomputeco/tapes">papercomputeco/tapes</a> 和 <a rel="nofollow noreferrer external" href="https://github.com/ServiceNow/TapeAgents">ServiceNow/TapeAgents</a> 也同样用了 tape 这个词。</p>
+<p>第二个问题反而让我有些困扰，毕竟该如何定义 Agent 的自进化呢？作为一个能够写程序的 coding agent，bub 以及类似的其他造物，都可以分析自己的运行轨迹，删去干扰记录，找出指令遵循的模式，再把可复用的提示词和执行逻辑沉淀成定时任务。做梦、蒸馏、结晶这些容易带来 aha moment 的功能确实需要精心设计，它们把原本被动依赖人输入的过程，包装成看起来颇具主观能动性的结果，也能提供不少情绪价值。</p>
+<p>但我想，“自进化”大概是从我们把用户行为偏好称作“记忆”开始偏离轨道的——毕竟面向一般用户，总需要一个更有感知和号召力的名字。如果真的要讨论进化，我反而更关心怎样更有效地把这些 Agent Trace 表征出来，用来改进模型本身，<a rel="nofollow noreferrer external" href="https://github.com/badlogic/pi-share-hf">badlogic/pi-share-hf</a> 就是一个很好的例子。毕竟 Agent = Model + Harness，只是当下我并不在局中。</p>
+<p>但这不是这几个月的全部。</p>
+<h2 id="wu-jin-de-chang-hui-hua">无尽的长会话<a class="zola-anchor" href="#wu-jin-de-chang-hui-hua" aria-label="Anchor link for: wu-jin-de-chang-hui-hua" style="visibility: hidden;"></a>
+</h2>
+<p>最开始试图讨论 Tape 的时候，只是为了描述一个无限长的会话，原因很简单：管理大量会话列表本身就是件很困难的事，而且你经常需要召回其中的部分片段。</p>
+<p>彼时的我并不认为记忆是一个好机制，有两个原因：</p>
+<ul>
+<li>当时市面上大多数记忆产品，只是大模型加持下的用户画像，生成产物的校准是个已知难题。</li>
+<li>倘若只有一个有效会话，为了解决跨产品或跨会话偏好积累而引入的系统，很可能是过度设计的。</li>
+</ul>
+<p>以结构化日志的形式记录是一个自然的决定，因为除了会话本身，执行过程和反馈同样重要。后来花了一些时间整理，我把记忆看作建在原始记录之上的一层索引，用来提供摘要、辅助召回相关事实；这中间既有思为 <a rel="nofollow noreferrer external" href="https://mem.nowledge.co/">Nowledge Mem</a> 的启发，也带着过去做 GraphRAG 留下来的经验。之后的几个月里，也陆续看到各种记忆产品在技术探索和现实约束的牵引下，走向了以 Trace 为地基的方案。</p>
+<p>由于模型上下文窗口有限，为了标记任务和状态、适时切换到新的上下文窗口，我们引入了 Anchor 和 Handoff。好的设计往往心有灵犀，小米新发布的 MiMo Code 中也提出了<a rel="nofollow noreferrer external" href="https://mimo.xiaomi.com/zh/blog/mimo-code-long-horizon">“无界会话”的构想</a>，当然，这也和几个月来 Codex 的 compact 能力持续在线脱不开关系。尽管都指向超长程任务的状态连续，但 Tape 的野心要更大一些——我甚至写过几个不同的变体和 bub 插件，用来构造一致的可观测性视图和导出数据集。</p>
+<h2 id="jiu-de-jie-gou">旧的结构<a class="zola-anchor" href="#jiu-de-jie-gou" aria-label="Anchor link for: jiu-de-jie-gou" style="visibility: hidden;"></a>
+</h2>
+<p>Tape 除了服务于 bub 的多人群聊和长期运行需求之外，也从社区中收获了一些案例和反馈。</p>
+<p>在 <a rel="nofollow noreferrer external" href="https://blog.scnace.me/post/tapextopic/">tape x topic</a> 里，Topic 作为业务抽象，在 Tape 的几个原语上构建了一整套生命周期管理方案来支持 Topic Threading，包括跨越上下文的超长主题处理。<a rel="nofollow noreferrer external" href="https://blog.scnace.me/post/tapexbee/">tape x bee</a> 里，Bee 充分利用现有的基础设施，把 Job、Cron、Workflow 表达成一种带 profile 的 Topic。DAG、模板、异步任务和执行结果，最后仍然可以落回同一套 Tape 结构里。</p>
+<p>Tape 的设计也并非孤例，稍晚几个月的 <a rel="nofollow noreferrer external" href="https://arxiv.org/abs/2605.21997">The Log is the Agent</a> 同样用 append-only event log 作为 source of truth，在其上构建 working graph，并支持 replay、fork 和 lineage tracing。</p>
+<p>Agent 需要一个更统一的事实表达空间来承载多样化能力，而不仅仅是聊天记录、memory 和召回的结果。这是 Tape 验证过的旧结构，它仍然有效。</p>
+<h2 id="xin-de-infra">新的 Infra<a class="zola-anchor" href="#xin-de-infra" aria-label="Anchor link for: xin-de-infra" style="visibility: hidden;"></a>
+</h2>
+<p>现在很多人都在为 Agent 构建更精巧的上下文和数据闭环。</p>
+<p>比如 <a rel="nofollow noreferrer external" href="https://mem9.ai/">mem9</a>、<a rel="nofollow noreferrer external" href="https://db9.ai/">db9</a> 之类的方向，尝试把记忆、检索、数据库、文件、向量、状态和可观测性包装成更适合 Agent 使用的系统。它们当然有价值，但在我看来仍然更像是在应用层回答问题：如何让 Agent 更好地读写数据、管理上下文、形成反馈闭环。</p>
+<p>而讨论 Agent 究竟该基于文件系统还是 Database 来管理上下文，也多少显得片面。前者觉得模型训练决定了 Agent 更常跑 <code>grep</code>、<code>ls</code> 这类操作，所以应该给它更自然的 FS 抽象；后者则强调 DB 在 scale、多租户、权限、索引、事务和查询上的成熟积累。即便 FS 抽象最后可能还是建在 DB 之上，这个分歧也说明，我们还在借用旧世界的容器来理解 Agent 和数据的关系。</p>
+<p>不过，就像之前和 frostming 讨论时他说的那样：其实 session 只是我们对上下文隔离的一个便宜又好用的抽象而已，既然它好用，为什么不要，平白给自己加大难度呢？文件系统和 Database 其实同理。它们本来就是顺手的工具，没必要为了追求某种纯粹而硬把它扔掉。</p>
+<p>但顺手归顺手，我还是觉得应当把更多注意力放在 Agent 和数据交互时反复出现的原语上，比如 branch 和 checkpoint。它们不是某个具体应用里的功能点，而是在描述 Agent 的行动如何在时间中存在：如何被记录，如何恢复，如何分叉，如何合流，如何重新进入，如何被构造成不同目的下的上下文、观测视图和训练数据。</p>
+<p>最近看到的 <a rel="nofollow noreferrer external" href="https://durablestreams.com/">Durable Streams</a> 也是一种有意思的尝试。它把自己称为 agent loop 的 data primitive。它和 <a rel="nofollow noreferrer external" href="https://tape.systems/">Tape</a> 相同的地方在于，都试图站在 infra 视角下重新理解 Agent 的运行过程；不同的是，Durable Streams 更偏向流的协议和传输原语，而 Tape 更关心事实如何被记录、组织和派生。</p>
+<p>我对 <a rel="nofollow noreferrer external" href="https://zed.dev/blog/introducing-deltadb">DeltaDB</a> 也很感兴趣。Zed 说 DeltaDB 记录的是 commit 之间的 every operation，让代码、对话和变化过程可以互相追溯。这和我在漩涡构建 Luban 时和他讨论过的形态很接近：如果要利用 Tape 表达协作，可以由人和 Agent 都在上面通过锚点标记关键信息，而所有操作都被跟踪下来，从而形成对任务变更的完整线索。</p>
+<p>所以新的 Infra 不是替代旧的 Topic 或 Workflow。</p>
+<p>它是在承认这些结构仍然有效的基础上，继续往下追问：支撑它们的原语是什么。不是把数据库包装得更适合 Agent 使用，而是重新思考 Agent 的事实流应该如何存在。</p>
+<h2 id="jie-yu">结语<a class="zola-anchor" href="#jie-yu" aria-label="Anchor link for: jie-yu" style="visibility: hidden;"></a>
+</h2>
+<p>惠子嫌大树无用，庄子说不如种在无何有之乡，反倒免受斤斧之苦。</p>
+<p>bub 和 tape 大概也是如此，不必急着按当下的尺度裁成什么有用之材，先放在空旷处就好。谢谢这段时间一起聊过这些问题的朋友们。</p>
+
+      </article>
+
+      
+      
+
+      
+      
+      <div class="giscus"></div>
+      
+
+
+  
+    
+  
+
+
+  
+
+
+
+
+
+
+
+
+  
+    
+    
+  
+
+
+<script
+  src="https://giscus.app/client.js"
+  data-repo="PsiACE/psiace"
+  data-repo-id="R_kgDOKYGbpA"
+  data-category="General"
+  data-category-id="DIC_kwDOKYGbpM4CZxPW"
+  data-mapping="specific"
+  
+    data-term="land-of-nowhere"
+  
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="https://psiace.me/giscus_light.css"
+  data-lang="zh-CN"
+  data-loading="lazy"
+  crossorigin="anonymous"
+  async
+></script>
+
+      
+    </div>
+
+    
+
+
+<footer>
+  <div class="left">
+    <div class="copyright">
+      © 2025 Chojan Shang
+      
+      <span>|</span>
+      Built with <a href="https://www.getzola.org" rel="noreferrer" target="_blank">zola</a> and <a href="https://github.com/isunjn/serene" rel="noreferrer" target="_blank">serene</a>
+      
+    </div>
+  </div>
+
+  <div class="right">
+    
+    
+      
+    
+    
+    <a id="rss-btn" href="https://psiace.me/posts/atom.xml">RSS</a>
+    
+    
+
+    
+    
+    
+    <button id="theme-toggle" aria-label="theme switch">
+      <span class="moon-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7ZM4 12C4 16.4183 7.58172 20 12 20C15.0583 20 17.7158 18.2839 19.062 15.7621C18.3945 15.9187 17.7035 16 17 16C12.0294 16 8 11.9706 8 7C8 6.29648 8.08133 5.60547 8.2379 4.938C5.71611 6.28423 4 8.9417 4 12Z" fill="currentColor"></path></svg>
+</span>
+      <span class="sun-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z" fill="currentColor"></path></svg>
+</span>
+    </button>
+    
+  </div>
+</footer>
+
+
+
+
+<dialog id="rss-mask">
+  <div>
+    <a href="https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;atom.xml">https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;atom.xml</a>
+    
+    
+    <button autofocus aria-label="copy" data-link="https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;atom.xml" data-copy-icon="&lt;svg xmlns=&quot;http:&#x2F;&#x2F;www.w3.org&#x2F;2000&#x2F;svg&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z&quot; fill=&quot;currentColor&quot;&gt;&lt;&#x2F;path&gt;&lt;&#x2F;svg&gt;
+" data-check-icon="&lt;svg xmlns=&quot;http:&#x2F;&#x2F;www.w3.org&#x2F;2000&#x2F;svg&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;18&quot; height=&quot;18&quot;&gt;&lt;path d=&quot;M10.0007 15.1709L19.1931 5.97852L20.6073 7.39273L10.0007 17.9993L3.63672 11.6354L5.05093 10.2212L10.0007 15.1709Z&quot; fill=&quot;currentColor&quot;&gt;&lt;&#x2F;path&gt;&lt;&#x2F;svg&gt;
+" >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M6.9998 6V3C6.9998 2.44772 7.44752 2 7.9998 2H19.9998C20.5521 2 20.9998 2.44772 20.9998 3V17C20.9998 17.5523 20.5521 18 19.9998 18H16.9998V20.9991C16.9998 21.5519 16.5499 22 15.993 22H4.00666C3.45059 22 3 21.5554 3 20.9991L3.0026 7.00087C3.0027 6.44811 3.45264 6 4.00942 6H6.9998ZM5.00242 8L5.00019 20H14.9998V8H5.00242ZM8.9998 6H16.9998V16H18.9998V4H8.9998V6Z" fill="currentColor"></path></svg>
+
+    </button>
+  </div>
+</dialog>
+
+
+
+  </main>
+</div>
+
+  
+<script src="/js/lightense.min.js"></script>
+
+
+  <script src="https://psiace.me/js/main.js"></script>
+</body>
+
+</html>
