@@ -284,6 +284,8 @@
 
 
   
+
+  
     
     
     
@@ -291,8 +293,6 @@
     
     
     
-  
-
   
 
 
@@ -310,12 +310,12 @@
 
         
 
-        <p>This post demonstrates a straightforward approach to using VLMs for parsing unstructured data from images. While simple, this method can be easily extended to handle more complex scenarios, such as extracting information from PDFs. If you want, you can built a more complex parser as <a rel="nofollow noreferrer external" href="https://www.llamaindex.ai/llamaparse">llamaparse</a> with more steps, like OCR, table parsing, etc.</p>
+        <p>This post demonstrates a straightforward approach to using VLMs for parsing unstructured data from images. While simple, this method can easily be extended to handle more complex scenarios, such as extracting information from PDFs. If you want, you can build a more complete parser like <a rel="nofollow noreferrer external" href="https://www.llamaindex.ai/llamaparse">llamaparse</a> with extra stages such as OCR and table parsing.</p>
 <p>Let's consider a common scenario: you have a collection of images and need to extract text from them. Or perhaps you want to generate descriptions from pictures to enable full-text search capabilities. It's time to hire a VLM (Visual Language Models or MultiModal Models) to work for you.</p>
 <p>Since I work extensively with <a rel="nofollow noreferrer external" href="https://github.com/run-llama/llama_index">llama_index</a>, I'll be using it in the examples. However, the core concepts remain the same, and you can adapt them to work with any tools or clients of your choice.</p>
 <h2 id="show-me-the-code">Show Me The Code<a class="zola-anchor" href="#show-me-the-code" aria-label="Anchor link for: show-me-the-code" style="visibility: hidden;"></a>
 </h2>
-<p>At first, we need to define a prompt for the VLM to follow, to help it understand what we need.</p>
+<p>First, we define a prompt so the VLM knows what we want extracted.</p>
 <pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-constant">BASIC_PROMPT</span><span class="z-keyword"> =</span><span class="z-punctuation z-definition z-string"> &quot;&quot;&quot;</span></span>
 <span class="giallo-l"><span class="z-string">        Please analyze this image comprehensively and provide the following information:</span></span>
 <span class="giallo-l"></span>
@@ -387,7 +387,7 @@
 <span class="giallo-l"><span class="z-variable">            image_documents</span><span class="z-keyword">=</span><span>[</span><span>image_doc</span><span>]</span></span>
 <span class="giallo-l"><span>        )</span></span>
 <span class="giallo-l"><span class="z-keyword">        return</span><span class="z-support"> str</span><span>(</span><span>response</span><span>)</span></span></code></pre>
-<p>The core is, we convert the image to base64 encoding, and then pass it to the VLM.</p>
+<p>The core idea is simple: encode the image as base64 and pass it directly to the VLM.</p>
 <h2 id="taking-it-for-a-spin">Taking It for a Spin<a class="zola-anchor" href="#taking-it-for-a-spin" aria-label="Anchor link for: taking-it-for-a-spin" style="visibility: hidden;"></a>
 </h2>
 <p>Here's how to use our shiny new parser:</p>

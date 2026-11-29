@@ -334,9 +334,9 @@
 <p>Rust 目前有一个自己设计符号修饰方案，<a rel="nofollow noreferrer external" href="https://github.com/rust-lang/rfcs/pull/2603">rust-lang/rfcs#2603</a>，通过启用这一方案，在有重复组件的情况下，会生成更小的符号。</p>
 <p>要想启用这一特性，同样有两种方法：</p>
 <p><strong>RUSTFLAGS</strong></p>
-<p>在目前最新的 Rust nightly 中，可以使用 <code>-C symbol-manging-version=v0</code> 这个 RUSTFLAG ，相对旧一点的版本可能需要使用 <code>-Z symbol-manging-version=v0</code> 。</p>
+<p>在目前最新的 Rust nightly 中，可以使用 <code>-C symbol-mangling-version=v0</code> 这个 RUSTFLAG ，相对旧一点的版本可能需要使用 <code>-Z symbol-mangling-version=v0</code> 。</p>
 <blockquote>
-<p>RUSTFLAGS="-C symbol-manging-version=v0" cargo <cargo-options-if-any></p>
+<p>RUSTFLAGS="-C symbol-mangling-version=v0" cargo <cargo-options-if-any></p>
 </blockquote>
 <p><strong>编辑 .cargo/config.toml</strong></p>
 <p>添加下面的内容即可，如果报错，请试试 <code>-Z</code>：</p>

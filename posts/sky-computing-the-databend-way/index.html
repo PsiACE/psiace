@@ -303,8 +303,6 @@
 
 
   
-
-  
     
     
     
@@ -312,6 +310,8 @@
     
     
     
+  
+
   
 
 
@@ -342,7 +342,7 @@
 </h2>
 <p>The beginning of the <a rel="nofollow noreferrer external" href="https://baike.baidu.com/item/%E4%BA%91%E8%AE%A1%E7%AE%97/9969353">cloud computing</a> era can be traced back to 2006, when <a rel="nofollow noreferrer external" href="https://aws.amazon.com/">AWS</a> began to offer S3 and EC2 services. In 2013, the concept of cloud native had just been proposed, and there was not even a complete vision for it yet. By 2015, when <a rel="nofollow noreferrer external" href="https://www.cncf.io/">CNCF</a> was founded, this concept became more and more popular over the next five years and became a topic that technologists could not avoid.</p>
 <blockquote>
-<p>According to CNCF's definition of cloud native: cloud-native technologies empower organizations to build and run scalable applications in modern, dynamic environments such as public, private, and hybrid clouds. Typical examples include: containers, service meshes, microservices, immutable infrastructure, and declarative APIs .</p>
+<p>According to CNCF's definition of cloud native: cloud-native technologies empower organizations to build and run scalable applications in modern, dynamic environments such as public, private, and hybrid clouds. Typical examples include: containers, service meshes, microservices, immutable infrastructure, and declarative APIs.</p>
 </blockquote>
 <p><img src="https://psiace.me/posts/sky-computing-the-databend-way/images/figure-01.gif" alt="Animated &quot;Cloud Native&quot; illustration (originally a GIF), showing two white cloud outlines on a blue field" /></p>
 <p>However, whether public cloud or private cloud, whether cloud computing or cloud service, there already exist far too many different types of "clouds" in the sky. Each "cloud" has its own unique API and ecosystem, they lack interoperability with each other, and there are very few places where they can be compatible. Clouds have become de facto islands. These islands are not only the separation between public clouds and private clouds, but also include the separation between different public clouds, between different private clouds, and between public clouds and private clouds. This island phenomenon not only brings users a lot of trouble, but also limits the development of cloud computing.</p>
@@ -356,14 +356,14 @@
 <p>Databend can satisfy users' needs to freely access data and query it across different clouds without worrying about compatibility and migration costs. At the same time, Databend can also provide more efficient, more secure, and more reliable computing services, thereby satisfying users' growing demands for cloud computing. From this perspective, Databend has already initially formed a sky computing solution. So, for Databend, where exactly does the key to crossing clouds lie?</p>
 <p><img src="https://psiace.me/posts/sky-computing-the-databend-way/images/figure-03.png" alt="Databend Cloud architecture: cloud services, computing services, storage services and multi-cloud access" />
 <em>(The figure above shows the architecture of Databend Cloud)</em></p>
-<p>Databend adopts a storage-compute separation architecture and makes design decisions entirely oriented toward cloud object storage. Thanks to the separation of storage and compute, and the separation of storage and state, Databend can achieve fine-grained control over resources, easily deploy and scale Query and Meta nodes , and support a variety of different computing scenarios and storage scenarios without having to consider cross-cloud data management and movement.</p>
+<p>Databend adopts a storage-compute separation architecture and makes design decisions entirely oriented toward cloud object storage. Thanks to the separation of storage and compute, and the separation of storage and state, Databend can achieve fine-grained control over resources, easily deploy and scale Query and Meta nodes, and support a variety of different computing scenarios and storage scenarios without having to consider cross-cloud data management and movement.</p>
 <p>Query nodes and Meta nodes are themselves lightweight services, and have no strict dependencies on the deployment environment. But the storage and access management of data is a different matter: we need to consider the API compatibility between different cloud services, and how to interact with the security mechanisms of the cloud services themselves so as to provide a more secure access control mechanism. For Databend, the key to crossing clouds — or to realizing sky computing — lies in the management and access of data.</p>
 <p><img src="https://psiace.me/posts/sky-computing-the-databend-way/images/figure-04.png" alt="Side-by-side diagram: on the left each application connects directly to several storage services; on the right OpenDAL fronts them all" />
-<em>（OpenDAL can turn the data access problem from M\N into M+N）</em></p>
+<em>(OpenDAL can turn the data access problem from M\N into M+N)</em></p>
 <p>To solve this problem, Databend abstracts a unified data access layer (OpenDAL, now an incubating project under the Apache Software Foundation), thereby shielding the API compatibility issues between different cloud services. In the following sections, we will observe Databend's painless data access experience from different perspectives, and experience the charm of truly fully cloud-native sky computing.</p>
 <h3 id="data-storage">Data storage<a class="zola-anchor" href="#data-storage" aria-label="Anchor link for: data-storage" style="visibility: hidden;"></a>
 </h3>
-<p>The details of Databend's storage backend are hidden behind simple configuration; by modifying the configuration file you can easily switch between a dozen or so storage services. For example, if you want to use AWS S3, you only need to specify the type as <code>s3</code> , and Databend will automatically try to authenticate using IAM. If you want to use other S3-compatible object storage services, you can also adjust settings such as <code>endpoint_url</code> .</p>
+<p>The details of Databend's storage backend are hidden behind simple configuration; by modifying the configuration file you can easily switch between a dozen or so storage services. For example, if you want to use AWS S3, you only need to specify the type as <code>s3</code>, and Databend will automatically try to authenticate using IAM. If you want to use other S3-compatible object storage services, you can also adjust settings such as <code>endpoint_url</code>.</p>
 <pre class="giallo z-code"><code data-lang="toml"><span class="giallo-l"><span>[</span><span class="z-entity z-name">storage</span><span>]</span></span>
 <span class="giallo-l"><span class="z-variable z-other">type</span><span> =</span><span class="z-punctuation z-definition z-string"> &quot;</span><span class="z-string">s3</span><span class="z-punctuation z-definition z-string">&quot;</span></span>
 <span class="giallo-l"></span>
@@ -390,14 +390,14 @@ This means Databend can make full use of the APIs provided by various vendors to
 <span class="giallo-l"><span>        ACCOUNT_KEY </span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string"> &#39;</span><span class="z-string">&lt;account_key&gt;</span><span class="z-punctuation z-definition z-string">&#39;</span></span>
 <span class="giallo-l"><span>    )</span></span>
 <span class="giallo-l"><span class="z-keyword">    FILE_FORMAT</span><span class="z-keyword"> =</span><span> (</span><span class="z-keyword">type</span><span class="z-keyword"> =</span><span> CSV);</span></span></code></pre>
-<p>Of course, it is not only Azure Blob : the other cloud object storage services supported by Databend, IPFS, and files accessible via HTTPS can all serve as External locations and be loaded through the <code>COPY INTO</code> statement.</p>
+<p>Of course, it is not only Azure Blob: the other cloud object storage services supported by Databend, IPFS, and files accessible via HTTPS can all serve as External locations and be loaded through the <code>COPY INTO</code> statement.</p>
 <blockquote>
 <p>Databend's <code>COPY INTO</code> statement also supports basic transformation services, which can lighten the burden of ETL work.</p>
 </blockquote>
-<h4 id="stage-data-staging-area">Stage , data staging area<a class="zola-anchor" href="#stage-data-staging-area" aria-label="Anchor link for: stage-data-staging-area" style="visibility: hidden;"></a>
+<h4 id="stage-data-staging-area">Stage, data staging area<a class="zola-anchor" href="#stage-data-staging-area" aria-label="Anchor link for: stage-data-staging-area" style="visibility: hidden;"></a>
 </h4>
-<p>Just now we mentioned External locations ; in fact, the data files to be loaded into Databend can also be staged in a Stage . Databend likewise supports Internal stage and Named external stage .</p>
-<p>Data files can be uploaded to an Internal Stage via the <code>PUT_INTO_STAGE API</code> , and Databend hands them to the currently configured storage backend for unified management. A Named external stage , on the other hand, can be used to mount buckets from the various storage services supported by Databend .</p>
+<p>Just now we mentioned External locations; in fact, the data files to be loaded into Databend can also be staged in a Stage. Databend likewise supports Internal stage and Named external stage.</p>
+<p>Data files can be uploaded to an Internal Stage via the <code>PUT_INTO_STAGE API</code>, and Databend hands them to the currently configured storage backend for unified management. A Named external stage, on the other hand, can be used to mount buckets from the various storage services supported by Databend.</p>
 <p>The example below shows how to create a Stage named whdfs in Databend, importing data files from the data-files directory in HDFS into Databend through the WebHDFS protocol.</p>
 <pre class="giallo z-code"><code data-lang="sql"><span class="giallo-l"><span>bendsql</span><span class="z-keyword">&gt;</span><span class="z-keyword"> CREATE</span><span> STAGE </span><span class="z-keyword">IF</span><span class="z-keyword"> NOT</span><span class="z-keyword"> EXISTS</span><span> whdfs </span><span class="z-keyword">URL</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string">&#39;</span><span class="z-string">webhdfs://127.0.0.1:9870/data-files/</span><span class="z-punctuation z-definition z-string">&#39;</span><span class="z-keyword"> CONNECTION</span><span class="z-keyword">=</span><span>(HTTPS</span><span class="z-keyword">=</span><span class="z-punctuation z-definition z-string">&#39;</span><span class="z-string">false</span><span class="z-punctuation z-definition z-string">&#39;</span><span>);</span></span>
 <span class="giallo-l"><span>Query OK, </span><span class="z-constant">0</span><span class="z-keyword"> rows</span><span> affected (</span><span class="z-constant">0</span><span>.</span><span class="z-constant">01</span><span> sec)</span></span>
@@ -410,13 +410,13 @@ This means Databend can make full use of the APIs provided by various vendors to
 <h4 id="catalog-data-mounting">Catalog, data mounting<a class="zola-anchor" href="#catalog-data-mounting" aria-label="Anchor link for: catalog-data-mounting" style="visibility: hidden;"></a>
 </h4>
 <p>Loading data placed in object storage has been solved, but there is another question worth thinking about: what if the data is originally managed by another data analysis system?</p>
-<p>Databend provides support for multiple source data catalogs (Multiple Catalog), allowing you to mount external data catalogs such as Hive and Iceberg .</p>
+<p>Databend provides support for multiple source data catalogs (Multiple Catalog), allowing you to mount external data catalogs such as Hive and Iceberg.</p>
 <p>The example below shows how to mount a Hive data catalog using the configuration file.</p>
 <pre class="giallo z-code"><code data-lang="toml"><span class="giallo-l"><span>[</span><span class="z-entity z-name">catalogs</span><span>.</span><span class="z-entity z-name">hive</span><span>]</span></span>
 <span class="giallo-l"><span class="z-variable z-other">type</span><span> =</span><span class="z-punctuation z-definition z-string"> &quot;</span><span class="z-string">hive</span><span class="z-punctuation z-definition z-string">&quot;</span></span>
 <span class="giallo-l"><span class="z-punctuation z-definition z-comment">#</span><span class="z-comment"> hive metastore address, such as 127.0.0.1:9083</span></span>
 <span class="giallo-l"><span class="z-variable z-other">address</span><span> =</span><span class="z-punctuation z-definition z-string"> &quot;</span><span class="z-string">&lt;hive-metastore-address&gt;</span><span class="z-punctuation z-definition z-string">&quot;</span></span></code></pre>
-<p>Besides mounting, querying is also a piece of cake <code>select * from hive.$db.$table limit 10;</code> .</p>
+<p>Besides mounting, querying is also straightforward: <code>select * from hive.$db.$table limit 10;</code>.</p>
 <p>Of course, all of this can also be easily done through the <code>CREATE CATALOG</code> statement; the example below shows how to mount an Iceberg data catalog.</p>
 <pre class="giallo z-code"><code data-lang="sql"><span class="giallo-l"><span class="z-keyword">CREATE</span><span class="z-keyword"> CATALOG</span><span> iceberg_ctl</span></span>
 <span class="giallo-l"><span class="z-keyword">  TYPE</span><span class="z-keyword">=</span><span>ICEBERG</span></span>
@@ -435,16 +435,16 @@ This means Databend can make full use of the APIs provided by various vendors to
 <p>This capability is likewise supported by the <code>COPY INTO</code> syntax, and of course likewise supports dozens of storage services and multiple file output formats. The example below shows how to export query results to a specified Stage in the form of a CSV file.</p>
 <pre class="giallo z-code"><code data-lang="sql"><span class="giallo-l"><span class="z-punctuation z-definition z-comment">--</span><span class="z-comment"> Unload the data from a query into a CSV file on the stage</span></span>
 <span class="giallo-l"><span class="z-keyword">COPY</span><span class="z-keyword"> INTO</span><span> @s2</span><span class="z-keyword"> FROM</span><span> (</span><span class="z-keyword">SELECT</span><span class="z-keyword"> name</span><span>, age, id </span><span class="z-keyword">FROM</span><span> test_table </span><span class="z-keyword">LIMIT</span><span class="z-constant"> 100</span><span>) </span><span class="z-keyword">FILE_FORMAT</span><span class="z-keyword"> =</span><span> (</span><span class="z-keyword">TYPE</span><span class="z-keyword"> =</span><span> CSV);</span></span></code></pre>
-<p>This syntax also supports exporting to External locations , truly enabling the free flow of data.</p>
+<p>This syntax also supports exporting to External locations, truly enabling the free flow of data.</p>
 <blockquote>
-<p>Databend also supports <code>PRESIGN</code> , which is used to generate a pre-signed URL for a file in a Stage, and users can freely access that file through a web browser or an API request.</p>
+<p>Databend also supports <code>PRESIGN</code>, which is used to generate a pre-signed URL for a file in a Stage, and users can freely access that file through a web browser or an API request.</p>
 </blockquote>
 <h3 id="data-sharing">Data sharing<a class="zola-anchor" href="#data-sharing" aria-label="Anchor link for: data-sharing" style="visibility: hidden;"></a>
 </h3>
 <p>The cross-cloud nature of the Databend data management described above mainly refers to the interaction between Databend and external services. In addition, Databend instances can also share data through a variety of cloud storage services.</p>
 <p>To better meet database query needs in multi-cloud environments, Databend designed and implemented a set of RESTful APIs to support data sharing.</p>
 <p><img src="https://psiace.me/posts/sky-computing-the-databend-way/images/figure-06.png" alt="Data-sharing workflow: a provider tenant shares db 1 and db 2, surfacing as read-only shared databases in two consumer tenants" />
-<em>（The figure above shows the workflow of data sharing）</em></p>
+<em>(The figure above shows the workflow of data sharing)</em></p>
 <p>By adding the relevant <code>share_endpoint_address</code> configuration to the configuration file, users can use a pre-deployed <code>open-sharing</code> service to share databases or tables managed by Databend through familiar cloud storage services.</p>
 <pre class="giallo z-code"><code data-lang="sql"><span class="giallo-l"><span class="z-keyword">CREATE</span><span> SHARE myshare;</span></span>
 <span class="giallo-l"><span class="z-keyword">GRANT</span><span> USAGE </span><span class="z-keyword">ON</span><span class="z-keyword"> DATABASE</span><span> db1 </span><span class="z-keyword">TO</span><span> SHARE myshare;</span></span>
@@ -462,7 +462,7 @@ This means Databend can make full use of the APIs provided by various vendors to
 <p>This article introduced the concept and background of sky computing, as well as Databend's cross-cloud data storage and access.</p>
 <p>Sky computing is a method that unifies public clouds, private clouds, and edge devices, with the goal of providing a seamless API and ecosystem so that users can freely migrate applications and data between different clouds.</p>
 <p>Databend is an open-source modern data warehouse fully oriented toward cloud architecture. It adopts a storage-compute separation architecture and abstracts a unified data access layer (OpenDAL), thereby shielding the API compatibility issues between different cloud services. Databend can satisfy users' needs to freely access data and query it across different clouds without worrying about compatibility and migration costs. At the same time, Databend can also provide more efficient, more secure, and more reliable computing services, thereby satisfying users' growing demands for cloud computing.</p>
-<p>You are welcome to deploy Databend or visit Databend Cloud , and explore the endless charm of sky computing right away.</p>
+<p>You are welcome to deploy Databend or visit Databend Cloud, and explore the endless charm of sky computing right away.</p>
 <h2 id="about-databend">About Databend<a class="zola-anchor" href="#about-databend" aria-label="Anchor link for: about-databend" style="visibility: hidden;"></a>
 </h2>
 <p>Databend is an open-source, elastic, low-cost modern data warehouse built on object storage that can also do real-time analytics. We look forward to your attention as we explore cloud-native data warehouse solutions together and build a new generation of open-source Data Cloud.</p>

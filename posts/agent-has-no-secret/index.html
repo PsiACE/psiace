@@ -10,7 +10,7 @@
   
     
   
-  <meta name="description" content="Events + Queues + CRUD, plus a layer of models. Getting the feedback loop working is more valuable than talking metaphysics.">
+  <meta name="description" content="Events, queues, and CRUD—plus a model layer. A working feedback loop beats hand-waving.">
 
   <title>Agent Has No Secret</title>
   <link rel="icon" type="image/png" sizes="32x32" href="https://psiace.me/img/favicon-32x32.png">
@@ -204,7 +204,7 @@
         </li>
         
         <li>
-          <a class="h2" href="#why-i-write-this-and-why-this-way">Why I Write This (And Why This Way)</a>
+          <a class="h2" href="#why-write-this-and-why-this-way">Why Write This (And Why This Way)</a>
           
         </li>
         
@@ -370,22 +370,22 @@
         
 
         <blockquote>
-<p>I'm <a rel="nofollow noreferrer external" href="https://github.com/PsiACE">PsiACE</a>. My recent work focuses on Agent and RAG: <strong>less metaphysics, more getting the feedback loop working</strong>, making systems that can explain themselves clearly, run stably, and be replayed and switched.</p>
+<p>I'm <a rel="nofollow noreferrer external" href="https://github.com/PsiACE">PsiACE</a>. My recent work focuses on agents and RAG: <strong>less mystique, more working loops</strong>—building systems that are easy to explain, reliable to run, replayable, and swappable.</p>
 </blockquote>
 <h2 id="tl-dr">TL;DR<a class="zola-anchor" href="#tl-dr" aria-label="Anchor link for: tl-dr" style="visibility: hidden;"></a>
 </h2>
 <ul>
-<li><strong>Agent is not a new religion</strong>. It's still engineering practice with events, queues, and CRUD, plus a layer of model collaboration.</li>
-<li>Share one EventBus, connect <code>agent.*</code> and <code>huey.*</code> events; print every event immediately; finally use a Cascade tree to review causality and timing.</li>
-<li><strong>Single-file demo, run immediately</strong>: first see events, then see causality, finally see results.</li>
+<li><strong>Agents are not a new religion.</strong> Underneath, it's still engineering with events, queues, and CRUD—with a model layer plugged in.</li>
+<li>Share one EventBus across <code>agent.*</code> and <code>huey.*</code> events, print every event as it happens, and use a Cascade tree view at the end to inspect causality and timing.</li>
+<li><strong>Single-file, runnable demo</strong>: see the events first, then the causality, then the result.</li>
 </ul>
 <p><img src="https://psiace.me/posts/agent-has-no-secret/cascade-viewer.png" alt="Cascade Viewer" /></p>
 <hr />
-<h2 id="why-i-write-this-and-why-this-way">Why I Write This (And Why This Way)<a class="zola-anchor" href="#why-i-write-this-and-why-this-way" aria-label="Anchor link for: why-i-write-this-and-why-this-way" style="visibility: hidden;"></a>
+<h2 id="why-write-this-and-why-this-way">Why Write This (And Why This Way)<a class="zola-anchor" href="#why-write-this-and-why-this-way" aria-label="Anchor link for: why-write-this-and-why-this-way" style="visibility: hidden;"></a>
 </h2>
 <ul>
-<li>I don't want to discuss "how to draw a complex Agent architecture diagram" anymore. I care more about "<strong>how to make systems explain themselves clearly, fail gracefully, and review transparently</strong>".</li>
-<li>This article comes with a single-file demo: shared bus, strict ReACT, causality and timing combined, immediate observability. <strong>Ready to use</strong>.</li>
+<li>I'm tired of debating "how to draw an elaborate agent architecture diagram." What I care about is <strong>making systems easy to explain, graceful when they fail, and transparent to inspect</strong>.</li>
+<li>This post comes with a single-file demo: a shared bus, strict ReAct, combined causality and timing, and out-of-the-box observability—<strong>ready to run</strong>.</li>
 </ul>
 <h2 id="how-i-did-it">How I Did It<a class="zola-anchor" href="#how-i-did-it" aria-label="Anchor link for: how-i-did-it" style="visibility: hidden;"></a>
 </h2>
@@ -479,10 +479,10 @@
 <hr />
 <h2 id="final-thoughts">Final Thoughts<a class="zola-anchor" href="#final-thoughts" aria-label="Anchor link for: final-thoughts" style="visibility: hidden;"></a>
 </h2>
-<p>I admire engineers who can "<strong>explain clearly and make things work</strong>". Agent has no mystery:</p>
+<p>I admire engineers who can <strong>explain things clearly and make them work</strong>. There is no mystery to agents:</p>
 <ul>
-<li>Get the feedback loop working first, then consider fancy features;</li>
-<li>Make causality and costs visible first, then talk about "smarter".</li>
+<li>Get the feedback loop working first, then add fancy features.</li>
+<li>Make causality and cost visible first, then talk about making it "smarter."</li>
 </ul>
 
       </article>

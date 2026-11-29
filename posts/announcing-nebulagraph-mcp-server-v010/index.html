@@ -209,7 +209,7 @@
           <ul>
             
             <li>
-              <a class="h3" href="#features">Features:</a>
+              <a class="h3" href="#features">Features</a>
             </li>
             
           </ul>
@@ -282,6 +282,8 @@
 
 
   
+
+  
     
     
     
@@ -289,8 +291,6 @@
     
     
     
-  
-
   
 
 
@@ -322,15 +322,15 @@
 <p>While challenges remain in terms of security and reliability, these issues are expected to be resolved over time with improved protocol specifications and the adoption of mature development practices.</p>
 <h2 id="implementation-and-features-of-the-nebulagraph-mcp-server">Implementation and Features of the NebulaGraph MCP Server<a class="zola-anchor" href="#implementation-and-features-of-the-nebulagraph-mcp-server" aria-label="Anchor link for: implementation-and-features-of-the-nebulagraph-mcp-server" style="visibility: hidden;"></a>
 </h2>
-<p>Recently, I have been working on GraphRAG and Agentic Workflow, focusing on deriving insights and mining graph data using large models and intelligent agents. To support this, I quickly developed the <strong>NebulaGraph MCP Server</strong>, which integrates NebulaGraph 3.x into the MCP ecosystem, enabling language models (like Claude, GPT, etc.) to call and use it.</p>
-<p>Currently, the NebulaGraph MCP Server is implemented based on <strong>FastMCP</strong>, adhering to the core MCP specifications. It aims to provide an efficient and lightweight graph database connection service. By exposing NebulaGraph’s functions as standardized tool interfaces, the server empowers large models to easily access NebulaGraph data and perform basic graph exploration tasks.</p>
-<h3 id="features">Features:<a class="zola-anchor" href="#features" aria-label="Anchor link for: features" style="visibility: hidden;"></a>
+<p>Recently, I have been working on GraphRAG and agentic workflows, focusing on extracting insights from graph data with LLMs and agents. To support this, I built the <strong>NebulaGraph MCP Server</strong>, which brings NebulaGraph 3.x into the MCP ecosystem so language models (like Claude and GPT) can query it directly.</p>
+<p>Currently, the NebulaGraph MCP Server is built on <strong>FastMCP</strong>, adhering to the core MCP specification. It provides an efficient, lightweight way to connect to a graph database. By exposing NebulaGraph’s functionality as standardized tool interfaces, the server makes it easy for LLMs to access NebulaGraph data and run basic graph exploration tasks.</p>
+<h3 id="features">Features<a class="zola-anchor" href="#features" aria-label="Anchor link for: features" style="visibility: hidden;"></a>
 </h3>
 <ol>
 <li>
-<p><strong>Multiple Transmission Modes</strong>:</p>
+<p><strong>Multiple Transport Modes</strong>:</p>
 <ul>
-<li>Supports <strong>stdio</strong> and <strong>SSE</strong> (Server-Sent Events) transmission modes to cater to different development and deployment scenarios.</li>
+<li>Supports <strong>stdio</strong> and <strong>SSE</strong> (Server-Sent Events) transports to fit different development and deployment setups.</li>
 </ul>
 </li>
 <li>

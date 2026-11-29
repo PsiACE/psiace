@@ -217,7 +217,7 @@
             </li>
             
             <li>
-              <a class="h3" href="#current-state-marching-toward-the-sea-of-stars">Current State: Marching Toward the Sea of Stars</a>
+              <a class="h3" href="#current-state-looking-ahead">Current State: Looking Ahead</a>
             </li>
             
           </ul>
@@ -295,8 +295,6 @@
 
 
   
-
-  
     
     
     
@@ -304,6 +302,8 @@
     
     
     
+  
+
   
 
 
@@ -345,7 +345,7 @@
 <ul>
 <li>Support for a wide range of storage services, including the local file system, HDFS, S3, OSS, and dozens of other services.</li>
 <li>A unified data access interface, so there is no need to care about underlying storage details.</li>
-<li>Support for a variety of common data operations, including <code>read</code> , <code>write</code> , <code>list</code> , and so on.</li>
+<li>Support for a variety of common data operations, including <code>read</code>, <code>write</code>, <code>list</code>, and so on.</li>
 <li>Support for automatic retry, request optimization, and observability mechanisms.</li>
 <li>Zero cost, mapping directly to API calls.</li>
 <li>Cross-language bindings: Python, Node.js, C (working on), and so on.</li>
@@ -365,10 +365,10 @@
 <p>Driven by Xuanwo , <a rel="nofollow noreferrer external" href="https://github.com/ClSlaid">ClSlaid</a> and many other contributors, OpenDAL quickly became a data access layer supporting mainstream domestic and international storage services such as AWS S3 / Azure Blob / GCS / HDFS, and provided Databend's <code>COPY INTO</code>, Stage, and Storage with genuine cross-multi-cloud cloud-native storage and access support.</p>
 <p><a rel="nofollow noreferrer external" href="https://github.com/GreptimeTeam/greptimedb">GreptimeDB</a> was the first large Rust database project to proactively adopt OpenDAL after Databend. Afterwards, through Xuanwo's efforts, <a rel="nofollow noreferrer external" href="https://github.com/mozilla/sccache">sccache</a> under the Mozilla Foundation also tried to use OpenDAL to take over its storage layer; to provide more comprehensive support, OpenDAL soon shipped support for GitHub Action Cache.</p>
 <p>Then came <a rel="nofollow noreferrer external" href="https://github.com/risingwavelabs/risingwave">RisingWave</a> and <a rel="nofollow noreferrer external" href="https://github.com/vectordotdev/vector">Vector </a>, and OpenDAL's user base began the shift from 1 to an ever-growing +1.</p>
-<h3 id="current-state-marching-toward-the-sea-of-stars"><em>Current State: Marching Toward the Sea of Stars</em><a class="zola-anchor" href="#current-state-marching-toward-the-sea-of-stars" aria-label="Anchor link for: current-state-marching-toward-the-sea-of-stars" style="visibility: hidden;"></a>
+<h3 id="current-state-looking-ahead"><em>Current State: Looking Ahead</em><a class="zola-anchor" href="#current-state-looking-ahead" aria-label="Anchor link for: current-state-looking-ahead" style="visibility: hidden;"></a>
 </h3>
-<p>OpenDAL has now initially built a small community and formed a product matrix. In addition to the <a rel="nofollow noreferrer external" href="https://crates.io/crates/opendal">Rust</a> main code, <a rel="nofollow noreferrer external" href="https://pypi.org/project/opendal/">Python</a> and <a rel="nofollow noreferrer external" href="https://www.npmjs.com/package/opendal">Nodejs</a> bindings are currently provided.</p>
-<p>Since it was open-sourced, OpenDAL has made 99 releases in total, with Github Star 700+, cumulative downloads of 349 K, and 48 contributors in total. The project has remained actively updated, and we sincerely thank every contributor for their effort and dedication.</p>
+<p>OpenDAL has built an early community and a growing ecosystem. In addition to the <a rel="nofollow noreferrer external" href="https://crates.io/crates/opendal">Rust</a> core, <a rel="nofollow noreferrer external" href="https://pypi.org/project/opendal/">Python</a> and <a rel="nofollow noreferrer external" href="https://www.npmjs.com/package/opendal">Node.js</a> bindings are already available.</p>
+<p>Since it was open-sourced, OpenDAL has made 99 releases in total, with 700+ GitHub stars, 349K cumulative downloads, and 48 contributors. The project remains actively maintained, and we sincerely thank every contributor for their effort and dedication.</p>
 <p><img src="https://psiace.me/posts/opendal-enters-apache-incubator/images/figure-03.png" alt="GitHub star history chart for apache/incubator-opendal, rising over time" /></p>
 <p>Joining the Apache Incubator is an important milestone in OpenDAL's development history. We hope to use the ASF platform and resources to let OpenDAL focus on providing a neutral, vendor-lock-in-free, free, painless, and efficient storage access layer, and to serve the wider developer community better.</p>
 <p>We look forward to OpenDAL being applied more widely in the following scenarios:</p>

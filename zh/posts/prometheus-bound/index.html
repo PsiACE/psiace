@@ -204,12 +204,12 @@
         </li>
         
         <li>
-          <a class="h2" href="#memory-shi-bai-de-shi-yan-pin">Memory ，失败的实验品</a>
+          <a class="h2" href="#memory-shi-bai-de-shi-yan-pin">Memory，失败的实验品</a>
           
         </li>
         
         <li>
-          <a class="h2" href="#context-ling-yi-ge-tang-yi-pao-dan">Context ，另一个糖衣炮弹</a>
+          <a class="h2" href="#context-ling-yi-ge-tang-yi-pao-dan">Context，另一个糖衣炮弹</a>
           
         </li>
         
@@ -320,9 +320,9 @@
         
 
         <blockquote>
-<p>谨以此文，献给 bub ，和我的朋友们。</p>
+<p>谨以此文，献给 bub，和我的朋友们。</p>
 </blockquote>
-<p>在刚刚过去的一周里，我们在 bub 上第一次验证了此前关于打孔纸带与锚点的想法，赞美明哥哥，我想大家也可以去读他写的那篇《创造一只龙虾，需要些什么?》。</p>
+<p>在刚刚过去的一周里，我们在 bub 上第一次验证了此前关于打孔纸带与锚点的想法，赞美明哥哥，我想大家也可以去读他写的那篇《创造一只龙虾，需要些什么？》。</p>
 <p>回到这篇文章，我想讨论另外一个话题，会话、Memory 和上下文对模型或者 Agent 意味着什么。</p>
 <blockquote>
 <p>在希腊神话里，普罗米修斯把火带给人类，随后被锁在高加索山上，日复一日地承受惩罚。</p>
@@ -340,14 +340,14 @@
 <p>会话是一种硬隔离的形式，这意味着会话与会话之间是没有感知的，会话只能不断向前，直到任务完成或者感到厌烦，但是上下文的长度是有限的。</p>
 <p>过去我们会看到几种不同的会话模式：</p>
 <ul>
-<li>为了允许会话能够支持更长的上下文，诞生了 compact、summary 。</li>
-<li>为了允许会话之间共享相同的祖先和孙代，诞生了 fork 和 merge 。</li>
-<li>为了减少前两者的复杂性，诞生了 handoff 。当然，打孔纸带和锚点也深受其影响。</li>
+<li>为了允许会话能够支持更长的上下文，诞生了 compact、summary。</li>
+<li>为了允许会话之间共享相同的祖先和孙代，诞生了 fork 和 merge。</li>
+<li>为了减少前两者的复杂性，诞生了 handoff。当然，打孔纸带和锚点也深受其影响。</li>
 </ul>
 <p>前面的几种方式只解决同一会话的问题，如果遇到跨会话应该怎么办？</p>
-<h2 id="memory-shi-bai-de-shi-yan-pin">Memory ，失败的实验品<a class="zola-anchor" href="#memory-shi-bai-de-shi-yan-pin" aria-label="Anchor link for: memory-shi-bai-de-shi-yan-pin" style="visibility: hidden;"></a>
+<h2 id="memory-shi-bai-de-shi-yan-pin">Memory，失败的实验品<a class="zola-anchor" href="#memory-shi-bai-de-shi-yan-pin" aria-label="Anchor link for: memory-shi-bai-de-shi-yan-pin" style="visibility: hidden;"></a>
 </h2>
-<p>尽管 Memory 在过去一年内非常火爆，甚至我有不少好友、同事在上面投入了不少经验，但我对 Memory 的评价就像标题那样。</p>
+<p>尽管 Memory 在过去一年内非常火爆，甚至我有不少好友、同事在上面投入了不少精力，但我对 Memory 的评价就像标题那样。</p>
 <p>Memory 解决的主要是生成的一致性问题，大致可以分为两类：</p>
 <ul>
 <li>如果会话在同一个系统里展开，如何保持一致性。</li>
@@ -363,15 +363,15 @@
 <p>但是值得我们关注的其实是另外一个问题，一致性并不是免费的：</p>
 <ul>
 <li>提取是一个失真的过程，而且我们要求模型深入地参与它。如果你批评过模型的幻觉，是什么让你接受提取这个过程。</li>
-<li>用户的偏好是广泛的，而且并非一成不变，在校准这件事情上的投入会远远超过想像。如果你曾经了解知识图谱或者 GraphRAG ，应该是可以轻松预见这一切。</li>
+<li>用户的偏好是广泛的，而且并非一成不变，在校准这件事情上的投入会远远超过想象。如果你曾经了解知识图谱或者 GraphRAG，应该是可以轻松预见这一切。</li>
 <li>大多数 Memory Less 方案（比如基于 Markdown 的方案），本质是 Embedding Less 方案，它仍然无法解决失真和更换模型后的漂移问题。</li>
 <li>作为一个旁路，它的失败不应该影响系统行为。所以你可能无法得到预期的一致性。</li>
 </ul>
 <p>过去减少的 token 和时间的开销，会不会在某个时间节点再回来。Memory 看起来困难重重，那么上下文呢，会是另一条光明的道路吗？</p>
-<h2 id="context-ling-yi-ge-tang-yi-pao-dan">Context ，另一个糖衣炮弹<a class="zola-anchor" href="#context-ling-yi-ge-tang-yi-pao-dan" aria-label="Anchor link for: context-ling-yi-ge-tang-yi-pao-dan" style="visibility: hidden;"></a>
+<h2 id="context-ling-yi-ge-tang-yi-pao-dan">Context，另一个糖衣炮弹<a class="zola-anchor" href="#context-ling-yi-ge-tang-yi-pao-dan" aria-label="Anchor link for: context-ling-yi-ge-tang-yi-pao-dan" style="visibility: hidden;"></a>
 </h2>
 <p>在上下文工程的既定语境里，它包罗万象，这里面存在前面提到的会话和 Memory，外部的 RAG 系统，互联网上的即时查询，和各种业务系统的知识。</p>
-<p>我甚至很难想像会看到一个确切无法装入箩筐的事物，所以我们可以简单地认为，上下文在这个语境是一定会不断膨胀的，直到它超过某个确定的窗口限制。这也是大多数人执迷上下文管理的开始，通过截断、增加各种检索的限制，通过人为编码的设置，试图找到一个相对足够大和优质的上下文来解决问题。</p>
+<p>我甚至很难想象会看到一个确切无法装入箩筐的事物，所以我们可以简单地认为，上下文在这个语境里是一定会不断膨胀的，直到它超过某个确定的窗口限制。这也是大多数人执迷上下文管理的开始，通过截断、增加各种检索的限制，通过人为编码的设置，试图找到一个相对足够大和优质的上下文来解决问题。</p>
 <p>我想举两个反例：</p>
 <ul>
 <li>在一个知名的模型长上下文能力测评中，除了 gpt 系列之外，绝大多数模型在上下文增长的过程中出现了生成质量的断崖式衰退。而每个模型的能力边界不同，意味着上下文管理很难直接适应所有模型和 Agent 系统。</li>
@@ -380,7 +380,7 @@
 <p>抽象泄漏是严重的系统设计问题，当利用某些既定的上下文管理机制处理这一切时，也意味着会存在足够多的手段打破系统的可靠性。</p>
 <h2 id="geng-cong-ming-he-geng-shao-jia-she">更聪明和更少假设<a class="zola-anchor" href="#geng-cong-ming-he-geng-shao-jia-she" aria-label="Anchor link for: geng-cong-ming-he-geng-shao-jia-she" style="visibility: hidden;"></a>
 </h2>
-<p>bub 的设计最开始就没有考虑 “持续对话系统” ，我们考虑它在一个足够长的上下文上工作，也就是无尽的纸带。它在第一天就需要面临群聊中的社会化任务。问题不断出现，任务不断形成，又不断结束。在这样一个多样和复杂的场景中，每一轮对话都可能面临一个新的目标，它没有也无法要求存在某个永远延续的状态，甚至不存在必须继承的对话祖先。</p>
+<p>bub 的设计最开始就没有考虑“持续对话系统”，我们考虑它在一个足够长的上下文上工作，也就是无尽的纸带。它在第一天就需要面临群聊中的社会化任务。问题不断出现，任务不断形成，又不断结束。在这样一个多样和复杂的场景中，每一轮对话都可能面临一个新的目标，它没有也无法要求存在某个永远延续的状态，甚至不存在必须继承的对话祖先。</p>
 <p>回过头来看那个曾经让我害怕创造的想法，一条无尽的打孔纸带和上面的锚点，它在 bub 上运作良好，在越过上下文边界或者系统故障时，让我们有机会拥有足够简单和可靠的修复手段。</p>
 <p>但是在现实任务之中，并不存在打孔纸带，也不会真的存在一个里程碑上的锚点。重点在于一个动作：构造，而不是继承。当一个任务出现，作为人类的我们也并不是把所有历史压进窗口里，而是做两件事——探索与选择。</p>
 <ul>

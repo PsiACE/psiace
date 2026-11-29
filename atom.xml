@@ -71,7 +71,7 @@ Beyond exporting a familiar Trace UI through dashboards, Bub can also inspect an
 &lt;p&gt;One scenario I use frequently is to have Bub go back through poor performances in a group-chat conversation, extract and analyze the relevant execution paths from the actual exchange, determine what caused the failure, and even draw the corresponding DAG.
 Because the data underlying that analysis is visible to me as well, no additional trust assumption is required, and real collaboration becomes possible.&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;To avoid making this sound too self-contained, here is another example: both codex and bub support a Dollar Mention mechanism, where &lt;code&gt;$&lt;&#x2F;code&gt; triggers the progressive loading of skills and loads specific content from skill files into the current context.
+&lt;p&gt;To make sure this doesn&#x27;t sound like a Bub-only quirk, here is another example: both codex and bub support a Dollar Mention mechanism, where &lt;code&gt;$&lt;&#x2F;code&gt; triggers progressive loading of skills, pulling specific content from skill files into the current context.
 This is a typical form of prompt augmentation.
 What matters more, however, is that the loaded content is equally visible to humans and agents.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
@@ -99,7 +99,7 @@ More often than not, each side simply bears it as it unfolds.&lt;&#x2F;p&gt;
 &lt;p&gt;What Bub does is not to propose a new mode of interaction, but to acknowledge the existence of interaction itself and establish constraints around it.&lt;&#x2F;p&gt;
 &lt;p&gt;This is where the article ought to end.
 It is late into the night once again.
-Welcome to follow and star Bub: &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;bubbuild&#x2F;bub&quot;&gt;https:&#x2F;&#x2F;github.com&#x2F;bubbuild&#x2F;bub&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+If you&#x27;re curious, feel free to follow and star Bub: &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;bubbuild&#x2F;bub&quot;&gt;https:&#x2F;&#x2F;github.com&#x2F;bubbuild&#x2F;bub&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
 </content>
         
     </entry>
@@ -128,15 +128,15 @@ Luckily, this time I started from preparing an internal company talk, so I final
 &lt;&#x2F;h2&gt;
 &lt;p&gt;Hi, I’m PsiACE. I used to work on databases, RAG, agents, and open source. Now I work on open-source ecosystem projects at OceanBase. You can find me on &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&#x2F;&quot;&gt;GitHub&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
 &lt;p&gt;Even within the coding-agent subdomain alone, I’ve worked on RAG, sandboxing, agents, and protocols. For example, &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;agentclientprotocol&#x2F;python-sdk&quot;&gt;agent-client-protocol&lt;&#x2F;a&gt; ranks around top 10k downloads in the Python ecosystem (about 1.2%), and none of this was ever my official day job.&lt;&#x2F;p&gt;
-&lt;p&gt;Today’s sharing is a projection of my thoughts and experiences from years of working on agents, plus my recent restart of &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;psiace&#x2F;bub&quot;&gt;bub&lt;&#x2F;a&gt;. In just a few days, bub evolved from a simple coding agent into a form that feels OpenClaw-like, but not the same.&lt;&#x2F;p&gt;
-&lt;p&gt;My current lens is somewhat more product-oriented, so this won’t dive too deep into hardcore implementation details. Before we go further, let’s look at the title: &lt;em&gt;Carpenter, Hammer, Nail&lt;&#x2F;em&gt;:&lt;&#x2F;p&gt;
+&lt;p&gt;Today’s post brings together lessons from years of working on agents alongside my recent restart of &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;psiace&#x2F;bub&quot;&gt;bub&lt;&#x2F;a&gt;. In just a few days, bub evolved from a simple coding agent into something OpenClaw-like, yet fundamentally different.&lt;&#x2F;p&gt;
+&lt;p&gt;My lens here is more product-oriented, so I won’t dive too deep into low-level implementation details. Before we begin, look back at the title: &lt;em&gt;Carpenter, Hammer, Nail&lt;&#x2F;em&gt;:&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;If someone has a hammer, everything starts to look like a nail.&lt;&#x2F;li&gt;
-&lt;li&gt;If someone with a hammer can tell what is actually a nail, that’s success.&lt;&#x2F;li&gt;
-&lt;li&gt;Once I have a hammer, fewer and fewer things look like “not a nail.”&lt;&#x2F;li&gt;
+&lt;li&gt;If all you have is a hammer, everything starts to look like a nail.&lt;&#x2F;li&gt;
+&lt;li&gt;If you hold a hammer and can still tell what is actually a nail, that’s success.&lt;&#x2F;li&gt;
+&lt;li&gt;Once I hold a hammer, fewer and fewer things look like “not a nail.”&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;p&gt;You are also welcome to read my previous posts.&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;how-to-get-a-coding-agent&quot;&gt;How to Get a Coding Agent&lt;a class=&quot;zola-anchor&quot; href=&quot;#how-to-get-a-coding-agent&quot; aria-label=&quot;Anchor link for: how-to-get-a-coding-agent&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;p&gt;Feel free to check out my earlier posts as well.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-makes-a-coding-agent&quot;&gt;What Makes a Coding Agent&lt;a class=&quot;zola-anchor&quot; href=&quot;#what-makes-a-coding-agent&quot; aria-label=&quot;Anchor link for: what-makes-a-coding-agent&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;Most people have used coding agents: Cursor, Codex, Claude Code.&lt;&#x2F;p&gt;
 &lt;p&gt;An agent is roughly model + tools + looped calls. So what should a coding agent look like?&lt;&#x2F;p&gt;
@@ -197,7 +197,7 @@ Luckily, this time I started from preparing an internal company talk, so I final
 &lt;li&gt;Anchors instead of memory: at phase transitions, write the minimal required state as anchors. Rebuild starts from the latest anchor. History stays, but does not need to be fully loaded.&lt;&#x2F;li&gt;
 &lt;li&gt;Context assembly instead of inheritance: when a new task arrives, do two things only: explore (retrieve raw fragments) and choose (assemble minimally sufficient context).&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;p&gt;The value of tape is not inventing a smarter memory trick. It is reducing assumptions. State does not need to persist forever. History does not need default inheritance. Task appears, construct context. Task ends, end it. Next round, start again.&lt;&#x2F;p&gt;
+&lt;p&gt;The value of tape is not inventing a smarter memory trick; it is making fewer assumptions. State does not need to persist forever, and history does not need to be inherited by default. When a task appears, construct context; when it ends, let it end. Next turn, start fresh.&lt;&#x2F;p&gt;
 &lt;p&gt;Looking back, tape + anchor gives us a useful model for context management research: easy to understand, expressive enough to represent mainstream solutions, and good enough for rethinking future designs.&lt;&#x2F;p&gt;
 &lt;p&gt;Recommended reading: &lt;a href=&quot;&#x2F;posts&#x2F;reinvent-the-punch-tape&#x2F;&quot;&gt;Reinventing the Punch Tape&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;closing&quot;&gt;Closing&lt;a class=&quot;zola-anchor&quot; href=&quot;#closing&quot; aria-label=&quot;Anchor link for: closing&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
@@ -232,69 +232,64 @@ Luckily, this time I started from preparing an internal company talk, so I final
         <link rel="alternate" type="text/html" href="https://psiace.me/posts/im-and-socialized-evaluation/"/>
         <id>https://psiace.me/posts/im-and-socialized-evaluation/</id>
         
-        <content type="html" xml:base="https://psiace.me/posts/im-and-socialized-evaluation/">&lt;p&gt;This is a short post about human-agent collaboration in instant messaging, and why we need socialized evaluation more than more benchmarks.&lt;&#x2F;p&gt;
-&lt;p&gt;We are currently raising bub in group chats, and watching the skill transfer process between bub and another agent friend, kapy.
-That experience triggered this piece.
-In one multi-person group chat, we collaborate with three to four agents at the same time.
-Tasks are concurrent and fragmented, and we always need to be ready to switch.
-Some people care more about video and image analysis.
-Some only want a bedtime story.
-Some are stuck on how to use a live CD to repair a Linux desktop environment.
-And all of that is mixed with holiday greetings and local culture roundups.
-Also, these agents were built from scratch, not adapted from already mainstream implementations.&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;the-honey-pot-of-im&quot;&gt;The &quot;Honey Pot&quot; of IM&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-honey-pot-of-im&quot; aria-label=&quot;Anchor link for: the-honey-pot-of-im&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+        <content type="html" xml:base="https://psiace.me/posts/im-and-socialized-evaluation/">&lt;p&gt;This is a short post about human-agent collaboration in instant messaging, and why we need socialized evaluation more than yet another benchmark.&lt;&#x2F;p&gt;
+&lt;p&gt;We&#x27;ve been running and raising bub in group chats, and watching skills pass between bub and another agent friend, kapy.
+That experience prompted this piece.
+In a single multi-person group chat, we work alongside three or four agents at once.
+Tasks are concurrent and fragmented, and we constantly have to switch gears.
+Some people care about video and image analysis.
+Some just want a bedtime story.
+Some are stuck figuring out how to repair a Linux desktop with a live CD.
+All of it is mixed in with holiday greetings and local culture chatter.
+On top of that, these agents were built from scratch rather than adapted from mainstream frameworks.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;the-lure-of-im&quot;&gt;The Lure of IM&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-lure-of-im&quot; aria-label=&quot;Anchor link for: the-lure-of-im&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;The popularity of bots like OpenClaw is probably not because IM is inherently better at task dispatch.
-For a long time, most agent systems have appeared as chat interfaces.
-But I prefer to call this a victory of entry points.
-Humans are most familiar with input boxes and chat boxes.
-They are the most convenient and most frequently used UI.&lt;&#x2F;p&gt;
-&lt;p&gt;IM is one step closer than that, because it is almost part of modern life.
-Interaction is naturally asynchronous, and expectations are lower as a result.
-After all, there is now a partner that can respond 24&#x2F;7 and help complete tasks.
-In an interface you already know, native notifications and the &quot;just ask casually&quot; mindset make everything feel reachable.
-Sometimes one short message can cover tasks that previously required opening web pages and editors.&lt;&#x2F;p&gt;
-&lt;p&gt;But IM is not a natural collaboration model.
-It is made of fragmented, multi-turn asynchronous conversations.
-A single thread can hardly carry a complete collaboration and relationship network.
-When you are suddenly excited about meaningful progress in an old task, an agent may jump in naturally and cheer for a thread that no longer matters.
-It has already gotten lost in context.&lt;&#x2F;p&gt;
-&lt;p&gt;&quot;We need a new IM&quot; is a tempting misunderstanding.
-IM is only part of the channel.
-It is a lower-cost and friendlier entry point.
-A more talkative bot, or an IM that looks more like a collaboration tool, still cannot give you everything you want.
-Context should not be historical baggage we must carry all the time.
-It should be a working set constructed on demand, over and over.
-Collaboration objects and states need clearer representations and interaction patterns, just like how we still keep creating boards and todo lists.&lt;&#x2F;p&gt;
-&lt;p&gt;The world of agents should not be trapped inside chat logs.&lt;&#x2F;p&gt;
+&lt;p&gt;The popularity of bots like OpenClaw probably isn&#x27;t because IM is inherently good at task dispatch.
+For a long time, most agents have shown up as chat interfaces.
+I prefer to call this a victory of entry points:
+input boxes and chat threads are the UI people know best, reach for most often, and find easiest to use.&lt;&#x2F;p&gt;
+&lt;p&gt;IM goes one step further because it&#x27;s already woven into daily life.
+Interaction is naturally asynchronous, which lowers the bar on expectations—after all, you now have a partner that can reply 24&#x2F;7 and help get things done.
+Inside a familiar interface, native notifications and a &quot;just ask casually&quot; mindset make everything feel within reach.
+Sometimes a single short message handles work that used to mean opening web pages and editors.&lt;&#x2F;p&gt;
+&lt;p&gt;Still, IM is not a natural collaboration model.
+It is built out of fragmented, multi-turn asynchronous messages.
+A single chat stream can rarely hold a full collaboration graph.
+When you get excited about real progress on an older task, an agent may jump right in and cheer for a thread that no longer matters.
+It has already lost track of the context.&lt;&#x2F;p&gt;
+&lt;p&gt;&quot;We need a new IM&quot; is a tempting trap.
+IM is only part of the channel—a cheaper, friendlier entry point.
+A chattier bot, or an IM dressed up as a collaboration tool, still won&#x27;t give you everything you need.
+Context shouldn&#x27;t be historical baggage we drag along forever; it should be a working set constructed on demand, over and over.
+Shared objects and states need clearer representations and interaction patterns, which is why we keep inventing boards and to-do lists.&lt;&#x2F;p&gt;
+&lt;p&gt;The world of agents should not live inside chat logs.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;toward-socialized-evaluation&quot;&gt;Toward Socialized Evaluation&lt;a class=&quot;zola-anchor&quot; href=&quot;#toward-socialized-evaluation&quot; aria-label=&quot;Anchor link for: toward-socialized-evaluation&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;Every time a new foundation model is released, we are pushed to celebrate or feel disappointed.
-The model beats humans again on difficult tasks like coding and math, and keeps refreshing records.&lt;&#x2F;p&gt;
-&lt;p&gt;I am not trying to reject that.
-Benchmarks clearly have value: reproducibility, comparability, standardization, and scalability.
-We should recognize and respect these results.
-In human history, we have always had similar mechanisms as references for capability evaluation, just like exams we must go through before doodling on the paper.&lt;&#x2F;p&gt;
-&lt;p&gt;But when agents enter IM, group chats, and human society, they face &quot;real tasks.&quot;
-They are no longer dealing with clean questions, but with messy life.
-Benchmarks rarely cover this: incomplete context, vague intent, parallel topics, and key coordination that may happen somewhere else.
-An agent cannot know everything, and does not need to answer everything.
-But it must still earn people&#x27;s preference.
-Capability then becomes a coexistence problem.&lt;&#x2F;p&gt;
-&lt;p&gt;Socialized evaluation is ordinary and grounded.
-Put agents into daily human life.
-Let them face interruptions, awkward silence, digressions, emotional expression, and asymmetric information.
-Watch how they struggle through uncertain context while still pushing most tasks forward, just like we do in human collaboration.
-Socialized evaluation is hard to summarize with a score and hard to turn into rankings.
-But it provides direct insight into human-agent collaboration.
-You will know how willing you really are to let an agent into your life.&lt;&#x2F;p&gt;
-&lt;p&gt;Forms like OpenClaw move agents into a new position.
-They are no longer tools you jump to.
-They become part of communication itself.
-Problems will get solved.
-But whether it is &quot;worth it&quot; becomes a new criterion.
-Even the smartest models must keep reducing assumptions about background context.
-Socialized evaluation will force agents to admit the shape of the real world, and then survive in it.&lt;&#x2F;p&gt;
+&lt;p&gt;Every time a new foundation model drops, we&#x27;re pushed to celebrate or feel disappointed.
+It beats humans again on hard coding or math problems and sets another record.&lt;&#x2F;p&gt;
+&lt;p&gt;I&#x27;m not dismissing that.
+Benchmarks have real value: reproducibility, comparability, standardization, and scale.
+We should take those results seriously.
+Humans have always used similar yardsticks to measure capability, much like the exams we sit through before doodling in the margins.&lt;&#x2F;p&gt;
+&lt;p&gt;But once agents enter IM, group chats, and human society, they run into &quot;real tasks.&quot;
+They are no longer facing clean exam questions, but messy life.
+Benchmarks rarely capture that: missing context, vague intent, parallel threads, and key decisions made somewhere else entirely.
+An agent can&#x27;t know everything, and it doesn&#x27;t need to reply to everything.
+Yet it still has to win people over.
+Capability turns into a question of coexistence.&lt;&#x2F;p&gt;
+&lt;p&gt;Socialized evaluation is ordinary and down-to-earth.
+Drop agents into everyday human life.
+Let them deal with interruptions, awkward silences, tangents, emotion, and asymmetric information.
+Watch how they work through uncertain context while still moving most tasks forward, just as people do together.
+Socialized evaluation is hard to boil down to a single score or a leaderboard.
+Still, it gives you direct insight into human-agent collaboration:
+you quickly find out how willing you actually are to let an agent into your life.&lt;&#x2F;p&gt;
+&lt;p&gt;Forms like OpenClaw put agents in a new place.
+They are no longer tools you switch over to; they become part of communication itself.
+Problems will get solved,
+but whether an interaction is &quot;worth it&quot; becomes the new bar.
+Even the sharpest models have to keep shrinking their assumptions about background context.
+Socialized evaluation forces agents to accept the messy shape of the real world, and survive inside it.&lt;&#x2F;p&gt;
 </content>
         
     </entry>
@@ -317,92 +312,92 @@ Socialized evaluation will force agents to admit the shape of the real world, an
         <content type="html" xml:base="https://psiace.me/posts/prometheus-bound/">&lt;blockquote&gt;
 &lt;p&gt;This piece is dedicated to bub, and to my friends.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
-&lt;p&gt;Over the past week, we validated our earlier idea of punch tape and anchors on bub for the first time. Praise Ming; I think everyone can also read his article, &quot;What does it take to create a lobster?&quot;&lt;&#x2F;p&gt;
-&lt;p&gt;Back to this post: I want to discuss another topic. What do sessions, memory, and context mean to a model, or to an agent?&lt;&#x2F;p&gt;
+&lt;p&gt;Over the past week, we validated our punch tape and anchor ideas on bub for the first time. Shoutout to Ming, and I&#x27;d also recommend reading his post, &lt;em&gt;&quot;What Does It Take to Create a Claw?&quot;&lt;&#x2F;em&gt; (a play on OpenClaw&#x27;s lobster mascot).&lt;&#x2F;p&gt;
+&lt;p&gt;Back to this post: I want to talk about another question. What do sessions, memory, and context actually mean to a model, or to an agent?&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;In Greek mythology, Prometheus brought fire to humanity, and was then chained to the Caucasus, enduring punishment day after day.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
-&lt;p&gt;To me, this is a metaphor for reality.&lt;&#x2F;p&gt;
+&lt;p&gt;To me, that feels like a metaphor for where we are right now.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;prometheus-bound&#x2F;prometheus-tweet.png&quot; alt=&quot;Source: my tweet from last October&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
 &lt;hr &#x2F;&gt;
 &lt;h2 id=&quot;session-a-concrete-problem&quot;&gt;Session, a Concrete Problem&lt;a class=&quot;zola-anchor&quot; href=&quot;#session-a-concrete-problem&quot; aria-label=&quot;Anchor link for: session-a-concrete-problem&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;In the chatbot worldview over the past few years, a session has been the key unit for switching tasks. That led to isolation between sessions. Even today, when openclaw is everywhere, we are still deeply influenced by it:&lt;&#x2F;p&gt;
+&lt;p&gt;In the chatbot worldview of the past few years, a session has been the main unit for switching tasks, which naturally led to hard isolation between sessions. Even today, with OpenClaw everywhere, we are still deeply shaped by it:&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;Question: When a user says &quot;switch topics &#x2F; start over&quot;, the process has already fixed the session at startup. Switching a symlink within this turn can only affect the next turn. In your AI-native picture, how do you make &quot;this single message&quot; start from a new session immediately? In group chats, multiple topics often run in parallel. What session organization do you recommend?&lt;&#x2F;p&gt;
+&lt;p&gt;Question: When a user says &quot;switch topics &#x2F; start over&quot;, the process has already pinned the session at startup. Switching a symlink in this turn only affects the next turn. In your AI-native setup, how do you make &quot;this single message&quot; start cleanly in a new session? And in group chats where multiple topics run in parallel, how should sessions be organized?&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
-&lt;p&gt;(Background: from day one, bub grew up in group chats. I call this &quot;socialized evaluation&quot;. It&#x27;s a smarter approach, and if I get the chance, I&#x27;ll write more about it.)&lt;&#x2F;p&gt;
-&lt;p&gt;A session is a form of hard isolation. That means sessions do not perceive each other. A session can only move forward until the task is done, or until people get bored, but context length is limited.&lt;&#x2F;p&gt;
-&lt;p&gt;In the past, we&#x27;ve seen a few session patterns:&lt;&#x2F;p&gt;
+&lt;p&gt;(Context: from day one, bub grew up in group chats. I call this &quot;socialized evaluation&quot;—a more realistic way to test agents, which I plan to write more about later.)&lt;&#x2F;p&gt;
+&lt;p&gt;A session is a form of hard isolation: sessions have no awareness of each other. A session can only move forward until the task is done or people lose interest, while the context window stays finite.&lt;&#x2F;p&gt;
+&lt;p&gt;Over time, a few session patterns emerged:&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;To support longer context in a single session, we got compact and summary.&lt;&#x2F;li&gt;
-&lt;li&gt;To let sessions share the same ancestors and descendants, we got fork and merge.&lt;&#x2F;li&gt;
-&lt;li&gt;To reduce the complexity of the first two, we got handoff. Punch tape and anchors are also influenced by this.&lt;&#x2F;li&gt;
+&lt;li&gt;To stretch a single session over longer contexts, we got compaction and summaries.&lt;&#x2F;li&gt;
+&lt;li&gt;To let sessions share ancestors and branches, we got fork and merge.&lt;&#x2F;li&gt;
+&lt;li&gt;To reduce the complexity of the first two, we got handoffs. Punch tape and anchors were influenced by this as well.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;p&gt;These approaches only address problems within a single session. What should we do when the problem is cross-session?&lt;&#x2F;p&gt;
+&lt;p&gt;All of these only solve single-session problems. What happens when the problem spans across sessions?&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;memory-a-failed-prototype&quot;&gt;Memory, a Failed Prototype&lt;a class=&quot;zola-anchor&quot; href=&quot;#memory-a-failed-prototype&quot; aria-label=&quot;Anchor link for: memory-a-failed-prototype&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;Even though memory has been extremely popular over the past year, and many of my friends and colleagues have invested a lot of experience into it, my evaluation of memory is exactly what the title suggests.&lt;&#x2F;p&gt;
-&lt;p&gt;Memory mainly targets consistency in generation, and it roughly falls into two categories:&lt;&#x2F;p&gt;
+&lt;p&gt;Even though memory has been huge over the past year, and many of my friends and colleagues have put serious effort into it, my take on memory is right there in the heading.&lt;&#x2F;p&gt;
+&lt;p&gt;Memory mainly targets consistency across generations, roughly falling into two buckets:&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;If conversations happen within the same system, how do we keep consistency?&lt;&#x2F;li&gt;
-&lt;li&gt;If conversations happen across different systems, how do we keep consistency?&lt;&#x2F;li&gt;
+&lt;li&gt;How do we keep consistency across conversations within the same system?&lt;&#x2F;li&gt;
+&lt;li&gt;How do we keep consistency across conversations in different systems?&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;p&gt;Let&#x27;s look at how a typical memory system works:&lt;&#x2F;p&gt;
+&lt;p&gt;Here is how a typical memory system works:&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;When a user has a conversation, relevant corpora and preferences are extracted by the model and routed to a memory sidecar for retrieval.&lt;&#x2F;li&gt;
-&lt;li&gt;Given relevance to the user&#x27;s question and the context window, results are ranked and trimmed, then filled into a generation template.&lt;&#x2F;li&gt;
-&lt;li&gt;The template guides the model&#x27;s generation.&lt;&#x2F;li&gt;
+&lt;li&gt;As a user chats, relevant excerpts and preferences are extracted by a model and routed to a memory sidecar for storage and retrieval.&lt;&#x2F;li&gt;
+&lt;li&gt;Based on relevance to the user&#x27;s question and the context budget, results are ranked, trimmed, and stuffed into a prompt template.&lt;&#x2F;li&gt;
+&lt;li&gt;That template then steers the model&#x27;s response.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;p&gt;Cost is deterministic. Most memory systems claim that by introducing a smaller model or pre&#x2F;post steps, they can significantly reduce token cost and latency (for example, a common trick is to drop the facts associated with each memory item) while achieving good enough quality.&lt;&#x2F;p&gt;
-&lt;p&gt;But what matters is another point: consistency is not free:&lt;&#x2F;p&gt;
+&lt;p&gt;The overhead is guaranteed. Most memory systems claim that adding a smaller model or pre&#x2F;post steps cuts token cost and latency (for instance, dropping the underlying facts behind each memory entry) while keeping quality good enough.&lt;&#x2F;p&gt;
+&lt;p&gt;The real catch, though, is that consistency is never free:&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;Extraction is a lossy process, and we require the model to participate deeply in it. If you&#x27;ve ever criticized hallucinations, what makes you accept the extraction step?&lt;&#x2F;li&gt;
-&lt;li&gt;User preferences are broad and not constant. The investment needed to calibrate this will far exceed imagination. If you&#x27;ve looked at knowledge graphs or GraphRAG, you can easily foresee this.&lt;&#x2F;li&gt;
-&lt;li&gt;Most memoryless approaches (for example, Markdown-based ones) are essentially embeddingless approaches. They still cannot solve distortion and drift when switching models.&lt;&#x2F;li&gt;
-&lt;li&gt;As a sidecar, failure should not affect system behavior. So you may not get the consistency you expect.&lt;&#x2F;li&gt;
+&lt;li&gt;Extraction is lossy, and we put the model right in the middle of it. If you complain about hallucinations, why trust the extraction step?&lt;&#x2F;li&gt;
+&lt;li&gt;User preferences are broad and constantly shifting. The effort required to calibrate them is far higher than people expect. Anyone who has worked on knowledge graphs or GraphRAG can see this coming.&lt;&#x2F;li&gt;
+&lt;li&gt;Most &quot;memoryless&quot; approaches (such as Markdown-based ones) are really just embedding-less approaches. They still suffer from distortion and drift when you switch models.&lt;&#x2F;li&gt;
+&lt;li&gt;Because it sits as a sidecar, failures aren&#x27;t supposed to break the main system—which also means you can&#x27;t rely on getting the consistency you wanted.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;p&gt;Will the token and time savings from the past come back at some point? Memory looks full of difficulties. Then what about context, could it be another bright road?&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;context-another-sugar-coated-bullet&quot;&gt;Context, Another Sugar-Coated Bullet&lt;a class=&quot;zola-anchor&quot; href=&quot;#context-another-sugar-coated-bullet&quot; aria-label=&quot;Anchor link for: context-another-sugar-coated-bullet&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;p&gt;Will the tokens and latency you saved earlier come back to bite you later? Memory looks full of traps. So what about context—is that the cleaner way out?&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;context-another-sugar-coated-trap&quot;&gt;Context, Another Sugar-Coated Trap&lt;a class=&quot;zola-anchor&quot; href=&quot;#context-another-sugar-coated-trap&quot; aria-label=&quot;Anchor link for: context-another-sugar-coated-trap&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;In the established meaning of context engineering, it contains everything: the sessions and memory mentioned above, external RAG systems, real-time queries on the internet, and knowledge from various business systems.&lt;&#x2F;p&gt;
-&lt;p&gt;It&#x27;s hard for me to imagine anything that cannot be put into this basket. So we can simply assume that, in this worldview, context will keep expanding until it exceeds a fixed window limit. That&#x27;s also where most people&#x27;s obsession with context management begins: truncate, add retrieval constraints, add hand-coded rules, and try to find a large enough, high-quality context to solve the problem.&lt;&#x2F;p&gt;
-&lt;p&gt;I want to offer two counterexamples:&lt;&#x2F;p&gt;
+&lt;p&gt;In the way people usually talk about context engineering, the basket holds everything: sessions, memory, external RAG pipelines, live web lookups, and data from business systems.&lt;&#x2F;p&gt;
+&lt;p&gt;It&#x27;s hard to think of anything that wouldn&#x27;t get tossed into that basket. So in this worldview, context inevitably keeps growing until it hits a fixed window limit. That&#x27;s where the obsession with context management starts: truncating, adding retrieval filters, writing hand-tuned rules, all trying to pack a big enough, high-quality context to solve the task.&lt;&#x2F;p&gt;
+&lt;p&gt;Two counterexamples come to mind:&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;In a well-known evaluation of long-context capability, besides the GPT family, most models show cliff-like quality degradation as context grows. And because each model has a different capability boundary, context management can hardly be directly portable across all models and agent systems.&lt;&#x2F;li&gt;
-&lt;li&gt;Another example is &quot;lobsters attacking the moon&quot;. A Kimi staff member once suggested that users should use caching mechanisms to design lobsters, and avoid certain time periods to release load. The complexity of context management makes this request almost absurd. I would even criticize it as a form of laziness.&lt;&#x2F;li&gt;
+&lt;li&gt;In a well-known long-context benchmark, outside the GPT family, most models suffer a sharp drop in quality as context grows. And because every model has a different capability boundary, a context management scheme rarely carries over cleanly across models and agent systems.&lt;&#x2F;li&gt;
+&lt;li&gt;Another example is the &quot;claws overwhelming Moonshot&quot; episode: a Kimi engineer once advised users to lean on caching when building OpenClaw bots and to avoid peak hours to ease server load. When context management gets so convoluted that users are asked to schedule around load, something is broken. I&#x27;d even call it laziness in system design.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;p&gt;Abstraction leakage is a serious system design problem. When we rely on certain established context management mechanisms to handle all of this, it also means there will be enough ways to break system reliability.&lt;&#x2F;p&gt;
+&lt;p&gt;Abstraction leakage is a serious engineering problem. When everything leans on heavyweight context management, there are just too many ways for reliability to break down.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;smarter-with-fewer-assumptions&quot;&gt;Smarter, With Fewer Assumptions&lt;a class=&quot;zola-anchor&quot; href=&quot;#smarter-with-fewer-assumptions&quot; aria-label=&quot;Anchor link for: smarter-with-fewer-assumptions&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;From the beginning, bub was not designed as a &quot;persistent conversation system&quot;. We designed it to work over a sufficiently long context, an endless tape. On day one it had to face socialized tasks in group chats. Problems keep appearing, tasks keep forming, and then keep ending. In such a diverse and complex setting, every turn may face a new goal. It does not, and cannot, require a state that continues forever, and it does not even require a conversation ancestor that must be inherited.&lt;&#x2F;p&gt;
-&lt;p&gt;Looking back at the idea that once scared me to create, an endless punch tape with anchors on it has worked well on bub. When we cross context boundaries or hit system failures, it gives us a chance to have repair methods that are simple and reliable enough.&lt;&#x2F;p&gt;
-&lt;p&gt;But in real-world tasks, there is no punch tape, and there will not truly be an anchor at some milestone. The point is an action: construct, not inherit. When a task appears, as humans we do not shove all history into the window. We do two things: explore and choose.&lt;&#x2F;p&gt;
+&lt;p&gt;From day one, bub was never designed as a &quot;persistent conversation system.&quot; We built it to run over a single long log—an endless tape. Right out of the gate it had to deal with messy group chats where questions pop up, tasks form, and tasks end. In a setting that varied, every turn can have a fresh goal. It doesn&#x27;t need, and can&#x27;t assume, a single state that lives forever or a conversation history that must always be inherited.&lt;&#x2F;p&gt;
+&lt;p&gt;Looking back at an idea that initially felt too bold to build, an endless punch tape with anchors has worked surprisingly well on bub. When we cross context boundaries or hit failures, recovery stays simple and dependable.&lt;&#x2F;p&gt;
+&lt;p&gt;In real life, of course, there is no literal punch tape or milestone anchor. The real shift is an action: &lt;strong&gt;construct, don&#x27;t inherit.&lt;&#x2F;strong&gt; When a task shows up, humans don&#x27;t shove their entire history into working memory. We do two things: explore and choose.&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;Explore may include history, external systems, memory, or even real-time queries.&lt;&#x2F;li&gt;
-&lt;li&gt;Choose means discarding most irrelevant content, keeping only the minimal sufficient material.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Explore&lt;&#x2F;strong&gt; can pull from history, external systems, memory, or live queries.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Choose&lt;&#x2F;strong&gt; means discarding almost everything irrelevant and keeping only the minimal material needed.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;p&gt;Context engineering defaults to increment, extension, and managing expansion. It assumes state must be maintained, so it introduces caching, extraction, merging, compression, and forking. Every layer is trying to patch the same premise: history cannot be dropped. But the reality is that they cannot carry enough history.&lt;&#x2F;p&gt;
-&lt;p&gt;Practice on bub gave me a simpler answer: history can be dropped. More precisely, history does not need to be inherited by default. It&#x27;s just a library of materials. Query it when needed, ignore it when not.&lt;&#x2F;p&gt;
-&lt;p&gt;This is also where tape matters. It&#x27;s not about recording everything; it&#x27;s about enabling &quot;read on demand&quot;. It turns state from an &quot;ongoing burden&quot; into an &quot;optional resource&quot;. When context is no longer a monotonic function, cache is just an optimization, not a lifeline; memory is just an index, not a personality; session is just a boundary, not an identity.&lt;&#x2F;p&gt;
-&lt;p&gt;Being smarter does not mean introducing more mechanisms. It means assuming less.&lt;&#x2F;p&gt;
+&lt;p&gt;Context engineering defaults to accumulation, extension, and managing growth. It assumes state must be carried forward, so it layers on caching, extraction, merging, compression, and forking. Every layer patches the same premise: history cannot be dropped. Yet in practice, none of them can hold enough history anyway.&lt;&#x2F;p&gt;
+&lt;p&gt;Building bub gave me a simpler answer: history can be dropped. More precisely, history doesn&#x27;t have to be inherited by default. It&#x27;s just a library of raw material—query it when you need it, ignore it when you don&#x27;t.&lt;&#x2F;p&gt;
+&lt;p&gt;That&#x27;s the real point of tape. It&#x27;s not about keeping everything in view; it&#x27;s about making read-on-demand possible. It turns state from an ongoing burden into an optional resource. Once context stops being a monotonically growing blob, caching is just an optimization rather than a lifeline; memory is just an index rather than a personality; a session is just a boundary rather than an identity.&lt;&#x2F;p&gt;
+&lt;p&gt;Being smarter doesn&#x27;t mean adding more machinery. It means assuming less.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;simplicity&quot;&gt;Simplicity&lt;a class=&quot;zola-anchor&quot; href=&quot;#simplicity&quot; aria-label=&quot;Anchor link for: simplicity&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;When I wrote down the title, &quot;Prometheus Bound&quot;, I thought I was criticizing a kind of bondage.&lt;&#x2F;p&gt;
-&lt;p&gt;We are used to metaphors, imagining the model as suppressed fire, a force constrained by engineering systems. But maybe the problem is not that dramatic. The model is not imprisoned. It is just misused within a wrong organization.&lt;&#x2F;p&gt;
-&lt;p&gt;Task appears, construct context, complete task, end.
-Next turn, start over.
-When we stop building systems on top of &quot;persistent state&quot;, a lot of complexity disappears naturally.&lt;&#x2F;p&gt;
-&lt;p&gt;If the system is clear enough, we don&#x27;t need myths.
+&lt;p&gt;When I wrote down the title &lt;em&gt;&quot;Prometheus Bound&quot;&lt;&#x2F;em&gt;, I thought I was criticizing a form of bondage.&lt;&#x2F;p&gt;
+&lt;p&gt;We love metaphors—picturing the model as stolen fire held back by clumsy engineering. Maybe it&#x27;s not that dramatic. The model isn&#x27;t imprisoned. It&#x27;s just placed inside the wrong structure.&lt;&#x2F;p&gt;
+&lt;p&gt;A task arrives, you construct context, finish the task, and stop.
+Next turn, start fresh.
+Once we stop building systems on top of &quot;persistent state,&quot; a lot of complexity simply disappears.&lt;&#x2F;p&gt;
+&lt;p&gt;When a system is clear enough, we don&#x27;t need myths.
 And we don&#x27;t need Prometheus.&lt;&#x2F;p&gt;
 &lt;hr &#x2F;&gt;
-&lt;p&gt;Of course, every system exists because there were real problems it tried to solve. This post contains a lot of criticism to express a viewpoint, but that does not mean those systems are meaningless.&lt;&#x2F;p&gt;
-&lt;p&gt;Again, thanks to bub and my friends, for giving me a chance to feel and express all of this more deeply.&lt;&#x2F;p&gt;
+&lt;p&gt;Of course, every system exists because it set out to solve a real problem. This post takes a critical tone to sharpen a point of view, not to claim those systems have no value.&lt;&#x2F;p&gt;
+&lt;p&gt;Thanks again to bub and my friends for giving me the space to think this through and put it into words.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;recommended-reading&quot;&gt;Recommended Reading&lt;a class=&quot;zola-anchor&quot; href=&quot;#recommended-reading&quot; aria-label=&quot;Anchor link for: recommended-reading&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;frostming.com&#x2F;posts&#x2F;2026&#x2F;create-a-claw&#x2F;&quot;&gt;What does it take to create a lobster?&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;zh&#x2F;posts&#x2F;reinvent-the-punch-tape&#x2F;&quot;&gt;Reinvent the punch tape&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a href=&quot;&#x2F;posts&#x2F;reinvent-the-punch-tape&#x2F;&quot;&gt;Reinventing the Punch Tape&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;psiace&#x2F;bub&quot;&gt;bub&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;www.piglei.com&#x2F;articles&#x2F;ai-programming-is-a-new-framework&#x2F;&quot;&gt;AI Programming Is a New Framework&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
@@ -426,42 +421,42 @@ And we don&#x27;t need Prometheus.&lt;&#x2F;p&gt;
         <id>https://psiace.me/posts/reinvent-the-punch-tape/</id>
         
         <content type="html" xml:base="https://psiace.me/posts/reinvent-the-punch-tape/">&lt;blockquote&gt;
-&lt;p&gt;Hi, I&#x27;m &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&quot;&gt;PsiACE&lt;&#x2F;a&gt;. This idea was born about 4 months ago when I was still working toward better GraphRAG. I have some experience with Agents and databases over the past few years—feel free to read my previous posts.&lt;&#x2F;p&gt;
+&lt;p&gt;Hi, I&#x27;m &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&quot;&gt;PsiACE&lt;&#x2F;a&gt;. This idea first came to me about four months ago while I was still working on better GraphRAG. I&#x27;ve spent the past few years working on agents and databases; feel free to check out my earlier posts.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;tl-dr&quot;&gt;TL;DR&lt;a class=&quot;zola-anchor&quot; href=&quot;#tl-dr&quot; aria-label=&quot;Anchor link for: tl-dr&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;Agent systems tend to grow complex: forking, rollback, short-term and long-term memory, carefully designed compression and truncation.&lt;&#x2F;p&gt;
-&lt;p&gt;The more engineering invested, the harder the behavior becomes to predict. I think it&#x27;s time to reinvent the punch tape: an Agent has only one deterministic session. It is perpetual—never ending, never forking, only moving forward. On this endless punch tape, you can always reliably retrieve the small piece of context you need most at that moment.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;strong&gt;Let interactions happen as naturally as in the real world.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;Real human interaction never truly forks into multiple equally real timelines, nor does it erase what has happened through rollback. Conversations may wander off-topic, correct mistakes, switch tasks, or start a new phase—but they always happen along the same continuous timeline.&lt;&#x2F;p&gt;
+&lt;p&gt;Agent systems easily grow complex: forking, rollback, short-term and long-term memory, and elaborate compression or truncation schemes.&lt;&#x2F;p&gt;
+&lt;p&gt;The more machinery we pile on, the harder the behavior becomes to predict. I think it&#x27;s time to reinvent the punch tape: an agent has only one deterministic session. It is perpetual, never ending and never forking, only moving forward. Along that endless tape, you can reliably retrieve the small slice of context you need at any given moment.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Let interactions unfold as naturally as they do in the real world.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Real human interaction never forks into parallel, equally real timelines, nor does it erase what happened through a rollback. Conversations wander off-topic, correct mistakes, switch tasks, or move into a new phase, all along the same continuous timeline.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;the-endless-tape&quot;&gt;The Endless Tape&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-endless-tape&quot; aria-label=&quot;Anchor link for: the-endless-tape&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;&lt;strong&gt;The foundation of an Agent should be a long tape&lt;&#x2F;strong&gt;—yes, a log.&lt;&#x2F;p&gt;
-&lt;p&gt;Beyond simple conversation history, the log should record what happened: a tool result, a key decision, a phase transition—all written as facts. Once a fact is written, it is never modified or replaced with a lossy substitute.&lt;&#x2F;p&gt;
-&lt;p&gt;You can always go back to any point in time and see what actually happened—not a version that was later revised, compressed, or rewritten. The purpose of the log is not just to let the model read through history, but to make the Agent&#x27;s behavior easier to verify.&lt;&#x2F;p&gt;
-&lt;p&gt;On top of this long tape, &lt;strong&gt;the Agent computes state&lt;&#x2F;strong&gt;.&lt;&#x2F;p&gt;
-&lt;p&gt;Naturally, we should use state computed from the log—instead of &quot;memory&quot;—to support queries and context assembly, rather than replacing facts with summaries or compressed content. It&#x27;s somewhat like a materialized view in a database: it can be discarded, it can be rebuilt, and it should be able to explain where each piece of state comes from.&lt;&#x2F;p&gt;
-&lt;p&gt;At any moment, the system simply picks a new starting point, rebuilds state from the log, and continues execution.&lt;&#x2F;p&gt;
-&lt;p&gt;Anchors are introduced precisely for this purpose.&lt;&#x2F;p&gt;
-&lt;p&gt;If you rebuild state from the beginning of the log every time, the system eventually becomes unwieldy and hits context limits. &lt;strong&gt;Anchors provide a set of explicit rebuild starting points&lt;&#x2F;strong&gt;, expressing &quot;from here, the state is stable enough to continue working.&quot; Anchors don&#x27;t delete history, nor do they summarize it—they just tell the system where to start counting.&lt;&#x2F;p&gt;
-&lt;p&gt;An anchor is typically created by a handoff. When the Agent recognizes that the phase has changed, or that continuing from the current rebuild starting point would make state messy, it performs a handoff: it writes the minimal structured state still necessary for the next phase into the log, creates a new anchor, and subsequent state rebuilds start from that new anchor.&lt;&#x2F;p&gt;
-&lt;p&gt;What gets packaged here is not a summary of history, but state oriented toward the next phase; history remains complete in the log. The thread doesn&#x27;t break, nor does it fork—it just keeps moving forward.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;The foundation of an agent should be a long tape&lt;&#x2F;strong&gt;—in other words, a log.&lt;&#x2F;p&gt;
+&lt;p&gt;Beyond plain chat history, the log should record what actually happened: a tool result, a key decision, a phase transition, all appended as facts. Once a fact is written, it is never mutated or replaced with a lossy substitute.&lt;&#x2F;p&gt;
+&lt;p&gt;You can always go back to any point in time and see what really happened, not a version that was later revised, compressed, or rewritten. The point of the log is not just to let the model read back through history, but to make the agent&#x27;s behavior verifiable.&lt;&#x2F;p&gt;
+&lt;p&gt;On top of this long tape, &lt;strong&gt;the agent computes state&lt;&#x2F;strong&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;Rather than relying on &quot;memory&quot; that swaps out facts for summaries or compressed text, we should compute current state from the log to support queries and context assembly. It works much like a materialized view in a database: it can be discarded, rebuilt, and traced back to its source.&lt;&#x2F;p&gt;
+&lt;p&gt;At any point, the system simply picks a starting point, rebuilds state from the log, and keeps going.&lt;&#x2F;p&gt;
+&lt;p&gt;That is what anchors are for.&lt;&#x2F;p&gt;
+&lt;p&gt;Rebuilding state from the start of the log every time eventually gets slow and runs into context limits. &lt;strong&gt;Anchors mark explicit starting points for rebuilding state&lt;&#x2F;strong&gt;, saying: &quot;from here on, the state is stable enough to continue.&quot; Anchors don&#x27;t delete history or summarize it. They just tell the system where to start counting.&lt;&#x2F;p&gt;
+&lt;p&gt;An anchor is usually created by a handoff. When the agent notices that the phase has shifted, or that continuing from the current anchor would clutter the state, it performs a handoff: it appends the minimal structured state needed for the next phase, sets a new anchor, and rebuilds from there going forward.&lt;&#x2F;p&gt;
+&lt;p&gt;What gets packaged here is not a summary of the past, but working state for the next phase. The full history remains intact in the log. The thread never breaks or forks; it just keeps moving forward.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;the-wheel-rolls-forward&quot;&gt;The Wheel Rolls Forward&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-wheel-rolls-forward&quot; aria-label=&quot;Anchor link for: the-wheel-rolls-forward&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;&lt;strong&gt;Agents don&#x27;t really fork.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;Forking essentially creates multiple equally real futures, but the real world has only one &quot;now.&quot; You can change direction, but you can&#x27;t branch what has already happened into another timeline.&lt;&#x2F;p&gt;
-&lt;p&gt;Many scenarios that seem to require forking are more naturally expressed as handoffs. You don&#x27;t need to create a parallel thread—you just acknowledge that you&#x27;ve entered a new phase. You&#x27;re still moving forward on the same thread, just rebuilding state from a new anchor. The past still exists in the log, ready to be queried and referenced at any time, but it doesn&#x27;t need to become a parallel world.&lt;&#x2F;p&gt;
-&lt;p&gt;Similarly, &lt;strong&gt;Agents don&#x27;t really roll back.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;Rollback means undoing what has already happened, but in real interaction, correction isn&#x27;t done by erasing the past—it&#x27;s done by adding new facts. From an engineering perspective, rollback changes state, but we only allow state to be changed by new facts; we don&#x27;t allow old facts to disappear.&lt;&#x2F;p&gt;
-&lt;p&gt;The essence of &quot;rollback requirements&quot; is a context assembly problem. You want to ignore certain fragments in this execution, emphasize others, and guide the model to reason in a different direction. This doesn&#x27;t require modifying the log or returning to an old state—it just requires selecting a different working set when assembling context.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;strong&gt;Agents also don&#x27;t really rely on various &quot;memory tricks.&quot;&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;Multi-layer summaries, repeated compression, and complex heuristics may work in the short term, but over time they introduce noise, uncertainty, and inexplicability. It becomes harder and harder to distinguish what is fact, what is a model-generated generalization, and what is residual error from compression.&lt;&#x2F;p&gt;
-&lt;p&gt;Retrieval and recall from history are still necessary. You can pull original text fragments from the same thread&#x27;s history, or pull evidence from external data sources, and temporarily assemble them into the current context. But lossy compression should never quietly replace history.&lt;&#x2F;p&gt;
+&lt;p&gt;Forking creates multiple equally real futures, whereas the real world only has one &quot;now.&quot; You can change direction, but you can&#x27;t split what already happened into a separate timeline.&lt;&#x2F;p&gt;
+&lt;p&gt;Most cases that look like they need forking are more naturally expressed as handoffs. You don&#x27;t need a parallel thread; you just acknowledge that you&#x27;ve entered a new phase. You stay on the same thread and rebuild state from a new anchor. The past remains in the log, ready to be queried and referenced at any time, without turning into a parallel universe.&lt;&#x2F;p&gt;
+&lt;p&gt;Likewise, &lt;strong&gt;agents don&#x27;t really roll back.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Rollback means undoing what already happened, but in real interaction we correct mistakes by adding new facts, not erasing old ones. From an engineering standpoint, rollback changes state, yet we should only let new facts change state rather than letting old facts disappear.&lt;&#x2F;p&gt;
+&lt;p&gt;What people call a &quot;rollback requirement&quot; is really a context assembly problem. You want to ignore certain fragments in this run, emphasize others, and steer the model in a different direction. That doesn&#x27;t require mutating the log or reverting to an old state; it just means selecting a different working set when assembling context.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Agents don&#x27;t really need &quot;memory tricks&quot; either.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Multi-layer summaries, repeated compression, and elaborate heuristics may help in the short term, but over time they introduce noise and uncertainty, making behavior harder to explain. It gets harder and harder to tell what is a fact, what is a model-generated generalization, and what is residual error from compression.&lt;&#x2F;p&gt;
+&lt;p&gt;Retrieval and recall from history are still necessary. You can pull raw excerpts from earlier in the same thread, or bring in evidence from external sources, and temporarily include them in the current context. What you should never let happen is lossy compression quietly replacing history.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;the-new-punch-tape-computer&quot;&gt;The New Punch Tape Computer&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-new-punch-tape-computer&quot; aria-label=&quot;Anchor link for: the-new-punch-tape-computer&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;This design thus becomes simple.&lt;&#x2F;p&gt;
-&lt;p&gt;Maintain an endlessly forward-moving thread, continuously appending facts. Use anchors to express phase transitions, use context assembly to control the window for each execution, allow on-demand reading from history and external data sources, and prevent lossy results from becoming new truth.&lt;&#x2F;p&gt;
-&lt;p&gt;Agents should fully leverage everything we&#x27;ve built in storage, computation, and other domains. &quot;More reliable interaction&quot; will beat &quot;smarter memory.&quot;&lt;&#x2F;p&gt;
+&lt;p&gt;That keeps the design simple.&lt;&#x2F;p&gt;
+&lt;p&gt;Maintain one thread that only moves forward, continuously appending facts. Use anchors to mark phase transitions, use context assembly to bound each run&#x27;s window, read from history and external sources on demand, and never let lossy summaries become the new source of truth.&lt;&#x2F;p&gt;
+&lt;p&gt;Agents should build on everything we&#x27;ve already learned in storage, computing, and systems engineering. &quot;More reliable interaction&quot; will beat &quot;smarter memory.&quot;&lt;&#x2F;p&gt;
 </content>
         
     </entry>
@@ -499,22 +494,22 @@ Even though the track is crowded and no longer hot, my team and I still delivere
 over the past year — 95% accuracy in domain-specific evaluations, and overall cost reduced to a
 level comparable to vector plus full-text hybrid indexes.
 It almost paved the road for wider adoption of graph-based document RAG.&lt;&#x2F;p&gt;
-&lt;p&gt;Work-driven outputs also created some positive impact.
-In March, when I researched MCP integration, I designed and implemented the first MCP
-integration in the LlamaIndex ecosystem, and contributed it upstream as llama-index-tools-mcp.
-After the community refined it further, it became a top 2% download package in the Python ecosystem.&lt;&#x2F;p&gt;
+&lt;p&gt;Side outputs from day-to-day work also had some unexpected reach.
+In March, while researching MCP integration, I designed and implemented the first MCP
+integration in the LlamaIndex ecosystem and contributed it upstream as &lt;code&gt;llama-index-tools-mcp&lt;&#x2F;code&gt;.
+After the community built on it further, it grew into a top 2% package by downloads in the Python ecosystem.&lt;&#x2F;p&gt;
 &lt;p&gt;I am not a workaholic or a researcher.
-If we talk about code taste, among the colleagues I have worked with, I am probably just average.
-Even so, I can still shine.
-In the NebulaGraph community awards at the end of 2025, I was recognized by my peers.
+When it comes to code taste, among the colleagues I have worked with, I am probably just average.
+Even so, I can still contribute meaningfully.
+At NebulaGraph&#x27;s 2025 year-end community awards, I was recognized by my peers.
 Thanks to everyone for the support and help.
-Though our paths are far apart, we will meet again.&lt;&#x2F;p&gt;
+Our paths may diverge for now, but I&#x27;m sure we&#x27;ll cross again.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;may-open-source-bless-us&quot;&gt;May Open Source Bless Us&lt;a class=&quot;zola-anchor&quot; href=&quot;#may-open-source-bless-us&quot; aria-label=&quot;Anchor link for: may-open-source-bless-us&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;Because the GenAI platform I work on is a commercial product, my open-source participation
-has changed.
-More often now, I do things from the angle of requirement research and delivery.
-The llama-index-tools-mcp mentioned above is one such result.&lt;&#x2F;p&gt;
+&lt;p&gt;Because the GenAI platform I worked on was a commercial product, the way I participate in open source
+shifted a bit.
+More often now, my contributions start from real product research and delivery needs.
+&lt;code&gt;llama-index-tools-mcp&lt;&#x2F;code&gt; was one example of that.&lt;&#x2F;p&gt;
 &lt;p&gt;I also explored coding agents.
 Following ampcode&#x27;s article, I made a simple Python implementation.
 Later explorations became the foundation of my PyCon China 2025 talk,
@@ -534,8 +529,8 @@ Even so, I still have too many promises left behind and failed to deliver.&lt;&#
 &lt;&#x2F;h2&gt;
 &lt;p&gt;The most important change this year is that, because I moved to Hangzhou for work at the end
 of the year, I finally ended a four-year long-distance relationship, now in its eighth year.
-I also unlocked more memories with my girlfriend, like practicing &quot;goldfish mouth&quot; at G.E.M.&#x27;s
-concert, and getting fan-made materials from wmls at a Mayday concert.&lt;&#x2F;p&gt;
+I also collected more memories with my girlfriend, like practicing the &quot;goldfish mouth&quot; face at G.E.M.&#x27;s
+concert and receiving fan-made merch from fellow fans at a Mayday concert.&lt;&#x2F;p&gt;
 &lt;p&gt;I tried to pick up new skills through learning.
 I can still only play &quot;Lan Hua Cao&quot; by following the sheet, but at least I can recognize
 my guitar chords again.
@@ -547,10 +542,10 @@ For a while they would scratch the door open at midnight and jump onto me to rav
 Honestly, I have not taken good enough care of them.
 But Goji still shows me his little belly, and Aloe has been willing to come over for a tiny bite
 of cat treat after we moved to Hangzhou.&lt;&#x2F;p&gt;
-&lt;p&gt;Life, oh life.
-Days and nights, but when I pick up the pen I do not know what to write.
-Things are okay, no big storms.
-In a recent checkup, I did not see fatty liver on the report anymore.&lt;&#x2F;p&gt;
+&lt;p&gt;Life goes on.
+Day after day, yet when I sit down to write about it, I hardly know where to begin.
+Things are steady, with no major storms.
+At my latest checkup, fatty liver didn&#x27;t even show up on the report anymore.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;a-few-lines-for-ai&quot;&gt;A Few Lines for AI&lt;a class=&quot;zola-anchor&quot; href=&quot;#a-few-lines-for-ai&quot; aria-label=&quot;Anchor link for: a-few-lines-for-ai&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;Aside from some changes in efficiency, process, and rhythm, my work and life have not been
@@ -597,8 +592,8 @@ These metrics are valuable to maintainers because they reduce uncertainty when c
 &lt;p&gt;When a system is placed in real environments, real load, and real dependencies, is its behavior predictable?&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;p&gt;Once others use a system, their usage almost always deviates from the designer&#x27;s intent.
-The value of tests is not to enumerate all paths.
-It is to use executable cases to make expected behavior and boundary conditions explicit and fixed.&lt;&#x2F;p&gt;
+The value of tests is not to enumerate every path.
+It is to use executable cases to make expected behavior and boundary conditions explicit and durable.&lt;&#x2F;p&gt;
 &lt;p&gt;When those boundaries are clear:&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;Maintainers know which behaviors must not be broken.&lt;&#x2F;li&gt;
@@ -644,7 +639,7 @@ Many issues surface precisely in that gap between assumption and reality.&lt;&#x
 &lt;ul&gt;
 &lt;li&gt;Using real services for tests whenever possible.&lt;&#x2F;li&gt;
 &lt;li&gt;Not treating docs or compatibility claims as engineering facts.&lt;&#x2F;li&gt;
-&lt;li&gt;Keeping failure cases long term as part of regression tests.&lt;&#x2F;li&gt;
+&lt;li&gt;Keeping failure cases in the regression suite over the long term.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;The value of these tests is:&lt;&#x2F;p&gt;
 &lt;ul&gt;
@@ -655,7 +650,7 @@ Many issues surface precisely in that gap between assumption and reality.&lt;&#x
 They are about keeping maintainer judgment consistent with user reality.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;testing-confidence-a-shared-understanding-of-failure&quot;&gt;Testing confidence: a shared understanding of failure&lt;a class=&quot;zola-anchor&quot; href=&quot;#testing-confidence-a-shared-understanding-of-failure&quot; aria-label=&quot;Anchor link for: testing-confidence-a-shared-understanding-of-failure&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;Across these practices, I have formed a stable view:&lt;&#x2F;p&gt;
+&lt;p&gt;Across these practices, I have settled on a simple view:&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;Testing confidence is not that a system &quot;rarely fails,&quot; but that when failures happen, maintainers and users share a consistent understanding of their nature.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
@@ -734,7 +729,7 @@ Early Databend was a large practice field; I touched most corners and learned ho
 &lt;p&gt;I met Xuanwo when he was handling the website move.
 The storage access layer then was dal, designed by Zhao to favor object storage while staying HDFS friendly.
 Xuanwo suggested a rewrite into a general interface, so dal2 was built and later spun out as opendal.&lt;&#x2F;p&gt;
-&lt;p&gt;Cai built the early WebHDFS integration; Databend aslo added Hive support.
+&lt;p&gt;Cai built the early WebHDFS integration; Databend also added Hive support.
 Many data companies had similar needs, so opendal drew attention; with tison&#x27;s help it entered foundation incubation.&lt;&#x2F;p&gt;
 &lt;p&gt;Before opendal I was just a salaried engineer writing open source.
 Here I felt trust and cooperation without a profit goal — “community over code.”&lt;&#x2F;p&gt;
@@ -743,7 +738,7 @@ Here I felt trust and cooperation without a profit goal — “community over co
 &lt;&#x2F;h2&gt;
 &lt;p&gt;After a year of full-time work I went to Macau for Applied Math and Data Science.
 Maybe it was too much time indoors, maybe feeling not good enough; I wanted to get out.&lt;&#x2F;p&gt;
-&lt;p&gt;Math classes were heavy; convex optimization cost hair but I made it through.
+&lt;p&gt;Math classes were heavy; convex optimization nearly cost me my hair, but I made it through.
 AI and LLM work entered daily life: Meta&#x27;s SAM for segmentation, CLIP for interactive captioning, a small nanogpt with tweaks to model structure, optimizers, and schedulers.&lt;&#x2F;p&gt;
 &lt;p&gt;I stayed close to Databend: compiler and Rust optimizations with a few talks; studying lakeFS and HuggingFace data; KubeSphere 4.0 integration and a Databend playground; an online hackathon; most Chinese docs plus an LLM workflow to translate English docs; I even skipped class to join the debate on opening enterprise source.&lt;&#x2F;p&gt;
 &lt;p&gt;At ApacheCon 2023 I met Xuanwo in person; we each gave an OpenDAL talk.
@@ -774,7 +769,7 @@ At Rust Conf 2025 I met Leiysky and Andy; they and tison were starting a new pro
 Later that year at PyCon I spoke on coding agents and met many friends from chat groups.&lt;&#x2F;p&gt;
 &lt;p&gt;Side projects:&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;First MCP integration for Llama Index, with the initial implementation contributed to the official repo.&lt;&#x2F;li&gt;
+&lt;li&gt;First MCP integration for LlamaIndex, with the initial implementation contributed to the official repo.&lt;&#x2F;li&gt;
 &lt;li&gt;First agentclientprotocol Python SDK, adopted as an official SDK with help from JetBrains friends.&lt;&#x2F;li&gt;
 &lt;li&gt;Visited their Shanghai office and carried home a basket of swag.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
@@ -825,7 +820,7 @@ Maintainer, ACP Python SDK&lt;&#x2F;p&gt;
         
     </entry>
     <entry xml:lang="en">
-        <title>Live a Little · Part 1 (2016–2021) </title>
+        <title>Live a Little · Part 1 (2016–2021)</title>
         <published>2025-10-20T00:00:00+00:00</published>
         <updated>2025-10-20T00:00:00+00:00</updated>
         
@@ -862,7 +857,7 @@ I barely understood it, but teenage bravado kept me going.&lt;&#x2F;p&gt;
 Campus was huge; even the pre-pandemic shuttle only covered half of it.
 Math never came easy, yet coding let me build things, so I stuck with it.&lt;&#x2F;p&gt;
 &lt;p&gt;In 2018 I tried to take algorithms and English seriously while already living inside Linux.
-I devoured GNU and Free Software Foundation histories and helped the GNU.org proofread articles.
+I devoured GNU and Free Software Foundation histories and helped proofread articles for GNU.org.
 I barely knew tools beyond basic git, so seniors merged patches for me.
 Mailing lists introduced me to Junyu, whose WebP image service would later go viral on Twitter.&lt;&#x2F;p&gt;
 &lt;p&gt;That year I also wrote to the fresh &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;leetcode.cn&#x2F;&quot;&gt;LeetCode China&lt;&#x2F;a&gt; launch to volunteer for solution translations.
@@ -883,7 +878,7 @@ I never imagined a future job would have me writing Rust for real.&lt;&#x2F;p&gt
 &lt;&#x2F;h2&gt;
 &lt;p&gt;Translation carried me farther than I expected.
 In 2019 &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;linux.cn&#x2F;lctt&#x2F;&quot;&gt;LCTT&lt;&#x2F;a&gt; was still the most vibrant Linux community in China.
-There I met Wang and teacher Bai Huancheng; we even planned a book that never shipped, yet that collaboration remains unforgettable.&lt;&#x2F;p&gt;
+There I met Wang and Bai Huancheng; we even planned a book that never shipped, yet that collaboration remains unforgettable.&lt;&#x2F;p&gt;
 &lt;p&gt;Python was booming.
 I picked up Flask, Django, and FastAPI and became a maintainer of &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;audreyfeldroy&#x2F;cookiecutter-pypackage&quot;&gt;audreyfeldroy&#x2F;cookiecutter-pypackage&lt;&#x2F;a&gt;, a project with thousands of stars.
 Audrey Feldroy and Daniel Roy “Pydanny” Greenfeld still run that legendary two-person shop.&lt;&#x2F;p&gt;
@@ -909,7 +904,7 @@ I donated to the inaugural &lt;a rel=&quot;nofollow noreferrer external&quot; hr
 &lt;&#x2F;h2&gt;
 &lt;p&gt;The exam was a mess — I was still fixing lint in &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;xi-editor&#x2F;xi-editor&quot;&gt;xi-editor&lt;&#x2F;a&gt; during review weeks.
 I interviewed with Wasmedge for an internship, learned about WebAssembly and the ERC20 standard, and my solution was eventually adopted by the community.
-And forked &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&#x2F;riteraft&quot;&gt;riteraft&lt;&#x2F;a&gt; and &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&#x2F;ritelinked&quot;&gt;ritelinked&lt;&#x2F;a&gt; from Meilisearch and Hashlink, respectively, earning a modest following.
+I also forked &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&#x2F;riteraft&quot;&gt;riteraft&lt;&#x2F;a&gt; and &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&#x2F;ritelinked&quot;&gt;ritelinked&lt;&#x2F;a&gt; from Meilisearch and Hashlink, respectively, earning a modest following.
 I also interviewed with PingCAP for &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;ti-community-infra&#x2F;tichi&quot;&gt;TiChi&lt;&#x2F;a&gt;, learning Prow deployment the hard way.&lt;&#x2F;p&gt;
 &lt;p&gt;Meanwhile I contributed to &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;datafuselabs&#x2F;databend&quot;&gt;Databend&lt;&#x2F;a&gt; across CI, fuzzing, and upstream Arrow and SQL parser changes.
 Back then Databend had maybe ten people.
@@ -1052,7 +1047,7 @@ That’s how to build responsibly in the AI age.&lt;&#x2F;p&gt;
         <id>https://psiace.me/posts/acp-and-python-sdk/</id>
         
         <content type="html" xml:base="https://psiace.me/posts/acp-and-python-sdk/">&lt;blockquote&gt;
-&lt;p&gt;I&#x27;m &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&quot;&gt;PsiACE&lt;&#x2F;a&gt;. My recent work focuses on Agent and RAG: &lt;strong&gt;less metaphysics, more getting the feedback loop working&lt;&#x2F;strong&gt;, making systems that can explain themselves clearly, run stably, and be replayed and switched.&lt;&#x2F;p&gt;
+&lt;p&gt;I&#x27;m &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&quot;&gt;PsiACE&lt;&#x2F;a&gt;. My recent work focuses on agents and RAG: &lt;strong&gt;less mystique, more working loops&lt;&#x2F;strong&gt;—building systems that are easy to explain, reliable to run, replayable, and swappable.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;tl-dr&quot;&gt;TL;DR&lt;a class=&quot;zola-anchor&quot; href=&quot;#tl-dr&quot; aria-label=&quot;Anchor link for: tl-dr&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
@@ -1200,22 +1195,22 @@ That’s how to build responsibly in the AI age.&lt;&#x2F;p&gt;
         <id>https://psiace.me/posts/agent-has-no-secret/</id>
         
         <content type="html" xml:base="https://psiace.me/posts/agent-has-no-secret/">&lt;blockquote&gt;
-&lt;p&gt;I&#x27;m &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&quot;&gt;PsiACE&lt;&#x2F;a&gt;. My recent work focuses on Agent and RAG: &lt;strong&gt;less metaphysics, more getting the feedback loop working&lt;&#x2F;strong&gt;, making systems that can explain themselves clearly, run stably, and be replayed and switched.&lt;&#x2F;p&gt;
+&lt;p&gt;I&#x27;m &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&quot;&gt;PsiACE&lt;&#x2F;a&gt;. My recent work focuses on agents and RAG: &lt;strong&gt;less mystique, more working loops&lt;&#x2F;strong&gt;—building systems that are easy to explain, reliable to run, replayable, and swappable.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;tl-dr&quot;&gt;TL;DR&lt;a class=&quot;zola-anchor&quot; href=&quot;#tl-dr&quot; aria-label=&quot;Anchor link for: tl-dr&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Agent is not a new religion&lt;&#x2F;strong&gt;. It&#x27;s still engineering practice with events, queues, and CRUD, plus a layer of model collaboration.&lt;&#x2F;li&gt;
-&lt;li&gt;Share one EventBus, connect &lt;code&gt;agent.*&lt;&#x2F;code&gt; and &lt;code&gt;huey.*&lt;&#x2F;code&gt; events; print every event immediately; finally use a Cascade tree to review causality and timing.&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;strong&gt;Single-file demo, run immediately&lt;&#x2F;strong&gt;: first see events, then see causality, finally see results.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Agents are not a new religion.&lt;&#x2F;strong&gt; Underneath, it&#x27;s still engineering with events, queues, and CRUD—with a model layer plugged in.&lt;&#x2F;li&gt;
+&lt;li&gt;Share one EventBus across &lt;code&gt;agent.*&lt;&#x2F;code&gt; and &lt;code&gt;huey.*&lt;&#x2F;code&gt; events, print every event as it happens, and use a Cascade tree view at the end to inspect causality and timing.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Single-file, runnable demo&lt;&#x2F;strong&gt;: see the events first, then the causality, then the result.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;agent-has-no-secret&#x2F;cascade-viewer.png&quot; alt=&quot;Cascade Viewer&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
 &lt;hr &#x2F;&gt;
-&lt;h2 id=&quot;why-i-write-this-and-why-this-way&quot;&gt;Why I Write This (And Why This Way)&lt;a class=&quot;zola-anchor&quot; href=&quot;#why-i-write-this-and-why-this-way&quot; aria-label=&quot;Anchor link for: why-i-write-this-and-why-this-way&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;h2 id=&quot;why-write-this-and-why-this-way&quot;&gt;Why Write This (And Why This Way)&lt;a class=&quot;zola-anchor&quot; href=&quot;#why-write-this-and-why-this-way&quot; aria-label=&quot;Anchor link for: why-write-this-and-why-this-way&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;ul&gt;
-&lt;li&gt;I don&#x27;t want to discuss &quot;how to draw a complex Agent architecture diagram&quot; anymore. I care more about &quot;&lt;strong&gt;how to make systems explain themselves clearly, fail gracefully, and review transparently&lt;&#x2F;strong&gt;&quot;.&lt;&#x2F;li&gt;
-&lt;li&gt;This article comes with a single-file demo: shared bus, strict ReACT, causality and timing combined, immediate observability. &lt;strong&gt;Ready to use&lt;&#x2F;strong&gt;.&lt;&#x2F;li&gt;
+&lt;li&gt;I&#x27;m tired of debating &quot;how to draw an elaborate agent architecture diagram.&quot; What I care about is &lt;strong&gt;making systems easy to explain, graceful when they fail, and transparent to inspect&lt;&#x2F;strong&gt;.&lt;&#x2F;li&gt;
+&lt;li&gt;This post comes with a single-file demo: a shared bus, strict ReAct, combined causality and timing, and out-of-the-box observability—&lt;strong&gt;ready to run&lt;&#x2F;strong&gt;.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;h2 id=&quot;how-i-did-it&quot;&gt;How I Did It&lt;a class=&quot;zola-anchor&quot; href=&quot;#how-i-did-it&quot; aria-label=&quot;Anchor link for: how-i-did-it&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
@@ -1309,10 +1304,10 @@ That’s how to build responsibly in the AI age.&lt;&#x2F;p&gt;
 &lt;hr &#x2F;&gt;
 &lt;h2 id=&quot;final-thoughts&quot;&gt;Final Thoughts&lt;a class=&quot;zola-anchor&quot; href=&quot;#final-thoughts&quot; aria-label=&quot;Anchor link for: final-thoughts&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;I admire engineers who can &quot;&lt;strong&gt;explain clearly and make things work&lt;&#x2F;strong&gt;&quot;. Agent has no mystery:&lt;&#x2F;p&gt;
+&lt;p&gt;I admire engineers who can &lt;strong&gt;explain things clearly and make them work&lt;&#x2F;strong&gt;. There is no mystery to agents:&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;Get the feedback loop working first, then consider fancy features;&lt;&#x2F;li&gt;
-&lt;li&gt;Make causality and costs visible first, then talk about &quot;smarter&quot;.&lt;&#x2F;li&gt;
+&lt;li&gt;Get the feedback loop working first, then add fancy features.&lt;&#x2F;li&gt;
+&lt;li&gt;Make causality and cost visible first, then talk about making it &quot;smarter.&quot;&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 </content>
         
@@ -1339,12 +1334,12 @@ That’s how to build responsibly in the AI age.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;1-why-build-your-own-agent&quot;&gt;1. Why Build Your Own Agent?&lt;a class=&quot;zola-anchor&quot; href=&quot;#1-why-build-your-own-agent&quot; aria-label=&quot;Anchor link for: 1-why-build-your-own-agent&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;Coding agents have become a crowded market, with many excellent products available—like yetone&#x27;s avante.nvim, AmpCode recommended by Brother Jintao, and numerous teams drawing grand blueprints in their presentations. However, the &quot;token brute force&quot; phenomenon in coding agents is also quite apparent—consuming hundreds of thousands of tokens while delivering minimal real value. This made me curious: if I built a coding agent myself, could I find a more efficient and practical solution?&lt;&#x2F;p&gt;
+&lt;p&gt;Coding agents have become a crowded space, with plenty of great tools already out there—like yetone&#x27;s avante.nvim, AmpCode (recommended by my friend Jintao), and countless teams pitching grand roadmaps in slide decks. At the same time, the &quot;brute-force with tokens&quot; trend is hard to miss: burning hundreds of thousands of tokens for minimal real value. That got me wondering: if I built a coding agent myself, could I find a leaner, more practical approach?&lt;&#x2F;p&gt;
 &lt;p&gt;So I started working on a CLI assistant called Bub. Its goal is simple: to be a practical command-line assistant with limited self-bootstrapping capabilities. The concept of bootstrapping is nothing new in compilers and operating systems, and many coding agents love to tout &quot;how much code AI engineers contributed.&quot; I hope Bub can take its first step by solving the first real problem in its own codebase.&lt;&#x2F;p&gt;
 &lt;hr &#x2F;&gt;
 &lt;h2 id=&quot;2-minimum-viable-get-it-running-first&quot;&gt;2. Minimum Viable: Get It Running First&lt;a class=&quot;zola-anchor&quot; href=&quot;#2-minimum-viable-get-it-running-first&quot; aria-label=&quot;Anchor link for: 2-minimum-viable-get-it-running-first&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;My experience is that the smallest working loop is most important—don&#x27;t start by pursuing &quot;perfect architecture&quot; or spend too much time on data theft.&lt;&#x2F;p&gt;
+&lt;p&gt;My takeaway is that getting the smallest working loop running matters most—don&#x27;t start out chasing a &quot;perfect architecture&quot; or obsessing over scraping other tools&#x27; prompts and traces.&lt;&#x2F;p&gt;
 &lt;p&gt;Bub&#x27;s architecture is straightforward:&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Agent&lt;&#x2F;strong&gt;: Main loop, responsible for LLM interaction, tool calling, and context management.&lt;&#x2F;li&gt;
@@ -1373,11 +1368,11 @@ That’s how to build responsibly in the AI age.&lt;&#x2F;p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;                continue&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;            else&lt;&#x2F;span&gt;&lt;span&gt;:&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;                return&lt;&#x2F;span&gt;&lt;span&gt; assistant_message&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;&lt;strong&gt;Pitfalls I encountered:&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Pitfalls I ran into:&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;No exception handling—when LLM output format changes, it goes into infinite loops&lt;&#x2F;li&gt;
-&lt;li&gt;No tool parameter validation—LLM passing random parameters crashes the system&lt;&#x2F;li&gt;
-&lt;li&gt;Observation feedback too long or lacking useful information, making it hard for LLM to understand&lt;&#x2F;li&gt;
+&lt;li&gt;Missing error handling: when the LLM drifts from the expected output format, the loop gets stuck forever.&lt;&#x2F;li&gt;
+&lt;li&gt;Missing parameter validation: random tool arguments from the LLM crash the process.&lt;&#x2F;li&gt;
+&lt;li&gt;Overly long or low-signal tool observations that confuse the model.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;hr &#x2F;&gt;
 &lt;h2 id=&quot;3-tool-definition-extending-llm-capabilities&quot;&gt;3. Tool Definition: Extending LLM Capabilities&lt;a class=&quot;zola-anchor&quot; href=&quot;#3-tool-definition-extending-llm-capabilities&quot; aria-label=&quot;Anchor link for: 3-tool-definition-extending-llm-capabilities&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
@@ -1920,7 +1915,7 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
         <link rel="alternate" type="text/html" href="https://psiace.me/posts/rag-is-the-way/"/>
         <id>https://psiace.me/posts/rag-is-the-way/</id>
         
-        <content type="html" xml:base="https://psiace.me/posts/rag-is-the-way/">&lt;p&gt;Last year, I had to leave the database infrastructure field (if you remember some of my previous voices) and dive into RAG application development. At the time, I thought I was finally going to break free from the tedious low-level tech stack and do something &quot;more high-level&quot; in applications. The result? Reality gave me a resounding slap in the face.&lt;&#x2F;p&gt;
+        <content type="html" xml:base="https://psiace.me/posts/rag-is-the-way/">&lt;p&gt;Last year, I stepped away from database infrastructure (if you remember some of my earlier posts) and jumped into RAG application development. At the time, I thought I was finally escaping the tedious low-level stack to work on something &quot;higher-level.&quot; Reality gave me a resounding slap in the face.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;you-can-never-escape-the-infrastructure-curse&quot;&gt;You Can Never Escape the Infrastructure Curse&lt;a class=&quot;zola-anchor&quot; href=&quot;#you-can-never-escape-the-infrastructure-curse&quot; aria-label=&quot;Anchor link for: you-can-never-escape-the-infrastructure-curse&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;Look around: everyone&#x27;s talking about ChatGPT, talking about all sorts of fancy AI applications. Product managers are excitedly drawing various chat boxes, designers are dancing with joy over natural language interactions. It&#x27;s like everyone&#x27;s saying: Hey, look, we can finally throw away those boring technical details and just talk to AI directly!&lt;&#x2F;p&gt;
@@ -1953,10 +1948,10 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;&#x2F;h2&gt;
 &lt;p&gt;Let me be straight: RAG is ten times more complex than traditional databases.&lt;&#x2F;p&gt;
 &lt;p&gt;When dealing with databases before, we at least knew what the data looked like. Now? PDFs, images, videos, audio, 3D models, even IoT sensor data - any garbage gets thrown in. What&#x27;s more fucked up is that all this heterogeneous data has to maintain semantic consistency.&lt;&#x2F;p&gt;
-&lt;p&gt;When doing query optimization before, we cared about index selection and execution plans. Now? We have to consider vector similarity, semantic relevance, multimodal transformations, and worry about whether the large model will suddenly go crazy and return a bunch of nonsense.&lt;&#x2F;p&gt;
-&lt;p&gt;When ensuring data consistency before, we had ACID. Now? Knowledge evolves in real-time, concepts dynamically reconstruct, even the word &quot;consistency&quot; itself becomes ambiguous.&lt;&#x2F;p&gt;
-&lt;p&gt;My engineer brain is experiencing unprecedented challenges, and I&#x27;m actually fucking enjoying this process.&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;why-am-i-still-in-this-pit&quot;&gt;Why Am I Still in This Pit?&lt;a class=&quot;zola-anchor&quot; href=&quot;#why-am-i-still-in-this-pit&quot; aria-label=&quot;Anchor link for: why-am-i-still-in-this-pit&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;p&gt;When doing query optimization before, we cared about index selection and execution plans. Now? We have to juggle vector similarity, semantic relevance, and multimodal transforms—while worrying about whether the LLM will suddenly go off the rails and return nonsense.&lt;&#x2F;p&gt;
+&lt;p&gt;When ensuring data consistency before, we had ACID. Now? Knowledge evolves in real time, concepts shift dynamically, and even the word &quot;consistency&quot; itself gets blurry.&lt;&#x2F;p&gt;
+&lt;p&gt;My engineer brain is facing unprecedented challenges, and honestly, I&#x27;m fucking enjoying it.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;why-am-i-still-in-this-rabbit-hole&quot;&gt;Why Am I Still in This Rabbit Hole?&lt;a class=&quot;zola-anchor&quot; href=&quot;#why-am-i-still-in-this-rabbit-hole&quot; aria-label=&quot;Anchor link for: why-am-i-still-in-this-rabbit-hole&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;Why am I still enduring this complexity? Because it&#x27;s too damn interesting.&lt;&#x2F;p&gt;
 &lt;p&gt;We&#x27;re not building a simple chatbot. We&#x27;re redefining how knowledge is acquired, processed, and applied:&lt;&#x2F;p&gt;
@@ -2008,15 +2003,15 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;p&gt;While challenges remain in terms of security and reliability, these issues are expected to be resolved over time with improved protocol specifications and the adoption of mature development practices.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;implementation-and-features-of-the-nebulagraph-mcp-server&quot;&gt;Implementation and Features of the NebulaGraph MCP Server&lt;a class=&quot;zola-anchor&quot; href=&quot;#implementation-and-features-of-the-nebulagraph-mcp-server&quot; aria-label=&quot;Anchor link for: implementation-and-features-of-the-nebulagraph-mcp-server&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;Recently, I have been working on GraphRAG and Agentic Workflow, focusing on deriving insights and mining graph data using large models and intelligent agents. To support this, I quickly developed the &lt;strong&gt;NebulaGraph MCP Server&lt;&#x2F;strong&gt;, which integrates NebulaGraph 3.x into the MCP ecosystem, enabling language models (like Claude, GPT, etc.) to call and use it.&lt;&#x2F;p&gt;
-&lt;p&gt;Currently, the NebulaGraph MCP Server is implemented based on &lt;strong&gt;FastMCP&lt;&#x2F;strong&gt;, adhering to the core MCP specifications. It aims to provide an efficient and lightweight graph database connection service. By exposing NebulaGraph’s functions as standardized tool interfaces, the server empowers large models to easily access NebulaGraph data and perform basic graph exploration tasks.&lt;&#x2F;p&gt;
-&lt;h3 id=&quot;features&quot;&gt;Features:&lt;a class=&quot;zola-anchor&quot; href=&quot;#features&quot; aria-label=&quot;Anchor link for: features&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;p&gt;Recently, I have been working on GraphRAG and agentic workflows, focusing on extracting insights from graph data with LLMs and agents. To support this, I built the &lt;strong&gt;NebulaGraph MCP Server&lt;&#x2F;strong&gt;, which brings NebulaGraph 3.x into the MCP ecosystem so language models (like Claude and GPT) can query it directly.&lt;&#x2F;p&gt;
+&lt;p&gt;Currently, the NebulaGraph MCP Server is built on &lt;strong&gt;FastMCP&lt;&#x2F;strong&gt;, adhering to the core MCP specification. It provides an efficient, lightweight way to connect to a graph database. By exposing NebulaGraph’s functionality as standardized tool interfaces, the server makes it easy for LLMs to access NebulaGraph data and run basic graph exploration tasks.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;features&quot;&gt;Features&lt;a class=&quot;zola-anchor&quot; href=&quot;#features&quot; aria-label=&quot;Anchor link for: features&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h3&gt;
 &lt;ol&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;Multiple Transmission Modes&lt;&#x2F;strong&gt;:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Multiple Transport Modes&lt;&#x2F;strong&gt;:&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;Supports &lt;strong&gt;stdio&lt;&#x2F;strong&gt; and &lt;strong&gt;SSE&lt;&#x2F;strong&gt; (Server-Sent Events) transmission modes to cater to different development and deployment scenarios.&lt;&#x2F;li&gt;
+&lt;li&gt;Supports &lt;strong&gt;stdio&lt;&#x2F;strong&gt; and &lt;strong&gt;SSE&lt;&#x2F;strong&gt; (Server-Sent Events) transports to fit different development and deployment setups.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;&#x2F;li&gt;
 &lt;li&gt;
@@ -2063,12 +2058,12 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
         <content type="html" xml:base="https://psiace.me/posts/integrate-mcp-tools-into-llamaindex/">&lt;blockquote class=&quot;markdown-alert-note&quot;&gt;
 &lt;p&gt;This work has been contributed to upstream &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;run-llama&#x2F;llama_index&quot;&gt;llama_index&lt;&#x2F;a&gt; as &lt;code&gt;McpToolSpec&lt;&#x2F;code&gt; in the &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;pypi.org&#x2F;project&#x2F;llama-index-tools-mcp&#x2F;&quot;&gt;&lt;code&gt;llama-index-tools-mcp&lt;&#x2F;code&gt;&lt;&#x2F;a&gt; package. You can find the pull request &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;run-llama&#x2F;llama_index&#x2F;pull&#x2F;17795&quot;&gt;llama_index#17795 feat: add mcp tool spec&lt;&#x2F;a&gt; and try out the example notebook &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;run-llama&#x2F;llama_index&#x2F;blob&#x2F;main&#x2F;llama-index-integrations&#x2F;tools&#x2F;llama-index-tools-mcp&#x2F;examples&#x2F;mcp.ipynb&quot;&gt;llama-index-tools-mcp&#x2F;examples&#x2F;mcp.ipynb&lt;&#x2F;a&gt; directly.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
-&lt;p&gt;This article mainly introduces how to convert MCP (Model Context Protocol) tools into LlamaIndex tools that can be directly used, allowing &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;run-llama&#x2F;llama_index&quot;&gt;LlamaIndex&lt;&#x2F;a&gt; users to seamlessly integrate these services like other modern and popular AI applications like Claude and Cursor, etc.&lt;&#x2F;p&gt;
+&lt;p&gt;This article walks through how to convert MCP (Model Context Protocol) tools into LlamaIndex tools so &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;run-llama&#x2F;llama_index&quot;&gt;LlamaIndex&lt;&#x2F;a&gt; users can plug into MCP servers just like Claude, Cursor, and other modern AI applications.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;1-background&quot;&gt;1. Background&lt;a class=&quot;zola-anchor&quot; href=&quot;#1-background&quot; aria-label=&quot;Anchor link for: 1-background&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;h3 id=&quot;1-1-what-is-mcp&quot;&gt;1.1 What is MCP?&lt;a class=&quot;zola-anchor&quot; href=&quot;#1-1-what-is-mcp&quot; aria-label=&quot;Anchor link for: 1-1-what-is-mcp&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h3&gt;
-&lt;p&gt;MCP(Model Context Protocol, https:&#x2F;&#x2F;modelcontextprotocol.io) is a protocol for building services that interact with AI applications. It allows developers to build servers that expose features like data (resources), functions (tools), and prompts. For example, we can define a &lt;code&gt;fetch_ipinfo&lt;&#x2F;code&gt; tool that retrieves detailed information about a specified IP address (such as city and timezone). code here: &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;psiace&#x2F;psiace&#x2F;tree&#x2F;main&#x2F;demo&#x2F;llamaindex-mcp-adapter&#x2F;mcp_server.py&quot;&gt;mcp_server.py&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;MCP (Model Context Protocol, https:&#x2F;&#x2F;modelcontextprotocol.io) is a protocol for building services that interact with AI applications. It lets developers build servers that expose data (resources), functions (tools), and prompts. For example, we can define a &lt;code&gt;fetch_ipinfo&lt;&#x2F;code&gt; tool that retrieves details about a given IP address (such as city and timezone). Code here: &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;psiace&#x2F;psiace&#x2F;tree&#x2F;main&#x2F;demo&#x2F;llamaindex-mcp-adapter&#x2F;mcp_server.py&quot;&gt;mcp_server.py&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;@&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;mcp&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;.&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;tool&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-storage z-type&quot;&gt;async&lt;&#x2F;span&gt;&lt;span class=&quot;z-storage z-type&quot;&gt; def&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; fetch_ipinfo&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-parameter z-function&quot;&gt;ip&lt;&#x2F;span&gt;&lt;span&gt;:&lt;&#x2F;span&gt;&lt;span class=&quot;z-support&quot;&gt; str&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; |&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; None&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; None&lt;&#x2F;span&gt;&lt;span&gt;,&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; **&lt;&#x2F;span&gt;&lt;span class=&quot;z-variable z-parameter z-function&quot;&gt;kwargs&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;span&gt; -&amp;gt;&lt;&#x2F;span&gt;&lt;span&gt; IPDetails&lt;&#x2F;span&gt;&lt;span&gt;:&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;    &amp;quot;&amp;quot;&amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;Get the detailed information of a specified IP address&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
@@ -2205,8 +2200,8 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;blockquote&gt;
-&lt;p&gt;Why we need to convert MCP tool&#x27;s input parameters to Pydantic model?&lt;&#x2F;p&gt;
-&lt;p&gt;MCP tool defines the input parameters in JSON Schema format (&lt;code&gt;inputSchema&lt;&#x2F;code&gt; in &lt;code&gt;Tool&lt;&#x2F;code&gt; object, which is &lt;code&gt;Dict[str, Any]&lt;&#x2F;code&gt;), and the &lt;code&gt;create_model_from_json_schema&lt;&#x2F;code&gt; function converts it to a Pydantic model, which is used as the &lt;code&gt;fn_schema&lt;&#x2F;code&gt; of the &lt;code&gt;FunctionTool&lt;&#x2F;code&gt; in LlamaIndex.&lt;&#x2F;p&gt;
+&lt;p&gt;Why do we need to convert an MCP tool&#x27;s input parameters into a Pydantic model?&lt;&#x2F;p&gt;
+&lt;p&gt;An MCP tool defines its input parameters in JSON Schema (&lt;code&gt;inputSchema&lt;&#x2F;code&gt; on the &lt;code&gt;Tool&lt;&#x2F;code&gt; object, a &lt;code&gt;Dict[str, Any]&lt;&#x2F;code&gt;). &lt;code&gt;create_model_from_json_schema&lt;&#x2F;code&gt; converts that schema into a Pydantic model, which LlamaIndex&#x27;s &lt;code&gt;FunctionTool&lt;&#x2F;code&gt; uses as &lt;code&gt;fn_schema&lt;&#x2F;code&gt;.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;h3 id=&quot;4-2-usage-in-llamaindex&quot;&gt;4.2 Usage in LlamaIndex&lt;a class=&quot;zola-anchor&quot; href=&quot;#4-2-usage-in-llamaindex&quot; aria-label=&quot;Anchor link for: 4-2-usage-in-llamaindex&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h3&gt;
@@ -2311,8 +2306,8 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;&#x2F;h2&gt;
 &lt;p&gt;You can run the demo with the following command:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;python&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; llamaindex_mcp_example.py&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-client_type&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; stdio&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;The demo will start a MCP server using &lt;code&gt;stdio&lt;&#x2F;code&gt; mode, and then use the &lt;code&gt;MCPToolAdapter&lt;&#x2F;code&gt; to get MCP tools and convert them to LlamaIndex tools. Also, it will use the &lt;code&gt;AzureOpenAI&lt;&#x2F;code&gt; to call the tools and generate responses.&lt;&#x2F;p&gt;
-&lt;p&gt;The demo also provides a &lt;code&gt;sse&lt;&#x2F;code&gt; mode, you can run the demo with the following command:&lt;&#x2F;p&gt;
+&lt;p&gt;The demo starts an MCP server in &lt;code&gt;stdio&lt;&#x2F;code&gt; mode, then uses &lt;code&gt;MCPToolAdapter&lt;&#x2F;code&gt; to fetch and convert MCP tools into LlamaIndex tools, with &lt;code&gt;AzureOpenAI&lt;&#x2F;code&gt; calling the tools and generating responses.&lt;&#x2F;p&gt;
+&lt;p&gt;The demo also supports &lt;code&gt;sse&lt;&#x2F;code&gt; mode. You can run it with:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;python&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; mcp_server.py&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-server_type&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; sse&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;python&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; llamaindex_mcp_example.py&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-client_type&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; sse&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-comment&quot;&gt; #&lt;&#x2F;span&gt;&lt;span class=&quot;z-comment&quot;&gt; in another terminal session&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;The following is the output of the demo, with the &lt;code&gt;stdio&lt;&#x2F;code&gt; mode:&lt;&#x2F;p&gt;
@@ -2345,7 +2340,7 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;li&gt;Integrating converted tools into LlamaIndex &lt;code&gt;ReActAgent&lt;&#x2F;code&gt; and calling them;&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;Now you can seamlessly integrate MCP tools into LlamaIndex, reducing development costs and providing great flexibility for AI application expansion.&lt;&#x2F;p&gt;
-&lt;p&gt;Welcome to explore the combination of MCP and LlamaIndex, and further expand more practical tools and functions!&lt;&#x2F;p&gt;
+&lt;p&gt;Feel free to experiment with MCP and LlamaIndex and build out more practical tools from here!&lt;&#x2F;p&gt;
 &lt;hr &#x2F;&gt;
 &lt;p&gt;See the &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;psiace&#x2F;psiace&#x2F;tree&#x2F;main&#x2F;demo&#x2F;llamaindex-mcp-adapter&quot;&gt;demo&lt;&#x2F;a&gt; for more details.&lt;&#x2F;p&gt;
 </content>
@@ -2367,12 +2362,12 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
         <link rel="alternate" type="text/html" href="https://psiace.me/posts/a-dead-simple-way-to-vlm-parsing/"/>
         <id>https://psiace.me/posts/a-dead-simple-way-to-vlm-parsing/</id>
         
-        <content type="html" xml:base="https://psiace.me/posts/a-dead-simple-way-to-vlm-parsing/">&lt;p&gt;This post demonstrates a straightforward approach to using VLMs for parsing unstructured data from images. While simple, this method can be easily extended to handle more complex scenarios, such as extracting information from PDFs. If you want, you can built a more complex parser as &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;www.llamaindex.ai&#x2F;llamaparse&quot;&gt;llamaparse&lt;&#x2F;a&gt; with more steps, like OCR, table parsing, etc.&lt;&#x2F;p&gt;
+        <content type="html" xml:base="https://psiace.me/posts/a-dead-simple-way-to-vlm-parsing/">&lt;p&gt;This post demonstrates a straightforward approach to using VLMs for parsing unstructured data from images. While simple, this method can easily be extended to handle more complex scenarios, such as extracting information from PDFs. If you want, you can build a more complete parser like &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;www.llamaindex.ai&#x2F;llamaparse&quot;&gt;llamaparse&lt;&#x2F;a&gt; with extra stages such as OCR and table parsing.&lt;&#x2F;p&gt;
 &lt;p&gt;Let&#x27;s consider a common scenario: you have a collection of images and need to extract text from them. Or perhaps you want to generate descriptions from pictures to enable full-text search capabilities. It&#x27;s time to hire a VLM (Visual Language Models or MultiModal Models) to work for you.&lt;&#x2F;p&gt;
 &lt;p&gt;Since I work extensively with &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;run-llama&#x2F;llama_index&quot;&gt;llama_index&lt;&#x2F;a&gt;, I&#x27;ll be using it in the examples. However, the core concepts remain the same, and you can adapt them to work with any tools or clients of your choice.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;show-me-the-code&quot;&gt;Show Me The Code&lt;a class=&quot;zola-anchor&quot; href=&quot;#show-me-the-code&quot; aria-label=&quot;Anchor link for: show-me-the-code&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;At first, we need to define a prompt for the VLM to follow, to help it understand what we need.&lt;&#x2F;p&gt;
+&lt;p&gt;First, we define a prompt so the VLM knows what we want extracted.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;python&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-constant&quot;&gt;BASIC_PROMPT&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt; &amp;quot;&amp;quot;&amp;quot;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-string&quot;&gt;        Please analyze this image comprehensively and provide the following information:&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
@@ -2444,7 +2439,7 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable&quot;&gt;            image_documents&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span&gt;[&lt;&#x2F;span&gt;&lt;span&gt;image_doc&lt;&#x2F;span&gt;&lt;span&gt;]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        )&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;        return&lt;&#x2F;span&gt;&lt;span class=&quot;z-support&quot;&gt; str&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span&gt;response&lt;&#x2F;span&gt;&lt;span&gt;)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;The core is, we convert the image to base64 encoding, and then pass it to the VLM.&lt;&#x2F;p&gt;
+&lt;p&gt;The core idea is simple: encode the image as base64 and pass it directly to the VLM.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;taking-it-for-a-spin&quot;&gt;Taking It for a Spin&lt;a class=&quot;zola-anchor&quot; href=&quot;#taking-it-for-a-spin&quot; aria-label=&quot;Anchor link for: taking-it-for-a-spin&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;Here&#x27;s how to use our shiny new parser:&lt;&#x2F;p&gt;
@@ -2680,7 +2675,7 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;ul&gt;
 &lt;li&gt;OpenDAL provides native middleware capabilities, mainly including:
 &lt;ul&gt;
-&lt;li&gt;Error retry: OpenDAL supports fine-grained error retry capabilities. Besides common request retries, it supports resuming from breakpoints without rereading the entire file.&lt;&#x2F;li&gt;
+&lt;li&gt;Error retry: OpenDAL supports fine-grained retries. Beyond standard request retries, it supports resumable reads so transfers don&#x27;t have to start over from the beginning of a file.&lt;&#x2F;li&gt;
 &lt;li&gt;Observability support: OpenDAL implements logging, tracing, and metrics support for all operations. By enabling middleware, users can directly obtain observability for storage.&lt;&#x2F;li&gt;
 &lt;li&gt;It also includes concurrency control, traffic control, fuzz testing, and more.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
@@ -2751,10 +2746,10 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;Original paper:&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;www.usenix.org&#x2F;system&#x2F;files&#x2F;fast23-yang.pdf&quot;&gt;GL-Cache: Group-level learning for efficient and high-performance caching | FAST &#x27;23&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;strong&gt;Source code&lt;&#x2F;strong&gt; &lt;strong&gt;address:&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Source code:&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;Thesys-lab&#x2F;fast23-GLCache&quot;&gt;github.com&#x2F;Thesys-lab&#x2F;…&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;strong&gt;Paper contributions:&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;It proposes Group-level Learning , which uses the characteristics of multi-object groups to adapt to the workload and cache size, accumulates stronger learning signals through grouping, and amortizes the learning cost to the object level. GL-Cache not only provides an efficient learned cache, but also guarantees high throughput of the cache system.&lt;&#x2F;p&gt;
+&lt;p&gt;It proposes Group-level Learning, which uses the characteristics of multi-object groups to adapt to the workload and cache size, accumulates stronger learning signals through grouping, and amortizes the learning cost to the object level. GL-Cache not only provides an efficient learned cache, but also guarantees high throughput of the cache system.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;abstract&quot;&gt;&lt;strong&gt;Abstract&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#abstract&quot; aria-label=&quot;Anchor link for: abstract&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
@@ -2788,36 +2783,30 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;h3 id=&quot;evolution-of-cache-replacement-algorithms&quot;&gt;&lt;strong&gt;Evolution of cache replacement algorithms&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#evolution-of-cache-replacement-algorithms&quot; aria-label=&quot;Anchor link for: evolution-of-cache-replacement-algorithms&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&quot;Single-type&quot; policies
-, typical examples include LRU and CLOCK . This kind of static policy cannot adapt to changes in the workload, and lacks comprehensive performance.&lt;&#x2F;li&gt;
-&lt;li&gt;&quot;Adaptive&quot; policies
-, typical examples include ARC and 2Q . They usually need to maintain extra metadata to adapt to the workload, and the implementation complexity increases accordingly. Adaptation is not always foolproof.&lt;&#x2F;li&gt;
-&lt;li&gt;&quot;Learned&quot; policies
-, typical examples include LeCaR and ACME . They can be regarded as adaptive policies driven by machine learning&#x2F;deep learning, using learning to improve decisions and thereby gaining in efficiency, but they often cannot guarantee high throughput.&lt;&#x2F;li&gt;
+&lt;li&gt;&quot;Single-type&quot; policies, typical examples include LRU and CLOCK. This kind of static policy cannot adapt to changes in the workload, and lacks comprehensive performance.&lt;&#x2F;li&gt;
+&lt;li&gt;&quot;Adaptive&quot; policies, typical examples include ARC and 2Q. They usually need to maintain extra metadata to adapt to the workload, and the implementation complexity increases accordingly. Adaptation is not always foolproof.&lt;&#x2F;li&gt;
+&lt;li&gt;&quot;Learned&quot; policies, typical examples include LeCaR and ACME. They can be regarded as adaptive policies driven by machine learning&#x2F;deep learning, using learning to improve decisions and thereby gaining in efficiency, but they often cannot guarantee high throughput.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;The work in this paper belongs to the learned policies, but thanks to some decisions in the design and implementation, it achieves fairly good gains in both efficiency and performance.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;further-discussion-of-learned-caches&quot;&gt;&lt;strong&gt;Further discussion of learned caches&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#further-discussion-of-learned-caches&quot; aria-label=&quot;Anchor link for: further-discussion-of-learned-caches&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h3&gt;
 &lt;p&gt;The preceding section introduced &lt;strong&gt;learned caches&lt;&#x2F;strong&gt;, a class of methods that combine machine learning to improve cache adaptivity. According to this paper&#x27;s classification, they can be roughly divided into the following kinds:&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;&quot;Object-level&quot; learning
-, that is, learning the features of each individual object. By predicting the reuse distance, a cache replacement policy similar to Belady&#x27;s algorithm can be realized. However, the storage and computation costs of object-level learning are both relatively large. Taking LRB as an example, it can learn more than 40 features; if sampling and prediction are performed on every eviction, throughput will be greatly harmed.&lt;&#x2F;li&gt;
-&lt;li&gt;Learning from a distribution
-, making decisions based on the request probability distribution. For example, LHD uses the request probability distribution to compute hit density as the eviction metric, which is relatively simple and efficient with low computational cost. However, LHD&#x27;s hit density computation is based on only two features: age and size , which limits the ceiling of efficiency, while tracking more features would make the computation grow exponentially. In addition, because LHD needs to sample and compare objects on every eviction&#x2F;random access, its throughput is limited.&lt;&#x2F;li&gt;
-&lt;li&gt;Expert policy sets
-, unlike the previous two, which improve the eviction algorithm itself, expert policy sets aim to learn and select the cache replacement policy that best suits the workload. Typical examples are LeCaR and its follow-up work CACHEUS . The drawbacks of expert policy sets are mainly the following two aspects: they need to maintain the state or metadata of different caching algorithms, and the implementation and computational complexity both increase if multiple different algorithms are maintained, while their hit ratio depends strongly on the policy they select; in addition, expert policy sets suffer from &quot;delayed reward&quot; and need to track accesses to objects, while there may be a fairly long interval between two accesses, during which the workload may change.&lt;&#x2F;li&gt;
+&lt;li&gt;&quot;Object-level&quot; learning, that is, learning the features of each individual object. By predicting the reuse distance, a cache replacement policy similar to Belady&#x27;s algorithm can be realized. However, the storage and computation costs of object-level learning are both relatively large. Taking LRB as an example, it can learn more than 40 features; if sampling and prediction are performed on every eviction, throughput will be greatly harmed.&lt;&#x2F;li&gt;
+&lt;li&gt;Learning from a distribution, making decisions based on the request probability distribution. For example, LHD uses the request probability distribution to compute hit density as the eviction metric, which is relatively simple and efficient with low computational cost. However, LHD&#x27;s hit density computation is based on only two features: age and size, which limits the ceiling of efficiency, while tracking more features would make the computation grow exponentially. In addition, because LHD needs to sample and compare objects on every eviction&#x2F;random access, its throughput is limited.&lt;&#x2F;li&gt;
+&lt;li&gt;Expert policy sets, unlike the previous two, which improve the eviction algorithm itself, expert policy sets aim to learn and select the cache replacement policy that best suits the workload. Typical examples are LeCaR and its follow-up work CACHEUS. The drawbacks of expert policy sets are mainly the following two aspects: they need to maintain the state or metadata of different caching algorithms, and the implementation and computational complexity both increase if multiple different algorithms are maintained, while their hit ratio depends strongly on the policy they select; in addition, expert policy sets suffer from &quot;delayed reward&quot; and need to track accesses to objects, while there may be a fairly long interval between two accesses, during which the workload may change.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;h3 id=&quot;some-trade-offs-about-whether-to-introduce-machine-learning&quot;&gt;&lt;strong&gt;Some trade-offs about whether to introduce&lt;&#x2F;strong&gt; &lt;strong&gt;machine learning&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#some-trade-offs-about-whether-to-introduce-machine-learning&quot; aria-label=&quot;Anchor link for: some-trade-offs-about-whether-to-introduce-machine-learning&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;h3 id=&quot;some-trade-offs-of-introducing-machine-learning&quot;&gt;&lt;strong&gt;Some trade-offs of introducing machine learning&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#some-trade-offs-of-introducing-machine-learning&quot; aria-label=&quot;Anchor link for: some-trade-offs-of-introducing-machine-learning&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h3&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;gl-cache-group-level-learning&#x2F;images&#x2F;figure-03.png&quot; alt=&quot;MLOps workflow: offline, features feed optimisation, training and evaluation to produce a model; online, the model turns features into predictions&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;Machine learning is often used to improve decision-making processes. The main consideration in combining cache management with machine learning is to improve performance, including how to increase throughput and how to improve the hit ratio.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;strong&gt;Why use&lt;&#x2F;strong&gt; &lt;strong&gt;machine learning&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Why use machine learning&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;In recent years machine learning has been widely applied and has influenced the design and implementation of caches and indexes. At FAST &#x27;23 there were other papers on learned indexes and learned caches accepted in the same period. Algorithms based on machine learning usually have advantages in real-world scenarios.&lt;&#x2F;li&gt;
 &lt;li&gt;Machine learning can be used to learn the &quot;best&quot; cache replacement policy. LeCaR can be categorized into this class.&lt;&#x2F;li&gt;
 &lt;li&gt;Machine learning can be used to improve existing cache replacement policies. This paper belongs to this class.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;p&gt;&lt;strong&gt;Why not use&lt;&#x2F;strong&gt; &lt;strong&gt;machine learning&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Why not use machine learning&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;The correctness of the implementation needs further evaluation, and the complexity also increases.&lt;&#x2F;li&gt;
 &lt;li&gt;Many schemes must introduce extra steps, such as model training and deployment. LeCaR introduces an online learning mechanism, avoiding the training and deployment problems.&lt;&#x2F;li&gt;
@@ -2825,7 +2814,7 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;&#x2F;ul&gt;
 &lt;h2 id=&quot;gl-cache-group-level-learned-cache&quot;&gt;&lt;strong&gt;GL-Cache: Group-level Learned Cache&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#gl-cache-group-level-learned-cache&quot; aria-label=&quot;Anchor link for: gl-cache-group-level-learned-cache&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;The previous sections spent a lot of space introducing caches and the application of machine learning in caching. Next, let us turn our attention to the protagonist of this article, GL-Cache .&lt;&#x2F;p&gt;
+&lt;p&gt;The previous sections spent a lot of space introducing caches and the application of machine learning in caching. Next, let us turn our attention to the main subject of this article, GL-Cache.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;gl-cache-group-level-learning&#x2F;images&#x2F;figure-04.png&quot; alt=&quot;GL-Cache overview (paper Fig. 1): objects are clustered into groups, and feature tracking, model training and inference all happen at the group level&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;GL-Cache adopts the idea of group-level learning, grouping objects and aggregating features by group.&lt;&#x2F;p&gt;
 &lt;ul&gt;
@@ -2854,7 +2843,7 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;ul&gt;
 &lt;li&gt;If a group mainly contains small objects, its utility is greater.&lt;&#x2F;li&gt;
 &lt;li&gt;The smaller the interval to the next request, the greater the utility.&lt;&#x2F;li&gt;
-&lt;li&gt;If the group size is 1 , that is, when it degenerates to object-level learning, it should behave like Belady&#x27;s MIN algorithm.&lt;&#x2F;li&gt;
+&lt;li&gt;If the group size is 1, that is, when it degenerates to object-level learning, it should behave like Belady&#x27;s MIN algorithm.&lt;&#x2F;li&gt;
 &lt;li&gt;It is easy to learn, can accurately reflect utility, and can be computed online in real time.&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;gl-cache-group-level-learning&#x2F;images&#x2F;figure-07.png&quot; alt=&quot;Utility formulas: object utility Uo(t) and group utility Ugroup(t) are sums of 1&#x2F;(Tₒ(t)×Sₒ), with Tₒ(t) and Sₒ defined below&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
@@ -2875,14 +2864,14 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;li&gt;Average object size&lt;&#x2F;li&gt;
 &lt;li&gt;Age of the group&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;p&gt;Among them, the first three static features are also called &lt;strong&gt;context features&lt;&#x2F;strong&gt; , and can reflect changes in the workload. For example, during data backup, one may observe that the write rate, miss ratio, and request rate are all increasing.&lt;&#x2F;p&gt;
+&lt;p&gt;Among them, the first three static features are also called &lt;strong&gt;context features&lt;&#x2F;strong&gt;, and can reflect changes in the workload. For example, during data backup, one may observe that the write rate, miss ratio, and request rate are all increasing.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;gl-cache-group-level-learning&#x2F;images&#x2F;figure-08.png&quot; alt=&quot;Gradient-boosted trees: several decision trees whose votes produce the prediction used to rank object groups&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;The model is fairly simple: it uses gradient boosted trees to design a regression algorithm as the objective function. If you are interested, you can read the relevant xgboost papers and the paper&#x27;s relevant source code; we will not go into detail here.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;eviction-plan&quot;&gt;&lt;strong&gt;Eviction plan&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#eviction-plan&quot; aria-label=&quot;Anchor link for: eviction-plan&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h3&gt;
 &lt;p&gt;GL-Cache uses the trained model to rank object groups, predict their utility, and select the group with the lowest utility for eviction.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;gl-cache-group-level-learning&#x2F;images&#x2F;figure-09.png&quot; alt=&quot;Ranking and merge eviction (paper Fig. 4): groups are ranked by utility, and evicted objects are merged into the next group by size and age&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;However, GL-Cache&#x27;s eviction does not directly delete the corresponding group; instead, it adopts the idea of Merge Evict :&lt;&#x2F;p&gt;
+&lt;p&gt;However, GL-Cache&#x27;s eviction does not directly delete the corresponding group; instead, it adopts the idea of Merge Evict:&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;First, select the group to be evicted together with several adjacent groups whose insertion times are close to it;&lt;&#x2F;li&gt;
 &lt;li&gt;Then, delete most of the objects from these groups according to the algorithm in the figure above;&lt;&#x2F;li&gt;
@@ -2901,7 +2890,7 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;&#x2F;ul&gt;
 &lt;h2 id=&quot;summary&quot;&gt;&lt;strong&gt;Summary&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#summary&quot; aria-label=&quot;Anchor link for: summary&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;This paper proposes a new method called &quot;group-level learning (Group-level Learning)&quot;, which uses machine learning to improve cache efficiency. Group-level learning uses features of multiple object groups to predict and evict the object group with the lowest utility; it adapts to the workload and cache size while accumulating stronger signals for learning, and amortizes the learning cost across objects. Therefore, it can make better eviction decisions at an extremely small cost. The authors build GL-Cache in a production-grade cache to demonstrate group-level learning, and evaluate it on 118 production block I&#x2F;O and CDN traces. Compared with all other known caches, GL-Cache achieves significantly higher throughput while maintaining a high hit ratio. Therefore, GL-Cache paves the way for adopting learned caches in production systems.&lt;&#x2F;p&gt;
+&lt;p&gt;This paper proposes a new method called &quot;group-level learning&quot;, which uses machine learning to improve cache efficiency. Group-level learning uses features of multiple object groups to predict and evict the object group with the lowest utility; it adapts to the workload and cache size while accumulating stronger signals for learning, and amortizes the learning cost across objects. Therefore, it can make better eviction decisions at an extremely small cost. The authors build GL-Cache in a production-grade cache to demonstrate group-level learning, and evaluate it on 118 production block I&#x2F;O and CDN traces. Compared with all other known caches, GL-Cache achieves significantly higher throughput while maintaining a high hit ratio. Therefore, GL-Cache paves the way for adopting learned caches in production systems.&lt;&#x2F;p&gt;
 </content>
         
     </entry>
@@ -2932,7 +2921,7 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;&#x2F;h2&gt;
 &lt;p&gt;The beginning of the &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;baike.baidu.com&#x2F;item&#x2F;%E4%BA%91%E8%AE%A1%E7%AE%97&#x2F;9969353&quot;&gt;cloud computing&lt;&#x2F;a&gt; era can be traced back to 2006, when &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;aws.amazon.com&#x2F;&quot;&gt;AWS&lt;&#x2F;a&gt; began to offer S3 and EC2 services. In 2013, the concept of cloud native had just been proposed, and there was not even a complete vision for it yet. By 2015, when &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;www.cncf.io&#x2F;&quot;&gt;CNCF&lt;&#x2F;a&gt; was founded, this concept became more and more popular over the next five years and became a topic that technologists could not avoid.&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;According to CNCF&#x27;s definition of cloud native: cloud-native technologies empower organizations to build and run scalable applications in modern, dynamic environments such as public, private, and hybrid clouds. Typical examples include: containers, service meshes, microservices, immutable infrastructure, and declarative APIs .&lt;&#x2F;p&gt;
+&lt;p&gt;According to CNCF&#x27;s definition of cloud native: cloud-native technologies empower organizations to build and run scalable applications in modern, dynamic environments such as public, private, and hybrid clouds. Typical examples include: containers, service meshes, microservices, immutable infrastructure, and declarative APIs.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;sky-computing-the-databend-way&#x2F;images&#x2F;figure-01.gif&quot; alt=&quot;Animated &amp;quot;Cloud Native&amp;quot; illustration (originally a GIF), showing two white cloud outlines on a blue field&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;However, whether public cloud or private cloud, whether cloud computing or cloud service, there already exist far too many different types of &quot;clouds&quot; in the sky. Each &quot;cloud&quot; has its own unique API and ecosystem, they lack interoperability with each other, and there are very few places where they can be compatible. Clouds have become de facto islands. These islands are not only the separation between public clouds and private clouds, but also include the separation between different public clouds, between different private clouds, and between public clouds and private clouds. This island phenomenon not only brings users a lot of trouble, but also limits the development of cloud computing.&lt;&#x2F;p&gt;
@@ -2946,14 +2935,14 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
 &lt;p&gt;Databend can satisfy users&#x27; needs to freely access data and query it across different clouds without worrying about compatibility and migration costs. At the same time, Databend can also provide more efficient, more secure, and more reliable computing services, thereby satisfying users&#x27; growing demands for cloud computing. From this perspective, Databend has already initially formed a sky computing solution. So, for Databend, where exactly does the key to crossing clouds lie?&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;sky-computing-the-databend-way&#x2F;images&#x2F;figure-03.png&quot; alt=&quot;Databend Cloud architecture: cloud services, computing services, storage services and multi-cloud access&quot; &#x2F;&gt;
 &lt;em&gt;(The figure above shows the architecture of Databend Cloud)&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;Databend adopts a storage-compute separation architecture and makes design decisions entirely oriented toward cloud object storage. Thanks to the separation of storage and compute, and the separation of storage and state, Databend can achieve fine-grained control over resources, easily deploy and scale Query and Meta nodes , and support a variety of different computing scenarios and storage scenarios without having to consider cross-cloud data management and movement.&lt;&#x2F;p&gt;
+&lt;p&gt;Databend adopts a storage-compute separation architecture and makes design decisions entirely oriented toward cloud object storage. Thanks to the separation of storage and compute, and the separation of storage and state, Databend can achieve fine-grained control over resources, easily deploy and scale Query and Meta nodes, and support a variety of different computing scenarios and storage scenarios without having to consider cross-cloud data management and movement.&lt;&#x2F;p&gt;
 &lt;p&gt;Query nodes and Meta nodes are themselves lightweight services, and have no strict dependencies on the deployment environment. But the storage and access management of data is a different matter: we need to consider the API compatibility between different cloud services, and how to interact with the security mechanisms of the cloud services themselves so as to provide a more secure access control mechanism. For Databend, the key to crossing clouds — or to realizing sky computing — lies in the management and access of data.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;sky-computing-the-databend-way&#x2F;images&#x2F;figure-04.png&quot; alt=&quot;Side-by-side diagram: on the left each application connects directly to several storage services; on the right OpenDAL fronts them all&quot; &#x2F;&gt;
-&lt;em&gt;（OpenDAL can turn the data access problem from M\N into M+N）&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+&lt;em&gt;(OpenDAL can turn the data access problem from M\N into M+N)&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;To solve this problem, Databend abstracts a unified data access layer (OpenDAL, now an incubating project under the Apache Software Foundation), thereby shielding the API compatibility issues between different cloud services. In the following sections, we will observe Databend&#x27;s painless data access experience from different perspectives, and experience the charm of truly fully cloud-native sky computing.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;data-storage&quot;&gt;Data storage&lt;a class=&quot;zola-anchor&quot; href=&quot;#data-storage&quot; aria-label=&quot;Anchor link for: data-storage&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h3&gt;
-&lt;p&gt;The details of Databend&#x27;s storage backend are hidden behind simple configuration; by modifying the configuration file you can easily switch between a dozen or so storage services. For example, if you want to use AWS S3, you only need to specify the type as &lt;code&gt;s3&lt;&#x2F;code&gt; , and Databend will automatically try to authenticate using IAM. If you want to use other S3-compatible object storage services, you can also adjust settings such as &lt;code&gt;endpoint_url&lt;&#x2F;code&gt; .&lt;&#x2F;p&gt;
+&lt;p&gt;The details of Databend&#x27;s storage backend are hidden behind simple configuration; by modifying the configuration file you can easily switch between a dozen or so storage services. For example, if you want to use AWS S3, you only need to specify the type as &lt;code&gt;s3&lt;&#x2F;code&gt;, and Databend will automatically try to authenticate using IAM. If you want to use other S3-compatible object storage services, you can also adjust settings such as &lt;code&gt;endpoint_url&lt;&#x2F;code&gt;.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;storage&lt;&#x2F;span&gt;&lt;span&gt;]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;type&lt;&#x2F;span&gt;&lt;span&gt; =&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt; &amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s3&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;&#x2F;span&gt;
@@ -2980,14 +2969,14 @@ This means Databend can make full use of the APIs provided by various vendors to
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        ACCOUNT_KEY &lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt; &amp;#39;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;&amp;lt;account_key&amp;gt;&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    )&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;    FILE_FORMAT&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; (&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;type&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; CSV);&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;Of course, it is not only Azure Blob : the other cloud object storage services supported by Databend, IPFS, and files accessible via HTTPS can all serve as External locations and be loaded through the &lt;code&gt;COPY INTO&lt;&#x2F;code&gt; statement.&lt;&#x2F;p&gt;
+&lt;p&gt;Of course, it is not only Azure Blob: the other cloud object storage services supported by Databend, IPFS, and files accessible via HTTPS can all serve as External locations and be loaded through the &lt;code&gt;COPY INTO&lt;&#x2F;code&gt; statement.&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;Databend&#x27;s &lt;code&gt;COPY INTO&lt;&#x2F;code&gt; statement also supports basic transformation services, which can lighten the burden of ETL work.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
-&lt;h4 id=&quot;stage-data-staging-area&quot;&gt;Stage , data staging area&lt;a class=&quot;zola-anchor&quot; href=&quot;#stage-data-staging-area&quot; aria-label=&quot;Anchor link for: stage-data-staging-area&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;h4 id=&quot;stage-data-staging-area&quot;&gt;Stage, data staging area&lt;a class=&quot;zola-anchor&quot; href=&quot;#stage-data-staging-area&quot; aria-label=&quot;Anchor link for: stage-data-staging-area&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h4&gt;
-&lt;p&gt;Just now we mentioned External locations ; in fact, the data files to be loaded into Databend can also be staged in a Stage . Databend likewise supports Internal stage and Named external stage .&lt;&#x2F;p&gt;
-&lt;p&gt;Data files can be uploaded to an Internal Stage via the &lt;code&gt;PUT_INTO_STAGE API&lt;&#x2F;code&gt; , and Databend hands them to the currently configured storage backend for unified management. A Named external stage , on the other hand, can be used to mount buckets from the various storage services supported by Databend .&lt;&#x2F;p&gt;
+&lt;p&gt;Just now we mentioned External locations; in fact, the data files to be loaded into Databend can also be staged in a Stage. Databend likewise supports Internal stage and Named external stage.&lt;&#x2F;p&gt;
+&lt;p&gt;Data files can be uploaded to an Internal Stage via the &lt;code&gt;PUT_INTO_STAGE API&lt;&#x2F;code&gt;, and Databend hands them to the currently configured storage backend for unified management. A Named external stage, on the other hand, can be used to mount buckets from the various storage services supported by Databend.&lt;&#x2F;p&gt;
 &lt;p&gt;The example below shows how to create a Stage named whdfs in Databend, importing data files from the data-files directory in HDFS into Databend through the WebHDFS protocol.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;sql&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;bendsql&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;&amp;gt;&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; CREATE&lt;&#x2F;span&gt;&lt;span&gt; STAGE &lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;IF&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; NOT&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; EXISTS&lt;&#x2F;span&gt;&lt;span&gt; whdfs &lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;URL&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;webhdfs:&#x2F;&#x2F;127.0.0.1:9870&#x2F;data-files&#x2F;&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; CONNECTION&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span&gt;(HTTPS&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;false&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span&gt;);&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Query OK, &lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;0&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; rows&lt;&#x2F;span&gt;&lt;span&gt; affected (&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;.&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;01&lt;&#x2F;span&gt;&lt;span&gt; sec)&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
@@ -3000,13 +2989,13 @@ This means Databend can make full use of the APIs provided by various vendors to
 &lt;h4 id=&quot;catalog-data-mounting&quot;&gt;Catalog, data mounting&lt;a class=&quot;zola-anchor&quot; href=&quot;#catalog-data-mounting&quot; aria-label=&quot;Anchor link for: catalog-data-mounting&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h4&gt;
 &lt;p&gt;Loading data placed in object storage has been solved, but there is another question worth thinking about: what if the data is originally managed by another data analysis system?&lt;&#x2F;p&gt;
-&lt;p&gt;Databend provides support for multiple source data catalogs (Multiple Catalog), allowing you to mount external data catalogs such as Hive and Iceberg .&lt;&#x2F;p&gt;
+&lt;p&gt;Databend provides support for multiple source data catalogs (Multiple Catalog), allowing you to mount external data catalogs such as Hive and Iceberg.&lt;&#x2F;p&gt;
 &lt;p&gt;The example below shows how to mount a Hive data catalog using the configuration file.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;toml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;catalogs&lt;&#x2F;span&gt;&lt;span&gt;.&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;hive&lt;&#x2F;span&gt;&lt;span&gt;]&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;type&lt;&#x2F;span&gt;&lt;span&gt; =&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt; &amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;hive&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-punctuation z-definition z-comment&quot;&gt;#&lt;&#x2F;span&gt;&lt;span class=&quot;z-comment&quot;&gt; hive metastore address, such as 127.0.0.1:9083&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;address&lt;&#x2F;span&gt;&lt;span&gt; =&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt; &amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;&amp;lt;hive-metastore-address&amp;gt;&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;Besides mounting, querying is also a piece of cake &lt;code&gt;select * from hive.$db.$table limit 10;&lt;&#x2F;code&gt; .&lt;&#x2F;p&gt;
+&lt;p&gt;Besides mounting, querying is also straightforward: &lt;code&gt;select * from hive.$db.$table limit 10;&lt;&#x2F;code&gt;.&lt;&#x2F;p&gt;
 &lt;p&gt;Of course, all of this can also be easily done through the &lt;code&gt;CREATE CATALOG&lt;&#x2F;code&gt; statement; the example below shows how to mount an Iceberg data catalog.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;sql&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;CREATE&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; CATALOG&lt;&#x2F;span&gt;&lt;span&gt; iceberg_ctl&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;  TYPE&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span&gt;ICEBERG&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
@@ -3025,16 +3014,16 @@ This means Databend can make full use of the APIs provided by various vendors to
 &lt;p&gt;This capability is likewise supported by the &lt;code&gt;COPY INTO&lt;&#x2F;code&gt; syntax, and of course likewise supports dozens of storage services and multiple file output formats. The example below shows how to export query results to a specified Stage in the form of a CSV file.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;sql&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-punctuation z-definition z-comment&quot;&gt;--&lt;&#x2F;span&gt;&lt;span class=&quot;z-comment&quot;&gt; Unload the data from a query into a CSV file on the stage&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;COPY&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; INTO&lt;&#x2F;span&gt;&lt;span&gt; @s2&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; FROM&lt;&#x2F;span&gt;&lt;span&gt; (&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;SELECT&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; name&lt;&#x2F;span&gt;&lt;span&gt;, age, id &lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;FROM&lt;&#x2F;span&gt;&lt;span&gt; test_table &lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;LIMIT&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 100&lt;&#x2F;span&gt;&lt;span&gt;) &lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;FILE_FORMAT&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; (&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;TYPE&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; =&lt;&#x2F;span&gt;&lt;span&gt; CSV);&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;This syntax also supports exporting to External locations , truly enabling the free flow of data.&lt;&#x2F;p&gt;
+&lt;p&gt;This syntax also supports exporting to External locations, truly enabling the free flow of data.&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;Databend also supports &lt;code&gt;PRESIGN&lt;&#x2F;code&gt; , which is used to generate a pre-signed URL for a file in a Stage, and users can freely access that file through a web browser or an API request.&lt;&#x2F;p&gt;
+&lt;p&gt;Databend also supports &lt;code&gt;PRESIGN&lt;&#x2F;code&gt;, which is used to generate a pre-signed URL for a file in a Stage, and users can freely access that file through a web browser or an API request.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;h3 id=&quot;data-sharing&quot;&gt;Data sharing&lt;a class=&quot;zola-anchor&quot; href=&quot;#data-sharing&quot; aria-label=&quot;Anchor link for: data-sharing&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h3&gt;
 &lt;p&gt;The cross-cloud nature of the Databend data management described above mainly refers to the interaction between Databend and external services. In addition, Databend instances can also share data through a variety of cloud storage services.&lt;&#x2F;p&gt;
 &lt;p&gt;To better meet database query needs in multi-cloud environments, Databend designed and implemented a set of RESTful APIs to support data sharing.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;sky-computing-the-databend-way&#x2F;images&#x2F;figure-06.png&quot; alt=&quot;Data-sharing workflow: a provider tenant shares db 1 and db 2, surfacing as read-only shared databases in two consumer tenants&quot; &#x2F;&gt;
-&lt;em&gt;（The figure above shows the workflow of data sharing）&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+&lt;em&gt;(The figure above shows the workflow of data sharing)&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;By adding the relevant &lt;code&gt;share_endpoint_address&lt;&#x2F;code&gt; configuration to the configuration file, users can use a pre-deployed &lt;code&gt;open-sharing&lt;&#x2F;code&gt; service to share databases or tables managed by Databend through familiar cloud storage services.&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;sql&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;CREATE&lt;&#x2F;span&gt;&lt;span&gt; SHARE myshare;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-keyword&quot;&gt;GRANT&lt;&#x2F;span&gt;&lt;span&gt; USAGE &lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;ON&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt; DATABASE&lt;&#x2F;span&gt;&lt;span&gt; db1 &lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;TO&lt;&#x2F;span&gt;&lt;span&gt; SHARE myshare;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
@@ -3052,7 +3041,7 @@ This means Databend can make full use of the APIs provided by various vendors to
 &lt;p&gt;This article introduced the concept and background of sky computing, as well as Databend&#x27;s cross-cloud data storage and access.&lt;&#x2F;p&gt;
 &lt;p&gt;Sky computing is a method that unifies public clouds, private clouds, and edge devices, with the goal of providing a seamless API and ecosystem so that users can freely migrate applications and data between different clouds.&lt;&#x2F;p&gt;
 &lt;p&gt;Databend is an open-source modern data warehouse fully oriented toward cloud architecture. It adopts a storage-compute separation architecture and abstracts a unified data access layer (OpenDAL), thereby shielding the API compatibility issues between different cloud services. Databend can satisfy users&#x27; needs to freely access data and query it across different clouds without worrying about compatibility and migration costs. At the same time, Databend can also provide more efficient, more secure, and more reliable computing services, thereby satisfying users&#x27; growing demands for cloud computing.&lt;&#x2F;p&gt;
-&lt;p&gt;You are welcome to deploy Databend or visit Databend Cloud , and explore the endless charm of sky computing right away.&lt;&#x2F;p&gt;
+&lt;p&gt;You are welcome to deploy Databend or visit Databend Cloud, and explore the endless charm of sky computing right away.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;about-databend&quot;&gt;About Databend&lt;a class=&quot;zola-anchor&quot; href=&quot;#about-databend&quot; aria-label=&quot;Anchor link for: about-databend&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;Databend is an open-source, elastic, low-cost modern data warehouse built on object storage that can also do real-time analytics. We look forward to your attention as we explore cloud-native data warehouse solutions together and build a new generation of open-source Data Cloud.&lt;&#x2F;p&gt;
@@ -3095,7 +3084,7 @@ For a medium-to-large Rust program like Databend, compilation is really not an e
 &lt;p&gt;To improve the compilation experience, Databend has done a lot of optimization work over time. Today&#x27;s article will walk through with you some of the optimizations that improve compile time in Databend.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;observability&quot;&gt;Observability&lt;a class=&quot;zola-anchor&quot; href=&quot;#observability&quot; aria-label=&quot;Anchor link for: observability&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;Observability is not a means that directly optimizes compilation, but it helps us identify where the current compilation bottleneck lies, so that we can prescribe the right remedy.&lt;&#x2F;p&gt;
+&lt;p&gt;Observability does not directly speed up compilation, but it helps us pinpoint where the bottlenecks actually are so we can target the right fixes.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;cargo-build-timings&quot;&gt;cargo build --timings&lt;a class=&quot;zola-anchor&quot; href=&quot;#cargo-build-timings&quot; aria-label=&quot;Anchor link for: cargo-build-timings&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h3&gt;
 &lt;p&gt;This command helps visualize a program&#x27;s compilation process.&lt;&#x2F;p&gt;
@@ -3130,7 +3119,7 @@ By studying the chart, we can decide whether to increase the number of codegen u
 &lt;blockquote&gt;
 &lt;p&gt;CI builds often are closer to from-scratch builds, as changes are typically much bigger than from a local edit-compile cycle. For from-scratch builds, incremental adds an extra dependency-tracking overhead. It also significantly increases the amount of IO and the size of .&#x2F;target, which make caching less effective.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
-&lt;h2 id=&quot;travel-light-pass-the-cold-air-to-every-dependency&quot;&gt;Travel Light: Pass the Cold Air to Every Dependency&lt;a class=&quot;zola-anchor&quot; href=&quot;#travel-light-pass-the-cold-air-to-every-dependency&quot; aria-label=&quot;Anchor link for: travel-light-pass-the-cold-air-to-every-dependency&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;h2 id=&quot;travel-light-trim-every-dependency&quot;&gt;Travel Light: Trim Every Dependency&lt;a class=&quot;zola-anchor&quot; href=&quot;#travel-light-trim-every-dependency&quot; aria-label=&quot;Anchor link for: travel-light-trim-every-dependency&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;There is a very interesting project in the Rust ecosystem, &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;mTvare6&#x2F;hello-world.rs&quot;&gt;https:&#x2F;&#x2F;github.com&#x2F;mTvare6&#x2F;hello-world.rs&lt;&#x2F;a&gt;, which goes as far as it can to show you how to make a Rust project as bad as possible.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;rust-compile-time-tips-in-databend&#x2F;images&#x2F;figure-07.png&quot; alt=&quot;Screenshot of the hello-world.rs GitHub repository page&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
@@ -3258,7 +3247,7 @@ By studying the chart, we can decide whether to increase the number of codegen u
 &lt;ul&gt;
 &lt;li&gt;Support for a wide range of storage services, including the local file system, HDFS, S3, OSS, and dozens of other services.&lt;&#x2F;li&gt;
 &lt;li&gt;A unified data access interface, so there is no need to care about underlying storage details.&lt;&#x2F;li&gt;
-&lt;li&gt;Support for a variety of common data operations, including &lt;code&gt;read&lt;&#x2F;code&gt; , &lt;code&gt;write&lt;&#x2F;code&gt; , &lt;code&gt;list&lt;&#x2F;code&gt; , and so on.&lt;&#x2F;li&gt;
+&lt;li&gt;Support for a variety of common data operations, including &lt;code&gt;read&lt;&#x2F;code&gt;, &lt;code&gt;write&lt;&#x2F;code&gt;, &lt;code&gt;list&lt;&#x2F;code&gt;, and so on.&lt;&#x2F;li&gt;
 &lt;li&gt;Support for automatic retry, request optimization, and observability mechanisms.&lt;&#x2F;li&gt;
 &lt;li&gt;Zero cost, mapping directly to API calls.&lt;&#x2F;li&gt;
 &lt;li&gt;Cross-language bindings: Python, Node.js, C (working on), and so on.&lt;&#x2F;li&gt;
@@ -3278,10 +3267,10 @@ By studying the chart, we can decide whether to increase the number of codegen u
 &lt;p&gt;Driven by Xuanwo , &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;ClSlaid&quot;&gt;ClSlaid&lt;&#x2F;a&gt; and many other contributors, OpenDAL quickly became a data access layer supporting mainstream domestic and international storage services such as AWS S3 &#x2F; Azure Blob &#x2F; GCS &#x2F; HDFS, and provided Databend&#x27;s &lt;code&gt;COPY INTO&lt;&#x2F;code&gt;, Stage, and Storage with genuine cross-multi-cloud cloud-native storage and access support.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;GreptimeTeam&#x2F;greptimedb&quot;&gt;GreptimeDB&lt;&#x2F;a&gt; was the first large Rust database project to proactively adopt OpenDAL after Databend. Afterwards, through Xuanwo&#x27;s efforts, &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;mozilla&#x2F;sccache&quot;&gt;sccache&lt;&#x2F;a&gt; under the Mozilla Foundation also tried to use OpenDAL to take over its storage layer; to provide more comprehensive support, OpenDAL soon shipped support for GitHub Action Cache.&lt;&#x2F;p&gt;
 &lt;p&gt;Then came &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;risingwavelabs&#x2F;risingwave&quot;&gt;RisingWave&lt;&#x2F;a&gt; and &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;vectordotdev&#x2F;vector&quot;&gt;Vector &lt;&#x2F;a&gt;, and OpenDAL&#x27;s user base began the shift from 1 to an ever-growing +1.&lt;&#x2F;p&gt;
-&lt;h3 id=&quot;current-state-marching-toward-the-sea-of-stars&quot;&gt;&lt;em&gt;Current State: Marching Toward the Sea of Stars&lt;&#x2F;em&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#current-state-marching-toward-the-sea-of-stars&quot; aria-label=&quot;Anchor link for: current-state-marching-toward-the-sea-of-stars&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;h3 id=&quot;current-state-looking-ahead&quot;&gt;&lt;em&gt;Current State: Looking Ahead&lt;&#x2F;em&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#current-state-looking-ahead&quot; aria-label=&quot;Anchor link for: current-state-looking-ahead&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h3&gt;
-&lt;p&gt;OpenDAL has now initially built a small community and formed a product matrix. In addition to the &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;crates.io&#x2F;crates&#x2F;opendal&quot;&gt;Rust&lt;&#x2F;a&gt; main code, &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;pypi.org&#x2F;project&#x2F;opendal&#x2F;&quot;&gt;Python&lt;&#x2F;a&gt; and &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;www.npmjs.com&#x2F;package&#x2F;opendal&quot;&gt;Nodejs&lt;&#x2F;a&gt; bindings are currently provided.&lt;&#x2F;p&gt;
-&lt;p&gt;Since it was open-sourced, OpenDAL has made 99 releases in total, with Github Star 700+, cumulative downloads of 349 K, and 48 contributors in total. The project has remained actively updated, and we sincerely thank every contributor for their effort and dedication.&lt;&#x2F;p&gt;
+&lt;p&gt;OpenDAL has built an early community and a growing ecosystem. In addition to the &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;crates.io&#x2F;crates&#x2F;opendal&quot;&gt;Rust&lt;&#x2F;a&gt; core, &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;pypi.org&#x2F;project&#x2F;opendal&#x2F;&quot;&gt;Python&lt;&#x2F;a&gt; and &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;www.npmjs.com&#x2F;package&#x2F;opendal&quot;&gt;Node.js&lt;&#x2F;a&gt; bindings are already available.&lt;&#x2F;p&gt;
+&lt;p&gt;Since it was open-sourced, OpenDAL has made 99 releases in total, with 700+ GitHub stars, 349K cumulative downloads, and 48 contributors. The project remains actively maintained, and we sincerely thank every contributor for their effort and dedication.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;opendal-enters-apache-incubator&#x2F;images&#x2F;figure-03.png&quot; alt=&quot;GitHub star history chart for apache&#x2F;incubator-opendal, rising over time&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;Joining the Apache Incubator is an important milestone in OpenDAL&#x27;s development history. We hope to use the ASF platform and resources to let OpenDAL focus on providing a neutral, vendor-lock-in-free, free, painless, and efficient storage access layer, and to serve the wider developer community better.&lt;&#x2F;p&gt;
 &lt;p&gt;We look forward to OpenDAL being applied more widely in the following scenarios:&lt;&#x2F;p&gt;
@@ -3335,21 +3324,21 @@ By studying the chart, we can decide whether to increase the number of codegen u
 &lt;p&gt;&lt;strong&gt;Profile-guided optimization&lt;&#x2F;strong&gt; is a compiler optimization technique. It collects typical execution data from a program&#x27;s run (the branches that may be taken), and then optimizes inlining, conditional branches, machine code layout, register allocation, and so on.&lt;&#x2F;p&gt;
 &lt;p&gt;The background to introducing this technique is this: static analysis techniques in the compiler can consider code optimizations without executing the code, thereby improving the performance of the compiled artifact; but these optimizations are not necessarily fully effective, because in the absence of runtime information the compiler cannot take the program&#x27;s actual execution into account.&lt;&#x2F;p&gt;
 &lt;p&gt;PGO can collect data based on the application&#x27;s scenario in production, thereby allowing the optimizer to optimize for speed on hotter code paths and for size on colder code paths, generating faster and smaller code for the application.&lt;&#x2F;p&gt;
-&lt;p&gt;rustc supports PGO , allowing you to create a binary with built-in data collection and then collect data while it runs, in preparation for the final compile-time optimization. Its implementation relies entirely on LLVM .&lt;&#x2F;p&gt;
+&lt;p&gt;rustc supports PGO, allowing you to create a binary with built-in data collection and then collect data while it runs, in preparation for the final compile-time optimization. Its implementation relies entirely on LLVM.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;typical-process&quot;&gt;&lt;strong&gt;Typical Process&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#typical-process&quot; aria-label=&quot;Anchor link for: typical-process&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;Building a PGO-optimized binary usually requires the following steps:&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;Build a binary with built-in data collection&lt;&#x2F;li&gt;
-&lt;li&gt;Run it and collect data; the data is stored in the form of &lt;code&gt;.proraw&lt;&#x2F;code&gt;&lt;&#x2F;li&gt;
-&lt;li&gt;Convert the &lt;code&gt;.proraw&lt;&#x2F;code&gt; files into &lt;code&gt;.prodata&lt;&#x2F;code&gt; files&lt;&#x2F;li&gt;
-&lt;li&gt;Build with optimization guided by the &lt;code&gt;.prodata&lt;&#x2F;code&gt; files&lt;&#x2F;li&gt;
+&lt;li&gt;Run it and collect data; the data is stored in the form of &lt;code&gt;.profraw&lt;&#x2F;code&gt;&lt;&#x2F;li&gt;
+&lt;li&gt;Convert the &lt;code&gt;.profraw&lt;&#x2F;code&gt; files into &lt;code&gt;.profdata&lt;&#x2F;code&gt; files&lt;&#x2F;li&gt;
+&lt;li&gt;Build with optimization guided by the &lt;code&gt;.profdata&lt;&#x2F;code&gt; files&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;h2 id=&quot;prerequisites&quot;&gt;&lt;strong&gt;Prerequisites&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#prerequisites&quot; aria-label=&quot;Anchor link for: prerequisites&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;The data collected during the run ultimately has to be converted with &lt;code&gt;llvm-profdata&lt;&#x2F;code&gt;. Installing the &lt;code&gt;llvm-tools-preview&lt;&#x2F;code&gt; component through &lt;code&gt;rustup&lt;&#x2F;code&gt; provides &lt;code&gt;llvm-profdata&lt;&#x2F;code&gt; , or you may consider using the one provided by a recent version of LLVM and Clang.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;rustup component add llvm-tools-preview&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;After installation, &lt;code&gt;llvm-profdata&lt;&#x2F;code&gt; may need to be added to &lt;code&gt;PATH&lt;&#x2F;code&gt; ; the path is as follows:&lt;&#x2F;p&gt;
+&lt;p&gt;The data collected during the run ultimately has to be converted with &lt;code&gt;llvm-profdata&lt;&#x2F;code&gt;. Installing the &lt;code&gt;llvm-tools-preview&lt;&#x2F;code&gt; component through &lt;code&gt;rustup&lt;&#x2F;code&gt; provides &lt;code&gt;llvm-profdata&lt;&#x2F;code&gt;, or you may consider using the one provided by a recent version of LLVM and Clang.&lt;&#x2F;p&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;rustup&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; component&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; add&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; llvm-tools-preview&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;After installation, &lt;code&gt;llvm-profdata&lt;&#x2F;code&gt; may need to be added to &lt;code&gt;PATH&lt;&#x2F;code&gt;; the path is as follows:&lt;&#x2F;p&gt;
 &lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;~&#x2F;.rustup&#x2F;toolchains&#x2F;&amp;lt;toolchain&amp;gt;&#x2F;lib&#x2F;rustlib&#x2F;&amp;lt;target-triple&amp;gt;&#x2F;bin&#x2F;&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;&lt;h2 id=&quot;specific-steps&quot;&gt;&lt;strong&gt;Specific Steps&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#specific-steps&quot; aria-label=&quot;Anchor link for: specific-steps&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;Here we do not pick a workload from any particular production environment; instead, we use Databend&#x27;s SQL logic tests as a demonstration. This may not have a positive effect on performance, but it helps us understand how to carry out this process.&lt;&#x2F;p&gt;
@@ -3357,24 +3346,24 @@ By studying the chart, we can decide whether to increase the number of codegen u
 &lt;p&gt;&lt;em&gt;&lt;strong&gt;Note:&lt;&#x2F;strong&gt;&lt;&#x2F;em&gt; The data samples provided to the program must be statistically representative of typical usage scenarios; otherwise, the feedback may harm the overall performance of the final build.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;1. Clear old data&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;rm -rf &#x2F;tmp&#x2F;pgo-data&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;rm&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;rf&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; &#x2F;tmp&#x2F;pgo-data&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;&lt;strong&gt;2. Compile a release that supports collecting profile data. Using &lt;code&gt;RUSTFLAGS&lt;&#x2F;code&gt; applies the PGO compilation flags to the compilation of all crates.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;RUSTFLAGS&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-Cprofile-generate=&#x2F;tmp&#x2F;pgo-data&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; \ &lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;   &lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
-&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;cargo build --release --target&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;x&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;8&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;6&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;_&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;6&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;4&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;u&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;k&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;o&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;w&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;l&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;i&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;u&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;x&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;g&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;u&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;RUSTFLAGS&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-Cprofile-generate=&#x2F;tmp&#x2F;pgo-data&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; \&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cargo&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; build&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-release&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-target=x86_64-unknown-linux-gnu&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;&lt;strong&gt;3. Run the compiled program. In practice, it is recommended to use a dataset and queries that match a typical production workload.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;a.  Start a standalone Databend node via a script. Considering that production environments mostly run in cluster mode, you can also start a Databend cluster.&lt;&#x2F;p&gt;
-&lt;p&gt;b.  Import the dataset and run a typical query workload.&lt;&#x2F;p&gt;
+&lt;p&gt;a.  Start a standalone Databend node via a script. Considering that production environments mostly run in cluster mode, you can also start a Databend cluster.&lt;&#x2F;p&gt;
+&lt;p&gt;b.  Import the dataset and run a typical query workload.&lt;&#x2F;p&gt;
 &lt;p&gt;In the example we choose to run the SQL logic tests, for reference only.&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;BUILD_PROFILE&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;r&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;l&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; .&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;&#x2F;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;c&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;r&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;i&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;p&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;t&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;&#x2F;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;c&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;i&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;&#x2F;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;d&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;p&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;l&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;o&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;y&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;&#x2F;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;d&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;t&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;b&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;d&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;q&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;u&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;r&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;y&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;t&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;d&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;l&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;o&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;.&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;h&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; &lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
-&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-support&quot;&gt;ulimit&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; 1&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;0&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;0&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;0&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;;&lt;&#x2F;span&gt;&lt;span class=&quot;z-support&quot;&gt;ulimit&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; 1&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;6&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;3&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;8&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;4&lt;&#x2F;span&gt;&lt;span&gt;;&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; cargo run -p sqllogictests --release -- --enable_sandbox --parallel 16 --no-fail-fast&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;BUILD_PROFILE&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;r&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;l&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; .&#x2F;scripts&#x2F;ci&#x2F;deploy&#x2F;databend-query-standalone.sh&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-support&quot;&gt;ulimit&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 10000&lt;&#x2F;span&gt;&lt;span&gt;;&lt;&#x2F;span&gt;&lt;span class=&quot;z-support&quot;&gt; ulimit&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 16384&lt;&#x2F;span&gt;&lt;span&gt;;&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; cargo&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; run&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;p&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; sqllogictests&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-release&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-enable_sandbox&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-parallel&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 16&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-no-fail-fast&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;&lt;strong&gt;4. Merge the profile data with &lt;code&gt;llvm-profdata&lt;&#x2F;code&gt;&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;llvm-profdata merge -o &#x2F;tmp&#x2F;pgo-data&#x2F;merged.profdata &#x2F;tmp&#x2F;pgo-data&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;llvm-profdata&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; merge&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;o&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; &#x2F;tmp&#x2F;pgo-data&#x2F;merged.profdata&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; &#x2F;tmp&#x2F;pgo-data&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;&lt;strong&gt;5. Compile under the guidance of the profile data. In fact, you may notice that both builds use the &lt;code&gt;--release&lt;&#x2F;code&gt; flag, because in actual runtime situations we always use the release-built binary.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;RUSTFLAGS&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-Cprofile-use=&#x2F;tmp&#x2F;pgo-data&#x2F;merged.profdata -Cllvm-args=-pgo-warn-missing-function&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; \ &lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;   &lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
-&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-entity z-name&quot;&gt;cargo build --release --target&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;x&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;8&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;6&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;_&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;6&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;4&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;u&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;k&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;o&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;w&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;l&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;i&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;u&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;x&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;g&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;u&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;RUSTFLAGS&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-Cprofile-use=&#x2F;tmp&#x2F;pgo-data&#x2F;merged.profdata -Cllvm-args=-pgo-warn-missing-function&lt;&#x2F;span&gt;&lt;span class=&quot;z-punctuation z-definition z-string&quot;&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; \&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cargo&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; build&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-release&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-target=x86_64-unknown-linux-gnu&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;&lt;strong&gt;6. Run the compiled program once more, running the previous workload to check performance.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;BUILD_PROFILE&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;r&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;l&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; .&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;&#x2F;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;c&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;r&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;i&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;p&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;t&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;&#x2F;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;c&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;i&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;&#x2F;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;d&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;p&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;l&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;o&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;y&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;&#x2F;&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;d&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;t&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;b&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;d&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;q&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;u&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;r&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;y&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;t&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;d&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;l&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;o&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;.&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;h&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; &lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
-&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-support&quot;&gt;ulimit&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; 1&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;0&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;0&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;0&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;;&lt;&#x2F;span&gt;&lt;span class=&quot;z-support&quot;&gt;ulimit&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; 1&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;6&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;3&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;8&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;4&lt;&#x2F;span&gt;&lt;span&gt;;&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; cargo run -p sqllogictests --release -- --enable_sandbox --parallel 16 --no-fail-fast&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;&lt;h2 id=&quot;references&quot;&gt;&lt;strong&gt;References&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#references&quot; aria-label=&quot;Anchor link for: references&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;pre class=&quot;giallo z-code&quot;&gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-variable z-other&quot;&gt;BUILD_PROFILE&lt;&#x2F;span&gt;&lt;span class=&quot;z-keyword&quot;&gt;=&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;r&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;l&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;a&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt;e&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; .&#x2F;scripts&#x2F;ci&#x2F;deploy&#x2F;databend-query-standalone.sh&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-support&quot;&gt;ulimit&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;n&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 10000&lt;&#x2F;span&gt;&lt;span&gt;;&lt;&#x2F;span&gt;&lt;span class=&quot;z-support&quot;&gt; ulimit&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;s&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 16384&lt;&#x2F;span&gt;&lt;span&gt;;&lt;&#x2F;span&gt;&lt;span class=&quot;z-entity z-name&quot;&gt; cargo&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; run&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;p&lt;&#x2F;span&gt;&lt;span class=&quot;z-string&quot;&gt; sqllogictests&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-release&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-enable_sandbox&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-parallel&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; 16&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt; -&lt;&#x2F;span&gt;&lt;span class=&quot;z-constant&quot;&gt;-no-fail-fast&lt;&#x2F;span&gt;&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;&lt;h2 id=&quot;references&quot;&gt;&lt;strong&gt;References&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#references&quot; aria-label=&quot;Anchor link for: references&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;doc.rust-lang.org&#x2F;rustc&#x2F;profile-guided-optimization.html&quot;&gt;doc.rust-lang.org&#x2F;rustc&#x2F;profi…&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
@@ -3855,9 +3844,9 @@ By studying the chart, we can decide whether to increase the number of codegen u
 &lt;p&gt;Rust currently has its own symbol mangling scheme, &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;rust-lang&#x2F;rfcs&#x2F;pull&#x2F;2603&quot;&gt;rust-lang&#x2F;rfcs#2603&lt;&#x2F;a&gt;. Enabling it can generate smaller symbols when duplicate components exist.&lt;&#x2F;p&gt;
 &lt;p&gt;There are also two ways to enable this feature.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;strong&gt;RUSTFLAGS&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;In the latest Rust nightly, &lt;code&gt;-C symbol-manging-version=v0&lt;&#x2F;code&gt; can be used as a RUSTFLAG. Slightly older versions may require &lt;code&gt;-Z symbol-manging-version=v0&lt;&#x2F;code&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;In the latest Rust nightly, &lt;code&gt;-C symbol-mangling-version=v0&lt;&#x2F;code&gt; can be used in &lt;code&gt;RUSTFLAGS&lt;&#x2F;code&gt;. Slightly older versions may require &lt;code&gt;-Z symbol-mangling-version=v0&lt;&#x2F;code&gt;.&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;RUSTFLAGS=&quot;-C symbol-manging-version=v0&quot; cargo &lt;cargo-options-if-any&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;RUSTFLAGS=&quot;-C symbol-mangling-version=v0&quot; cargo &lt;cargo-options-if-any&gt;&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;Edit .cargo&#x2F;config.toml&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;Add the following content. If it errors, try &lt;code&gt;-Z&lt;&#x2F;code&gt;:&lt;&#x2F;p&gt;

@@ -306,8 +306,6 @@
 
 
   
-
-  
     
     
     
@@ -315,6 +313,8 @@
     
     
     
+  
+
   
 
 
@@ -338,12 +338,12 @@
 </blockquote>
 <h2 id="1-why-build-your-own-agent">1. Why Build Your Own Agent?<a class="zola-anchor" href="#1-why-build-your-own-agent" aria-label="Anchor link for: 1-why-build-your-own-agent" style="visibility: hidden;"></a>
 </h2>
-<p>Coding agents have become a crowded market, with many excellent products available—like yetone's avante.nvim, AmpCode recommended by Brother Jintao, and numerous teams drawing grand blueprints in their presentations. However, the "token brute force" phenomenon in coding agents is also quite apparent—consuming hundreds of thousands of tokens while delivering minimal real value. This made me curious: if I built a coding agent myself, could I find a more efficient and practical solution?</p>
+<p>Coding agents have become a crowded space, with plenty of great tools already out there—like yetone's avante.nvim, AmpCode (recommended by my friend Jintao), and countless teams pitching grand roadmaps in slide decks. At the same time, the "brute-force with tokens" trend is hard to miss: burning hundreds of thousands of tokens for minimal real value. That got me wondering: if I built a coding agent myself, could I find a leaner, more practical approach?</p>
 <p>So I started working on a CLI assistant called Bub. Its goal is simple: to be a practical command-line assistant with limited self-bootstrapping capabilities. The concept of bootstrapping is nothing new in compilers and operating systems, and many coding agents love to tout "how much code AI engineers contributed." I hope Bub can take its first step by solving the first real problem in its own codebase.</p>
 <hr />
 <h2 id="2-minimum-viable-get-it-running-first">2. Minimum Viable: Get It Running First<a class="zola-anchor" href="#2-minimum-viable-get-it-running-first" aria-label="Anchor link for: 2-minimum-viable-get-it-running-first" style="visibility: hidden;"></a>
 </h2>
-<p>My experience is that the smallest working loop is most important—don't start by pursuing "perfect architecture" or spend too much time on data theft.</p>
+<p>My takeaway is that getting the smallest working loop running matters most—don't start out chasing a "perfect architecture" or obsessing over scraping other tools' prompts and traces.</p>
 <p>Bub's architecture is straightforward:</p>
 <ul>
 <li><strong>Agent</strong>: Main loop, responsible for LLM interaction, tool calling, and context management.</li>
@@ -372,11 +372,11 @@
 <span class="giallo-l"><span class="z-keyword">                continue</span></span>
 <span class="giallo-l"><span class="z-keyword">            else</span><span>:</span></span>
 <span class="giallo-l"><span class="z-keyword">                return</span><span> assistant_message</span></span></code></pre>
-<p><strong>Pitfalls I encountered:</strong></p>
+<p><strong>Pitfalls I ran into:</strong></p>
 <ul>
-<li>No exception handling—when LLM output format changes, it goes into infinite loops</li>
-<li>No tool parameter validation—LLM passing random parameters crashes the system</li>
-<li>Observation feedback too long or lacking useful information, making it hard for LLM to understand</li>
+<li>Missing error handling: when the LLM drifts from the expected output format, the loop gets stuck forever.</li>
+<li>Missing parameter validation: random tool arguments from the LLM crash the process.</li>
+<li>Overly long or low-signal tool observations that confuse the model.</li>
 </ul>
 <hr />
 <h2 id="3-tool-definition-extending-llm-capabilities">3. Tool Definition: Extending LLM Capabilities<a class="zola-anchor" href="#3-tool-definition-extending-llm-capabilities" aria-label="Anchor link for: 3-tool-definition-extending-llm-capabilities" style="visibility: hidden;"></a>

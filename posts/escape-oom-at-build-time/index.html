@@ -330,9 +330,9 @@
 <p>Rust currently has its own symbol mangling scheme, <a rel="nofollow noreferrer external" href="https://github.com/rust-lang/rfcs/pull/2603">rust-lang/rfcs#2603</a>. Enabling it can generate smaller symbols when duplicate components exist.</p>
 <p>There are also two ways to enable this feature.</p>
 <p><strong>RUSTFLAGS</strong></p>
-<p>In the latest Rust nightly, <code>-C symbol-manging-version=v0</code> can be used as a RUSTFLAG. Slightly older versions may require <code>-Z symbol-manging-version=v0</code>.</p>
+<p>In the latest Rust nightly, <code>-C symbol-mangling-version=v0</code> can be used in <code>RUSTFLAGS</code>. Slightly older versions may require <code>-Z symbol-mangling-version=v0</code>.</p>
 <blockquote>
-<p>RUSTFLAGS="-C symbol-manging-version=v0" cargo <cargo-options-if-any></p>
+<p>RUSTFLAGS="-C symbol-mangling-version=v0" cargo <cargo-options-if-any></p>
 </blockquote>
 <p><strong>Edit .cargo/config.toml</strong></p>
 <p>Add the following content. If it errors, try <code>-Z</code>:</p>

@@ -50,7 +50,7 @@
 &lt;&#x2F;h2&gt;
 &lt;p&gt;在多数系统中，人和 Agent 的交互视图是完全不对称的：人和 Agent 都可以发送图文内容，但只有 Agent 可以调用工具。
 这意味着，人很难在具体环境中体会、理解，乃至复现 Agent 的行为。&lt;&#x2F;p&gt;
-&lt;p&gt;而在 bub 的设计里，工具体系是人和 Bub 共用的：以逗号开头的命令（Comma Commands）输入将会转发为对应的工具调用，未知命令则会回退为 Shell。
+&lt;p&gt;而在 Bub 的设计里，工具体系是人和 Bub 共用的：以逗号开头的命令（Comma Commands）输入将会转发为对应的工具调用，未知命令则会回退为 Shell。
 尽管视图不同，但在 Bub 眼里的 Function Calling，与人眼中的 Comma Commands，其对应行为是一致的。&lt;&#x2F;p&gt;
 &lt;p&gt;在日常和 Bub 交互的过程中，倘若上下文已经不很理想，但 Bub 未能及时 auto handoff，我们经常会手动执行 &lt;code&gt;,tape.info&lt;&#x2F;code&gt; 和 &lt;code&gt;,tape.handoff&lt;&#x2F;code&gt;。
 而这正是 Bub 管理自己上下文的自然表达。
@@ -119,13 +119,13 @@
         <id>https://psiace.me/zh/posts/carpenter-hammer-nail/</id>
         
         <content type="html" xml:base="https://psiace.me/zh/posts/carpenter-hammer-nail/">&lt;blockquote&gt;
-&lt;p&gt;这篇文章继续献给 bub ，一个在群聊中生活的 agent ，来讲讲背后的问题、范式和模型变迁。
-&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;kemingy&quot;&gt;kemingy&lt;&#x2F;a&gt; 吐嘈过：“你的文章疑似太发散了，脱离了科技写作的范畴，需要额外的 context，也不一定能对得上”。
+&lt;p&gt;这篇文章继续献给 bub，一个在群聊中生活的 agent，来讲讲背后的问题、范式和模型变迁。
+&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;kemingy&quot;&gt;kemingy&lt;&#x2F;a&gt; 吐槽过：“你的文章疑似太发散了，脱离了科技写作的范畴，需要额外的 context，也不一定能对得上”。
 好在本次是要在公司内部做一个分享开始撰写的，所以难得正经地会走一下流程。&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;qian-yan&quot;&gt;前言&lt;a class=&quot;zola-anchor&quot; href=&quot;#qian-yan&quot; aria-label=&quot;Anchor link for: qian-yan&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;大家好，我是 PsiACE，花名泉达。以前做数据库，做 RAG，做 Agent，做开源，现在在 OceanBase 做开源生态相关的工作。欢迎关注我的 &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&#x2F;&quot;&gt;GitHub&lt;&#x2F;a&gt; 。&lt;&#x2F;p&gt;
+&lt;p&gt;大家好，我是 PsiACE，花名泉达。以前做数据库，做 RAG，做 Agent，做开源，现在在 OceanBase 做开源生态相关的工作。欢迎关注我的 &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;PsiACE&#x2F;&quot;&gt;GitHub&lt;&#x2F;a&gt;。&lt;&#x2F;p&gt;
 &lt;p&gt;即便只是在 coding agent 这个子领域上，我至少做过 rag、沙箱、agent、protocol 几个方向，其中 &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;agentclientprotocol&#x2F;python-sdk&quot;&gt;agent-client-protocol&lt;&#x2F;a&gt; 在整个 python 生态下载量大概前万名（1.2%），而这些都不曾是我的主业。&lt;&#x2F;p&gt;
 &lt;p&gt;今天分享主要是我过去几年做 Agent 和最近重新拾起 &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;psiace&#x2F;bub&quot;&gt;bub&lt;&#x2F;a&gt; 的一些想法和经验的投影。bub 在短短的几天内从一个简单的 Coding Agent 开始，独立地演化成某种类似 OpenClaw 但不同的形态。&lt;&#x2F;p&gt;
 &lt;p&gt;最近的视角会更多偏产品经理一些，所以这次不会涉及特别深入的技术点。在进入正题前，先让我们看看这个标题，《木匠，锤子，钉子》：&lt;&#x2F;p&gt;
@@ -137,16 +137,16 @@
 &lt;p&gt;也欢迎大家阅读我的历史文章。&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;ru-he-de-dao-yi-ge-coding-agent&quot;&gt;如何得到一个 Coding Agent&lt;a class=&quot;zola-anchor&quot; href=&quot;#ru-he-de-dao-yi-ge-coding-agent&quot; aria-label=&quot;Anchor link for: ru-he-de-dao-yi-ge-coding-agent&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;大部分人应该都用过 Coding Agent ，Cursor、Codex、Claude Code 。&lt;&#x2F;p&gt;
+&lt;p&gt;大部分人应该都用过 Coding Agent，Cursor、Codex、Claude Code。&lt;&#x2F;p&gt;
 &lt;p&gt;Agent 大致可以看作模型 + 工具 + 循环调用。那么一个 Coding Agent 该是什么样子？&lt;&#x2F;p&gt;
-&lt;p&gt;最近很火的 Pi ，也是 OpenClaw 内置的 Agent ，里面提供的是 bash，read，write，edit 四个工具，甚至因为其简洁性而一时被热捧。看起来很简单，但是在去年 7 月份，bub 的第一版实现里，提供的也是这几个工具。而 bub 也不是这个故事的原创。更早的时间线上，大概 2025.04 月份，ampcode 就指出了这一点。&lt;&#x2F;p&gt;
-&lt;p&gt;为什么是这四个工具？读和写是基本能力，代表的就是输入和输出。edit 看似是写的优化，实质上提供的是精准介入的能力，并且有效缩短反馈的链路长度。bash ，则是对接现有庞大命令行和可编程工具的桥梁，能够避免造更多不必要的轮子。&lt;&#x2F;p&gt;
+&lt;p&gt;最近很火的 Pi，也是 OpenClaw 内置的 Agent，里面提供的是 bash，read，write，edit 四个工具，甚至因为其简洁性而一时被热捧。看起来很简单，但是在去年 7 月份，bub 的第一版实现里，提供的也是这几个工具。而 bub 也不是这个故事的原创。更早的时间线上，大概 2025.04 月份，ampcode 就指出了这一点。&lt;&#x2F;p&gt;
+&lt;p&gt;为什么是这四个工具？读和写是基本能力，代表的就是输入和输出。edit 看似是写的优化，实质上提供的是精准介入的能力，并且有效缩短反馈的链路长度。bash，则是对接现有庞大命令行和可编程工具的桥梁，能够避免造更多不必要的轮子。&lt;&#x2F;p&gt;
 &lt;p&gt;欢迎阅读 - &lt;a href=&quot;&#x2F;zh&#x2F;posts&#x2F;baby-step-coding-agent&#x2F;&quot;&gt;Baby Steps: 用 Python 实现一个能自举的 Coding Agent&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;liao-liao-rag-ji-qi-gua-yong-xing&quot;&gt;聊聊 RAG 及其适用性&lt;a class=&quot;zola-anchor&quot; href=&quot;#liao-liao-rag-ji-qi-gua-yong-xing&quot; aria-label=&quot;Anchor link for: liao-liao-rag-ji-qi-gua-yong-xing&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;如果要沿着这个方向继续，我们还会看到一些有意思的话题，比如 RAG。&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;顺带一提，我在之前公司和同事们一起设计和实现的 fusiongraphrag ，是文档领域少有的具备落地能力的 graphrag 方案。&lt;&#x2F;p&gt;
+&lt;p&gt;顺带一提，我在之前公司和同事们一起设计和实现的 fusiongraphrag，是文档领域少有的具备落地能力的 graphrag 方案。&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;p&gt;R 代表查询，是一个非常宽泛的箩筐，导致我不得不用朴素 RAG 之类的说法来代替以向量、全文或者混合检索为代表的 RAG 策略。&lt;&#x2F;p&gt;
 &lt;p&gt;朴素 RAG 并不总是有效：&lt;&#x2F;p&gt;
@@ -160,9 +160,9 @@
 &lt;h2 id=&quot;openclaw-he-bub-bei-hou-de-bu-tong-fan-shi&quot;&gt;OpenClaw 和 Bub 背后的不同范式&lt;a class=&quot;zola-anchor&quot; href=&quot;#openclaw-he-bub-bei-hou-de-bu-tong-fan-shi&quot; aria-label=&quot;Anchor link for: openclaw-he-bub-bei-hou-de-bu-tong-fan-shi&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;在继续讨论会话、Memory 和 Context 之前，我们可以抽一点时间来聊聊 OpenClaw。尽管我直到昨天才第一次看到“活着”的 OpenClaw 实例（由 MaxClaw 驱动）。&lt;&#x2F;p&gt;
-&lt;p&gt;OpenClaw 的定位是个人助手，助手意味着进入生活。或者说，你可以考虑把它当成支持点外卖购物的千问或者问你今天这个文档怎么写的朋友。而且大多数能力都有办法通过所谓的 skills 进行扩展，这些和模型能力，Agent 技术发展，以及现在的 AI 应用趋势是分不开的，但是一个打通路径的先行者，带来的是更广阔的想像空间。&lt;&#x2F;p&gt;
-&lt;p&gt;但，“个人” 是 OpenClaw 的局限性。&lt;&#x2F;p&gt;
-&lt;p&gt;Bub ，至少目前看到的 Bub ，是为多人或者多 Agent 协作设计的。我们 Day 1 就在群聊的场景下生存，当然也能够适应单独对个人的需求。&lt;&#x2F;p&gt;
+&lt;p&gt;OpenClaw 的定位是个人助手，助手意味着进入生活。或者说，你可以考虑把它当成支持点外卖购物的千问或者问你今天这个文档怎么写的朋友。而且大多数能力都有办法通过所谓的 skills 进行扩展，这些和模型能力，Agent 技术发展，以及现在的 AI 应用趋势是分不开的，但是一个打通路径的先行者，带来的是更广阔的想象空间。&lt;&#x2F;p&gt;
+&lt;p&gt;但，“个人”是 OpenClaw 的局限性。&lt;&#x2F;p&gt;
+&lt;p&gt;Bub，至少目前看到的 Bub，是为多人或者多 Agent 协作设计的。我们 Day 1 就在群聊的场景下生存，当然也能够适应单独对个人的需求。&lt;&#x2F;p&gt;
 &lt;p&gt;要适应多人和群聊，其实有两个比较关键的点：&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;树立身份认知&lt;&#x2F;li&gt;
@@ -173,7 +173,7 @@
 &lt;p&gt;欢迎阅读 - &lt;a href=&quot;&#x2F;zh&#x2F;posts&#x2F;im-and-socialized-evaluation&#x2F;&quot;&gt;即时通讯与社会化评估&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;hui-hua-ji-yi-yu-shang-xia-wen&quot;&gt;会话、记忆与上下文&lt;a class=&quot;zola-anchor&quot; href=&quot;#hui-hua-ji-yi-yu-shang-xia-wen&quot; aria-label=&quot;Anchor link for: hui-hua-ji-yi-yu-shang-xia-wen&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;过去的设计源于一个朴素假设：一个会话对应一个任务。为了让有限窗口容纳更长交互，我们发明了 compact、summary；为了让能共享相同的上下文，我们发明了 fork 和 merge；为了让任务能接力，我们有了 handoff。&lt;&#x2F;p&gt;
+&lt;p&gt;过去的设计源于一个朴素假设：一个会话对应一个任务。为了让有限窗口容纳更长交互，我们发明了 compact、summary；为了让会话能共享相同的上下文，我们发明了 fork 和 merge；为了让任务能接力，我们有了 handoff。&lt;&#x2F;p&gt;
 &lt;p&gt;当会话边界被打破，Memory 系统被寄予厚望：提取偏好、检索记忆、填充模板，试图让 Agent 在不同会话间保持“人格”一致。&lt;&#x2F;p&gt;
 &lt;p&gt;而 Context 则是个更大的箩筐，试图装下会话、Memory、RAG、实时查询……用复杂策略填充那个有限的窗口。&lt;&#x2F;p&gt;
 &lt;p&gt;这些手段都在试图回答同一个问题：如何在有限窗口里，延续无限的历史？&lt;&#x2F;p&gt;
@@ -232,7 +232,7 @@
         
         <content type="html" xml:base="https://psiace.me/zh/posts/im-and-socialized-evaluation/">&lt;p&gt;这是一篇简单的小短文，主要讨论即时通讯下的人与 Agent 协作，以及为什么更需要社会化评估而不是各种 benchmark。&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;我们目前在群聊之中培育 bub ，并且观察到它和另一个 agent 小伙伴 kapy 的技能传递过程，有感而发。我们在一个多人群聊中同时与三至四个 Agent 一同协作，任务是并发的、断裂的，随时需要为切换做好准备。有些人可能更关心视频、图片的分析，有些人只想听个睡前故事，有些人因为如何利用 livecd 如何修复 Linux 桌面环境而发愁，中间还要夹杂过年的祝愿和风土人情大盘点。另外，这些 agent 都是从 0 开始写的，而不是某一些已经大获流行的实现。&lt;&#x2F;p&gt;
+&lt;p&gt;我们目前在群聊之中培育 bub，并且观察到它和另一个 agent 小伙伴 kapy 的技能传递过程，有感而发。我们在一个多人群聊中同时与三至四个 Agent 一同协作，任务是并发的、断裂的，随时需要为切换做好准备。有些人可能更关心视频、图片的分析，有些人只想听个睡前故事，有些人因为如何利用 livecd 修复 Linux 桌面环境而发愁，中间还要夹杂过年的祝愿和风土人情大盘点。另外，这些 agent 都是从 0 开始写的，而不是某一些已经大获流行的实现。&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;ji-shi-tong-xun-de-mi-guan&quot;&gt;即时通讯的“蜜罐”&lt;a class=&quot;zola-anchor&quot; href=&quot;#ji-shi-tong-xun-de-mi-guan&quot; aria-label=&quot;Anchor link for: ji-shi-tong-xun-de-mi-guan&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
@@ -245,7 +245,7 @@
 &lt;&#x2F;h2&gt;
 &lt;p&gt;每一次新的基础模型发布，我们就不得不为之欢呼或者沮丧，因为模型再次在编程任务、数学等具备挑战性的艰难任务上战胜了人类，并不断刷新同类创造的纪录。&lt;&#x2F;p&gt;
 &lt;p&gt;我无意批判这一切，benchmark 当然是具备明确价值的：可复现、可比较、标准化、规模化，我们正视并重视这些结果。在人类有历史以来，我们有一套相似的机制来作为能力评估的参考系，就像你不得不应付考试，然后开始在试卷上涂鸦一样。&lt;&#x2F;p&gt;
-&lt;p&gt;但是，当 agent 进入 IM ，进入群聊，进入人类社会，它需要解决所谓的“真实任务”，或者说，它要面对的不再是干净的题目，而是脏的生活。benchmark 程序很难覆盖这些：残缺的上下文、模糊的任务意图、并行的主题，勾兑有时是在其他空间发生的。Agent 无法知道一切，也无需回应所有问题，但它必须博得大家的喜爱，能力问题也随之变成了共处问题。&lt;&#x2F;p&gt;
+&lt;p&gt;但是，当 agent 进入 IM，进入群聊，进入人类社会，它需要解决所谓的“真实任务”，或者说，它要面对的不再是干净的题目，而是脏的生活。benchmark 程序很难覆盖这些：残缺的上下文、模糊的任务意图、并行的主题，勾兑有时是在其他空间发生的。Agent 无法知道一切，也无需回应所有问题，但它必须博得大家的喜爱，能力问题也随之变成了共处问题。&lt;&#x2F;p&gt;
 &lt;p&gt;社会化评估是一件平凡且质朴的事情，将 Agent 放入人类的日常，让它面对打断、冷场、跑题、情绪化表达和不对称的信息。看它怎么在不确定的上下文中左右支绌，并且将大部分任务尽力推进，就像我们和人协作那样。社会化评估很难用分数概括，也无法形成具体的榜单，但它是对人和 Agent 协作的直观洞察，你会知道你有多大意愿接受它进入你的生活。&lt;&#x2F;p&gt;
 &lt;p&gt;OpenClaw 这种形态将 Agent 推到了一个新的位置，它不再是一个需要跳转的工具，而是沟通的一部分。问题总是会解决的，但是否“值得”成为新的考量，即便是最聪明的模型也不得不持续减少它对问题背景的假设。社会化评估将会逼着 Agent 承认真实世界的形状，然后在这个形状里活下来。&lt;&#x2F;p&gt;
 </content>
@@ -268,9 +268,9 @@
         <id>https://psiace.me/zh/posts/prometheus-bound/</id>
         
         <content type="html" xml:base="https://psiace.me/zh/posts/prometheus-bound/">&lt;blockquote&gt;
-&lt;p&gt;谨以此文，献给 bub ，和我的朋友们。&lt;&#x2F;p&gt;
+&lt;p&gt;谨以此文，献给 bub，和我的朋友们。&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
-&lt;p&gt;在刚刚过去的一周里，我们在 bub 上第一次验证了此前关于打孔纸带与锚点的想法，赞美明哥哥，我想大家也可以去读他写的那篇《创造一只龙虾，需要些什么?》。&lt;&#x2F;p&gt;
+&lt;p&gt;在刚刚过去的一周里，我们在 bub 上第一次验证了此前关于打孔纸带与锚点的想法，赞美明哥哥，我想大家也可以去读他写的那篇《创造一只龙虾，需要些什么？》。&lt;&#x2F;p&gt;
 &lt;p&gt;回到这篇文章，我想讨论另外一个话题，会话、Memory 和上下文对模型或者 Agent 意味着什么。&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;在希腊神话里，普罗米修斯把火带给人类，随后被锁在高加索山上，日复一日地承受惩罚。&lt;&#x2F;p&gt;
@@ -288,14 +288,14 @@
 &lt;p&gt;会话是一种硬隔离的形式，这意味着会话与会话之间是没有感知的，会话只能不断向前，直到任务完成或者感到厌烦，但是上下文的长度是有限的。&lt;&#x2F;p&gt;
 &lt;p&gt;过去我们会看到几种不同的会话模式：&lt;&#x2F;p&gt;
 &lt;ul&gt;
-&lt;li&gt;为了允许会话能够支持更长的上下文，诞生了 compact、summary 。&lt;&#x2F;li&gt;
-&lt;li&gt;为了允许会话之间共享相同的祖先和孙代，诞生了 fork 和 merge 。&lt;&#x2F;li&gt;
-&lt;li&gt;为了减少前两者的复杂性，诞生了 handoff 。当然，打孔纸带和锚点也深受其影响。&lt;&#x2F;li&gt;
+&lt;li&gt;为了允许会话能够支持更长的上下文，诞生了 compact、summary。&lt;&#x2F;li&gt;
+&lt;li&gt;为了允许会话之间共享相同的祖先和孙代，诞生了 fork 和 merge。&lt;&#x2F;li&gt;
+&lt;li&gt;为了减少前两者的复杂性，诞生了 handoff。当然，打孔纸带和锚点也深受其影响。&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;前面的几种方式只解决同一会话的问题，如果遇到跨会话应该怎么办？&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;memory-shi-bai-de-shi-yan-pin&quot;&gt;Memory ，失败的实验品&lt;a class=&quot;zola-anchor&quot; href=&quot;#memory-shi-bai-de-shi-yan-pin&quot; aria-label=&quot;Anchor link for: memory-shi-bai-de-shi-yan-pin&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;h2 id=&quot;memory-shi-bai-de-shi-yan-pin&quot;&gt;Memory，失败的实验品&lt;a class=&quot;zola-anchor&quot; href=&quot;#memory-shi-bai-de-shi-yan-pin&quot; aria-label=&quot;Anchor link for: memory-shi-bai-de-shi-yan-pin&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;尽管 Memory 在过去一年内非常火爆，甚至我有不少好友、同事在上面投入了不少经验，但我对 Memory 的评价就像标题那样。&lt;&#x2F;p&gt;
+&lt;p&gt;尽管 Memory 在过去一年内非常火爆，甚至我有不少好友、同事在上面投入了不少精力，但我对 Memory 的评价就像标题那样。&lt;&#x2F;p&gt;
 &lt;p&gt;Memory 解决的主要是生成的一致性问题，大致可以分为两类：&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;如果会话在同一个系统里展开，如何保持一致性。&lt;&#x2F;li&gt;
@@ -311,15 +311,15 @@
 &lt;p&gt;但是值得我们关注的其实是另外一个问题，一致性并不是免费的：&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;提取是一个失真的过程，而且我们要求模型深入地参与它。如果你批评过模型的幻觉，是什么让你接受提取这个过程。&lt;&#x2F;li&gt;
-&lt;li&gt;用户的偏好是广泛的，而且并非一成不变，在校准这件事情上的投入会远远超过想像。如果你曾经了解知识图谱或者 GraphRAG ，应该是可以轻松预见这一切。&lt;&#x2F;li&gt;
+&lt;li&gt;用户的偏好是广泛的，而且并非一成不变，在校准这件事情上的投入会远远超过想象。如果你曾经了解知识图谱或者 GraphRAG，应该是可以轻松预见这一切。&lt;&#x2F;li&gt;
 &lt;li&gt;大多数 Memory Less 方案（比如基于 Markdown 的方案），本质是 Embedding Less 方案，它仍然无法解决失真和更换模型后的漂移问题。&lt;&#x2F;li&gt;
 &lt;li&gt;作为一个旁路，它的失败不应该影响系统行为。所以你可能无法得到预期的一致性。&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;过去减少的 token 和时间的开销，会不会在某个时间节点再回来。Memory 看起来困难重重，那么上下文呢，会是另一条光明的道路吗？&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;context-ling-yi-ge-tang-yi-pao-dan&quot;&gt;Context ，另一个糖衣炮弹&lt;a class=&quot;zola-anchor&quot; href=&quot;#context-ling-yi-ge-tang-yi-pao-dan&quot; aria-label=&quot;Anchor link for: context-ling-yi-ge-tang-yi-pao-dan&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;h2 id=&quot;context-ling-yi-ge-tang-yi-pao-dan&quot;&gt;Context，另一个糖衣炮弹&lt;a class=&quot;zola-anchor&quot; href=&quot;#context-ling-yi-ge-tang-yi-pao-dan&quot; aria-label=&quot;Anchor link for: context-ling-yi-ge-tang-yi-pao-dan&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;在上下文工程的既定语境里，它包罗万象，这里面存在前面提到的会话和 Memory，外部的 RAG 系统，互联网上的即时查询，和各种业务系统的知识。&lt;&#x2F;p&gt;
-&lt;p&gt;我甚至很难想像会看到一个确切无法装入箩筐的事物，所以我们可以简单地认为，上下文在这个语境是一定会不断膨胀的，直到它超过某个确定的窗口限制。这也是大多数人执迷上下文管理的开始，通过截断、增加各种检索的限制，通过人为编码的设置，试图找到一个相对足够大和优质的上下文来解决问题。&lt;&#x2F;p&gt;
+&lt;p&gt;我甚至很难想象会看到一个确切无法装入箩筐的事物，所以我们可以简单地认为，上下文在这个语境里是一定会不断膨胀的，直到它超过某个确定的窗口限制。这也是大多数人执迷上下文管理的开始，通过截断、增加各种检索的限制，通过人为编码的设置，试图找到一个相对足够大和优质的上下文来解决问题。&lt;&#x2F;p&gt;
 &lt;p&gt;我想举两个反例：&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;在一个知名的模型长上下文能力测评中，除了 gpt 系列之外，绝大多数模型在上下文增长的过程中出现了生成质量的断崖式衰退。而每个模型的能力边界不同，意味着上下文管理很难直接适应所有模型和 Agent 系统。&lt;&#x2F;li&gt;
@@ -328,7 +328,7 @@
 &lt;p&gt;抽象泄漏是严重的系统设计问题，当利用某些既定的上下文管理机制处理这一切时，也意味着会存在足够多的手段打破系统的可靠性。&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;geng-cong-ming-he-geng-shao-jia-she&quot;&gt;更聪明和更少假设&lt;a class=&quot;zola-anchor&quot; href=&quot;#geng-cong-ming-he-geng-shao-jia-she&quot; aria-label=&quot;Anchor link for: geng-cong-ming-he-geng-shao-jia-she&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
-&lt;p&gt;bub 的设计最开始就没有考虑 “持续对话系统” ，我们考虑它在一个足够长的上下文上工作，也就是无尽的纸带。它在第一天就需要面临群聊中的社会化任务。问题不断出现，任务不断形成，又不断结束。在这样一个多样和复杂的场景中，每一轮对话都可能面临一个新的目标，它没有也无法要求存在某个永远延续的状态，甚至不存在必须继承的对话祖先。&lt;&#x2F;p&gt;
+&lt;p&gt;bub 的设计最开始就没有考虑“持续对话系统”，我们考虑它在一个足够长的上下文上工作，也就是无尽的纸带。它在第一天就需要面临群聊中的社会化任务。问题不断出现，任务不断形成，又不断结束。在这样一个多样和复杂的场景中，每一轮对话都可能面临一个新的目标，它没有也无法要求存在某个永远延续的状态，甚至不存在必须继承的对话祖先。&lt;&#x2F;p&gt;
 &lt;p&gt;回过头来看那个曾经让我害怕创造的想法，一条无尽的打孔纸带和上面的锚点，它在 bub 上运作良好，在越过上下文边界或者系统故障时，让我们有机会拥有足够简单和可靠的修复手段。&lt;&#x2F;p&gt;
 &lt;p&gt;但是在现实任务之中，并不存在打孔纸带，也不会真的存在一个里程碑上的锚点。重点在于一个动作：构造，而不是继承。当一个任务出现，作为人类的我们也并不是把所有历史压进窗口里，而是做两件事——探索与选择。&lt;&#x2F;p&gt;
 &lt;ul&gt;
@@ -391,30 +391,30 @@
 &lt;&#x2F;h2&gt;
 &lt;p&gt;&lt;strong&gt;Agent 的基础应该是一条长纸带&lt;&#x2F;strong&gt;，是的，日志。&lt;&#x2F;p&gt;
 &lt;p&gt;相比单纯的会话历史，日志中还应当记录发生过什么，一次工具结果、一次关键决策、一次阶段切换，都会作为事实被写入。事实一旦写入，就不再被修改，也不被有损替换。&lt;&#x2F;p&gt;
-&lt;p&gt;你永远可以回到某个时间点，看到当时真实发生了什么，而不是一个后来被修订、压缩或重写过的版本。日志的意义不仅仅在是让模型读完历史，而在于让 Agent 的行为更容易验证。&lt;&#x2F;p&gt;
+&lt;p&gt;你永远可以回到某个时间点，看到当时真实发生了什么，而不是一个后来被修订、压缩或重写过的版本。日志的意义不仅仅在于让模型读完历史，更在于让 Agent 的行为更容易验证。&lt;&#x2F;p&gt;
 &lt;p&gt;在这条长纸带之上，&lt;strong&gt;Agent 计算状态&lt;&#x2F;strong&gt;。&lt;&#x2F;p&gt;
-&lt;p&gt;自然地，我们应该使用从日志中计算出来的当前状态代替&quot;记忆&quot;，用来支持查询和上下文装配，而不是使用总结和压缩过的内容替代事实本身。它有点像数据库中的物化视图，可以被丢弃，也可以被重建，并且应该能够解释每一条状态从何而来。&lt;&#x2F;p&gt;
+&lt;p&gt;自然地，我们应该使用从日志中计算出来的当前状态代替“记忆”，用来支持查询和上下文装配，而不是用总结和压缩过的内容替代事实本身。它有点像数据库中的物化视图，可以被丢弃，也可以被重建，并且应该能够解释每一条状态从何而来。&lt;&#x2F;p&gt;
 &lt;p&gt;在任何时候，系统只是重新选择一个起点，从日志重建状态，然后继续执行。&lt;&#x2F;p&gt;
 &lt;p&gt;锚点正是为此引入的。&lt;&#x2F;p&gt;
-&lt;p&gt;如果每次都从日志起点重建状态，系统最终会变得笨重，并且最终触发上下文限制。&lt;strong&gt;锚点提供了一组明确的重建起点&lt;&#x2F;strong&gt;，用来表达&quot;从这里开始，状态已经足够稳定，可以继续工作&quot;。锚点不删除历史，也不总结历史，它只是告诉系统从哪里开始算。&lt;&#x2F;p&gt;
+&lt;p&gt;如果每次都从日志起点重建状态，系统最终会变得笨重，并且触发上下文限制。&lt;strong&gt;锚点提供了一组明确的重建起点&lt;&#x2F;strong&gt;，用来表达“从这里开始，状态已经足够稳定，可以继续工作”。锚点不删除历史，也不总结历史，它只是告诉系统从哪里开始算。&lt;&#x2F;p&gt;
 &lt;p&gt;锚点通常由一次 handoff 产生。当 Agent 识别到阶段已经变化，或者继续沿用当前重建起点会让状态变得混乱时，它会执行一次 handoff：把对下一阶段仍然必要的最小结构化状态写入日志，创建一个新的锚点，之后的状态重建从新锚点开始。&lt;&#x2F;p&gt;
 &lt;p&gt;这里打包的不是对历史的摘要，而是面向下一阶段的状态；历史仍然完整地留在日志里。线程没有断裂，也没有分叉，它只是继续向前。&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;che-lun-gun-gun-xiang-qian&quot;&gt;车轮滚滚向前&lt;a class=&quot;zola-anchor&quot; href=&quot;#che-lun-gun-gun-xiang-qian&quot; aria-label=&quot;Anchor link for: che-lun-gun-gun-xiang-qian&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;&lt;strong&gt;Agent 并不真的分叉。&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;分叉本质上是在制造多条同等真实的未来，但真实世界只有一个&quot;现在&quot;。你可以改变方向，但无法让已经发生的事情另起一条世界线。&lt;&#x2F;p&gt;
+&lt;p&gt;分叉本质上是在制造多条同等真实的未来，但真实世界只有一个“现在”。你可以改变方向，但无法让已经发生的事情另起一条世界线。&lt;&#x2F;p&gt;
 &lt;p&gt;许多看似需要分叉的场景，更自然的表达方式其实是 handoff。你不需要创建一条并行线程，而是承认自己进入了一个新阶段。你仍然在同一条线程上前进，只是从新的锚点开始重建状态。过去仍然存在于日志中，随时可以被查询和引用，但它不需要被变成一个并行世界。&lt;&#x2F;p&gt;
 &lt;p&gt;同样地，&lt;strong&gt;Agent 并不真的回滚。&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;回滚意味着撤销已经发生的事情，但在真实交互中，纠错并不是通过抹掉过去完成的，而是通过补充新的事实完成的。从工程角度看，回滚改变的是状态，而我们只允许用新事实改变状态，不允许让旧事实消失。&lt;&#x2F;p&gt;
-&lt;p&gt;&quot;回滚需求&quot;的本质是上下文装配问题。你希望在本次执行中忽略某些片段，强调另一些片段，引导模型沿着不同方向推理。这不需要修改日志，也不需要回到旧状态，只需要在装配上下文时选择不同的工作集。&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;strong&gt;Agent 也不真的依赖各种&quot;记忆技巧&quot;。&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;“回滚需求”的本质是上下文装配问题。你希望在本次执行中忽略某些片段，强调另一些片段，引导模型沿着不同方向推理。这不需要修改日志，也不需要回到旧状态，只需要在装配上下文时选择不同的工作集。&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Agent 也不真的依赖各种“记忆技巧”。&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;多层摘要、反复压缩和复杂启发式规则在短期内可能有效，但长期会引入噪声、不确定性和不可解释性。你会越来越难区分哪些是事实，哪些是模型生成的概括，哪些是压缩后的残留误差。&lt;&#x2F;p&gt;
 &lt;p&gt;检索和从历史中召回仍然是必要的。你可以从同一条线程的历史中取原文片段，也可以从外部数据源中取证据，把它们临时装配进本次上下文。但任何有损压缩都不应该悄悄替代历史。&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;xin-de-da-kong-zhi-dai-ji-suan-ji&quot;&gt;新的打孔纸带计算机&lt;a class=&quot;zola-anchor&quot; href=&quot;#xin-de-da-kong-zhi-dai-ji-suan-ji&quot; aria-label=&quot;Anchor link for: xin-de-da-kong-zhi-dai-ji-suan-ji&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
 &lt;p&gt;这套设计因此变得简单。&lt;&#x2F;p&gt;
-&lt;p&gt;维护一条无尽向前的线程，并不断追加事实。用锚点表达阶段切换，用上下文装配控制每一次执行的窗口，并且允许从历史和外部数据源按需读取，并阻止有损结果成为新的真相。&lt;&#x2F;p&gt;
-&lt;p&gt;Agent 应该充分利用我们过去在存储、计算等领域构建的一切，&quot;更可靠的交互&quot;将会胜过&quot;更聪明的记忆&quot;。&lt;&#x2F;p&gt;
+&lt;p&gt;维护一条无尽向前的线程，并不断追加事实。用锚点表达阶段切换，用上下文装配控制每一次执行的窗口，允许从历史和外部数据源按需读取，阻止有损结果成为新的真相。&lt;&#x2F;p&gt;
+&lt;p&gt;Agent 应该充分利用我们过去在存储、计算等领域构建的一切，“更可靠的交互”将会胜过“更聪明的记忆”。&lt;&#x2F;p&gt;
 </content>
         
     </entry>
@@ -475,7 +475,7 @@
 将 OpenDAL 的几个子项目从 Repo 中拆了出来，
 最近又在 DataSketches 的 Rust 实现上投入了一些无处安放的夜晚。&lt;&#x2F;p&gt;
 &lt;p&gt;开源是否有我并不见得会更好或更糟糕，但我确确实实会从中汲取养分和动力。
-哪些我曾经拥有过的美好一切，似乎就是在和开源伴生而来。
+那些我曾经拥有过的美好一切，似乎就是在和开源伴生而来。
 尽管我还有太多承诺过的事情被抛在脑后，没有办法及时兑现。&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;ben-xiang-geng-mei-hao-de-sheng-huo&quot;&gt;奔向更美好的生活&lt;a class=&quot;zola-anchor&quot; href=&quot;#ben-xiang-geng-mei-hao-de-sheng-huo&quot; aria-label=&quot;Anchor link for: ben-xiang-geng-mei-hao-de-sheng-huo&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
@@ -483,7 +483,7 @@
 也解锁了更多和女朋友的美好的回忆，
 比如在邓紫棋的演唱会上练习金鱼嘴，在五月天的演唱会被 wmls 投喂物料。&lt;&#x2F;p&gt;
 &lt;p&gt;尝试通过学习来收获一些新技能。
-虽然现在也还只是停留看着谱子弹《兰花草》的水平，
+虽然现在也还只是停留在看着谱子弹《兰花草》的水平，
 但至少又再一次能认得吉他和弦了。
 练习了一段时间 house 舞种，
 尽管跟上其他人的节奏对我已经是一个非常大的挑战，
@@ -655,9 +655,9 @@
 社区源于我爱写爱分享，后来成了主线，大概分界点是落在去读书那段时间。&lt;&#x2F;p&gt;
 &lt;p&gt;最早把测试从源码挪到外部单测，编译更快更干净，但要多切文件，也加了心智负担。
 随着代码几年来涨得快，又做了一轮拆分提并行和质量。
-sundy-li 主导的几次大规模的重构我也有参与，从 reddit 帖子发掘 &lt;code&gt;arrow2&lt;&#x2F;code&gt; ，后来又受迟先生搞类型体操的启发。&lt;&#x2F;p&gt;
+sundy-li 主导的几次大规模的重构我也有参与，从 reddit 帖子发掘 &lt;code&gt;arrow2&lt;&#x2F;code&gt;，后来又受迟先生搞类型体操的启发。&lt;&#x2F;p&gt;
 &lt;p&gt;云平台的 f 叔、之晗写的 OKR 对齐文档，让我第一次感到规范节奏，于是不久后，我们就有一个可以内部把玩的云平台原型。
-我还提过一个基准测试的方案，把结果写成 json 保存到 repo ，再进行可视化。
+我还提过一个基准测试的方案，把结果写成 json 保存到 repo，再进行可视化。
 早期 Databend 像一个巨大的练习场，我几乎摸过所有角落，也开始了解数据系统该怎么呼吸。&lt;&#x2F;p&gt;
 &lt;hr &#x2F;&gt;
 &lt;h2 id=&quot;apache-opendal-pian&quot;&gt;Apache OpenDAL 篇&lt;a class=&quot;zola-anchor&quot; href=&quot;#apache-opendal-pian&quot; aria-label=&quot;Anchor link for: apache-opendal-pian&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
@@ -698,7 +698,7 @@ AI 和大模型这时候也开始进入到我的学习和生活：利用 Meta �
 最后一轮是 sherman，除了常规问答，还考了一道口述算法，很难想到这会出现在文化相性的面试上。&lt;&#x2F;p&gt;
 &lt;p&gt;入职前我去上海参加 Rust Conf，也顺便认认上海办公室的位置。终于见到 yihong0618，一个非常有趣的灵魂。也第一次见到 RisingWave 的其他朋友，叉鸽（foyer-rs）、润基（arrow-udf），6 个月后在 KCD Beijing，我还去了他们的北京办公室，吃到了美味的小鱼干。
 PyCon China 2024 上，wey 做主题分享，我认识了 frostming、晋涛，还和粉头发 saka 合了影。
-到了 2025 的 Rust Conf 上，有机会见到雷少和 andy ，他们和 tison 一起创业做新产品。
+到了 2025 的 Rust Conf 上，有机会见到雷少和 andy，他们和 tison 一起创业做新产品。
 再晚一点的 PyCon 我便有了一个讲 coding agent 的主题，和好多群友也是这次相会。&lt;&#x2F;p&gt;
 &lt;p&gt;业余收获也多：
 做了 llama index 社区的第一个 mcp 集成方案，并且贡献了第一版实现到官方 repo；
@@ -791,8 +791,8 @@ Ruby 风头正盛，我用 Rails 搭过小站，也在 GitHub 上部署过 Jekyl
 那时的我还不会 git 之外的工具，全靠前辈帮我合并推送。
 在邮件列表里，我看到俊余的名字——几年后，他做的 WebP 图像服务在推特上火爆一时。&lt;&#x2F;p&gt;
 &lt;p&gt;同年我写信给刚落地中国的 &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;leetcode.cn&#x2F;&quot;&gt;LeetCode 力扣&lt;&#x2F;a&gt;，想参与题解翻译。
-Hercy 给我了第一封正式回复。
-和 Winston 一起帮我做了 landing 。
+Hercy 给了我第一封正式回复。
+和 Winston 一起帮我做了 landing。
 如今一晃也结缘七年。&lt;&#x2F;p&gt;
 &lt;p&gt;当然，2018 也有更多故事：
 我挂了高数，也遇见了现在的女朋友。
@@ -826,9 +826,9 @@ Hercy 给我了第一封正式回复。
 和 OSPP 的缘分甚至更深，一直延续到今天。&lt;&#x2F;p&gt;
 &lt;p&gt;同年，我在 Rust 中文社区贡献翻译：
 译过 &lt;em&gt;Writing an OS in Rust&lt;&#x2F;em&gt; 中的一章，与洛佳结识——后来他做了 &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;rustsbi&#x2F;rustsbi&quot;&gt;RustSBI&lt;&#x2F;a&gt;。
-我还翻译了 nrc 的 &lt;em&gt;“Early Impressions of Go from a Rust Programmer”&lt;&#x2F;em&gt; 。
+我还翻译了 nrc 的 &lt;em&gt;“Early Impressions of Go from a Rust Programmer”&lt;&#x2F;em&gt;。
 PingCAP 的 VLDB 论文成为了毕设开题材料。
-这个内容在获得授权后发布在了 &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;psiace&#x2F;tidb-a-raft-based-htap-database&quot;&gt;PsiACE&#x2F;TiDB-A-Raft-based-HTAP-Database&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+这个内容在获得授权后发布在了 &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;psiace&#x2F;tidb-a-raft-based-htap-database&quot;&gt;PsiACE&#x2F;TiDB-A-Raft-based-HTAP-Database&lt;&#x2F;a&gt;。&lt;&#x2F;p&gt;
 &lt;p&gt;毕业设计题是 “基于 Rust 的分布式 KV”——Raft + Bitcask。
 熟悉 PingCAP 的同学应该都知道灵感出自何处。
 我研究 async-raft（即 &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;datafuselabs&#x2F;openraft&quot;&gt;databend&#x2F;openraft&lt;&#x2F;a&gt; 前身），也给 P 社周边库提 PR。
@@ -3105,9 +3105,9 @@ I’m responsible for every change that lands here.&lt;&#x2F;strong&gt;&lt;&#x2F
 &lt;p&gt;构建 PGO 优化的二进制文件通常需要进行以下几步工作：&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;构建内置数据收集的二进制文件&lt;&#x2F;li&gt;
-&lt;li&gt;运行并收集数据，数据会以 &lt;code&gt;.proraw&lt;&#x2F;code&gt; 的形式存在&lt;&#x2F;li&gt;
-&lt;li&gt;将 &lt;code&gt;.proraw&lt;&#x2F;code&gt; 文件转换为 &lt;code&gt;.prodata&lt;&#x2F;code&gt; 文件&lt;&#x2F;li&gt;
-&lt;li&gt;根据 &lt;code&gt;.prodata&lt;&#x2F;code&gt; 文件进行构建优化&lt;&#x2F;li&gt;
+&lt;li&gt;运行并收集数据，数据会以 &lt;code&gt;.profraw&lt;&#x2F;code&gt; 的形式存在&lt;&#x2F;li&gt;
+&lt;li&gt;将 &lt;code&gt;.profraw&lt;&#x2F;code&gt; 文件转换为 &lt;code&gt;.profdata&lt;&#x2F;code&gt; 文件&lt;&#x2F;li&gt;
+&lt;li&gt;根据 &lt;code&gt;.profdata&lt;&#x2F;code&gt; 文件进行构建优化&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;h2 id=&quot;qian-zhi-zhun-bei&quot;&gt;&lt;strong&gt;前置准备&lt;&#x2F;strong&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#qian-zhi-zhun-bei&quot; aria-label=&quot;Anchor link for: qian-zhi-zhun-bei&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
 &lt;&#x2F;h2&gt;
@@ -3619,9 +3619,9 @@ I’m responsible for every change that lands here.&lt;&#x2F;strong&gt;&lt;&#x2F
 &lt;p&gt;Rust 目前有一个自己设计符号修饰方案，&lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;rust-lang&#x2F;rfcs&#x2F;pull&#x2F;2603&quot;&gt;rust-lang&#x2F;rfcs#2603&lt;&#x2F;a&gt;，通过启用这一方案，在有重复组件的情况下，会生成更小的符号。&lt;&#x2F;p&gt;
 &lt;p&gt;要想启用这一特性，同样有两种方法：&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;strong&gt;RUSTFLAGS&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;在目前最新的 Rust nightly 中，可以使用 &lt;code&gt;-C symbol-manging-version=v0&lt;&#x2F;code&gt; 这个 RUSTFLAG ，相对旧一点的版本可能需要使用 &lt;code&gt;-Z symbol-manging-version=v0&lt;&#x2F;code&gt; 。&lt;&#x2F;p&gt;
+&lt;p&gt;在目前最新的 Rust nightly 中，可以使用 &lt;code&gt;-C symbol-mangling-version=v0&lt;&#x2F;code&gt; 这个 RUSTFLAG ，相对旧一点的版本可能需要使用 &lt;code&gt;-Z symbol-mangling-version=v0&lt;&#x2F;code&gt; 。&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;RUSTFLAGS=&quot;-C symbol-manging-version=v0&quot; cargo &lt;cargo-options-if-any&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;RUSTFLAGS=&quot;-C symbol-mangling-version=v0&quot; cargo &lt;cargo-options-if-any&gt;&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;编辑 .cargo&#x2F;config.toml&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;添加下面的内容即可，如果报错，请试试 &lt;code&gt;-Z&lt;&#x2F;code&gt;：&lt;&#x2F;p&gt;

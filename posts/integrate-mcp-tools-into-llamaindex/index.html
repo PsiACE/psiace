@@ -10,7 +10,7 @@
   
     
   
-  <meta name="description" content="Learn how to integrate MCP tools into LlamaIndex, with a end-to-end demo.">
+  <meta name="description" content="Learn how to integrate MCP tools into LlamaIndex, with an end-to-end demo.">
 
   <title>Integrate MCP tools into LlamaIndex</title>
   <link rel="icon" type="image/png" sizes="32x32" href="https://psiace.me/img/favicon-32x32.png">
@@ -313,8 +313,6 @@
 
 
   
-
-  
     
     
     
@@ -322,6 +320,8 @@
     
     
     
+  
+
   
 
 
@@ -342,12 +342,12 @@
         <blockquote class="markdown-alert-note">
 <p>This work has been contributed to upstream <a rel="nofollow noreferrer external" href="https://github.com/run-llama/llama_index">llama_index</a> as <code>McpToolSpec</code> in the <a rel="nofollow noreferrer external" href="https://pypi.org/project/llama-index-tools-mcp/"><code>llama-index-tools-mcp</code></a> package. You can find the pull request <a rel="nofollow noreferrer external" href="https://github.com/run-llama/llama_index/pull/17795">llama_index#17795 feat: add mcp tool spec</a> and try out the example notebook <a rel="nofollow noreferrer external" href="https://github.com/run-llama/llama_index/blob/main/llama-index-integrations/tools/llama-index-tools-mcp/examples/mcp.ipynb">llama-index-tools-mcp/examples/mcp.ipynb</a> directly.</p>
 </blockquote>
-<p>This article mainly introduces how to convert MCP (Model Context Protocol) tools into LlamaIndex tools that can be directly used, allowing <a rel="nofollow noreferrer external" href="https://github.com/run-llama/llama_index">LlamaIndex</a> users to seamlessly integrate these services like other modern and popular AI applications like Claude and Cursor, etc.</p>
+<p>This article walks through how to convert MCP (Model Context Protocol) tools into LlamaIndex tools so <a rel="nofollow noreferrer external" href="https://github.com/run-llama/llama_index">LlamaIndex</a> users can plug into MCP servers just like Claude, Cursor, and other modern AI applications.</p>
 <h2 id="1-background">1. Background<a class="zola-anchor" href="#1-background" aria-label="Anchor link for: 1-background" style="visibility: hidden;"></a>
 </h2>
 <h3 id="1-1-what-is-mcp">1.1 What is MCP?<a class="zola-anchor" href="#1-1-what-is-mcp" aria-label="Anchor link for: 1-1-what-is-mcp" style="visibility: hidden;"></a>
 </h3>
-<p>MCP(Model Context Protocol, https://modelcontextprotocol.io) is a protocol for building services that interact with AI applications. It allows developers to build servers that expose features like data (resources), functions (tools), and prompts. For example, we can define a <code>fetch_ipinfo</code> tool that retrieves detailed information about a specified IP address (such as city and timezone). code here: <a rel="nofollow noreferrer external" href="https://github.com/psiace/psiace/tree/main/demo/llamaindex-mcp-adapter/mcp_server.py">mcp_server.py</a></p>
+<p>MCP (Model Context Protocol, https://modelcontextprotocol.io) is a protocol for building services that interact with AI applications. It lets developers build servers that expose data (resources), functions (tools), and prompts. For example, we can define a <code>fetch_ipinfo</code> tool that retrieves details about a given IP address (such as city and timezone). Code here: <a rel="nofollow noreferrer external" href="https://github.com/psiace/psiace/tree/main/demo/llamaindex-mcp-adapter/mcp_server.py">mcp_server.py</a></p>
 <pre class="giallo z-code"><code data-lang="python"><span class="giallo-l"><span class="z-entity z-name">@</span><span class="z-entity z-name">mcp</span><span class="z-entity z-name">.</span><span class="z-entity z-name">tool</span><span>(</span><span>)</span></span>
 <span class="giallo-l"><span class="z-storage z-type">async</span><span class="z-storage z-type"> def</span><span class="z-entity z-name"> fetch_ipinfo</span><span>(</span><span class="z-variable z-parameter z-function">ip</span><span>:</span><span class="z-support"> str</span><span class="z-keyword"> |</span><span class="z-constant"> None</span><span class="z-keyword"> =</span><span class="z-constant"> None</span><span>,</span><span class="z-keyword"> **</span><span class="z-variable z-parameter z-function">kwargs</span><span>)</span><span> -&gt;</span><span> IPDetails</span><span>:</span></span>
 <span class="giallo-l"><span class="z-punctuation z-definition z-string">    &quot;&quot;&quot;</span><span class="z-string">Get the detailed information of a specified IP address</span></span>
@@ -484,8 +484,8 @@
 </li>
 </ul>
 <blockquote>
-<p>Why we need to convert MCP tool's input parameters to Pydantic model?</p>
-<p>MCP tool defines the input parameters in JSON Schema format (<code>inputSchema</code> in <code>Tool</code> object, which is <code>Dict[str, Any]</code>), and the <code>create_model_from_json_schema</code> function converts it to a Pydantic model, which is used as the <code>fn_schema</code> of the <code>FunctionTool</code> in LlamaIndex.</p>
+<p>Why do we need to convert an MCP tool's input parameters into a Pydantic model?</p>
+<p>An MCP tool defines its input parameters in JSON Schema (<code>inputSchema</code> on the <code>Tool</code> object, a <code>Dict[str, Any]</code>). <code>create_model_from_json_schema</code> converts that schema into a Pydantic model, which LlamaIndex's <code>FunctionTool</code> uses as <code>fn_schema</code>.</p>
 </blockquote>
 <h3 id="4-2-usage-in-llamaindex">4.2 Usage in LlamaIndex<a class="zola-anchor" href="#4-2-usage-in-llamaindex" aria-label="Anchor link for: 4-2-usage-in-llamaindex" style="visibility: hidden;"></a>
 </h3>
@@ -590,8 +590,8 @@
 </h2>
 <p>You can run the demo with the following command:</p>
 <pre class="giallo z-code"><code data-lang="shellscript"><span class="giallo-l"><span class="z-entity z-name">python</span><span class="z-string"> llamaindex_mcp_example.py</span><span class="z-constant"> -</span><span class="z-constant">-client_type</span><span class="z-string"> stdio</span></span></code></pre>
-<p>The demo will start a MCP server using <code>stdio</code> mode, and then use the <code>MCPToolAdapter</code> to get MCP tools and convert them to LlamaIndex tools. Also, it will use the <code>AzureOpenAI</code> to call the tools and generate responses.</p>
-<p>The demo also provides a <code>sse</code> mode, you can run the demo with the following command:</p>
+<p>The demo starts an MCP server in <code>stdio</code> mode, then uses <code>MCPToolAdapter</code> to fetch and convert MCP tools into LlamaIndex tools, with <code>AzureOpenAI</code> calling the tools and generating responses.</p>
+<p>The demo also supports <code>sse</code> mode. You can run it with:</p>
 <pre class="giallo z-code"><code data-lang="shellscript"><span class="giallo-l"><span class="z-entity z-name">python</span><span class="z-string"> mcp_server.py</span><span class="z-constant"> -</span><span class="z-constant">-server_type</span><span class="z-string"> sse</span></span>
 <span class="giallo-l"><span class="z-entity z-name">python</span><span class="z-string"> llamaindex_mcp_example.py</span><span class="z-constant"> -</span><span class="z-constant">-client_type</span><span class="z-string"> sse</span><span class="z-punctuation z-definition z-comment"> #</span><span class="z-comment"> in another terminal session</span></span></code></pre>
 <p>The following is the output of the demo, with the <code>stdio</code> mode:</p>
@@ -624,7 +624,7 @@
 <li>Integrating converted tools into LlamaIndex <code>ReActAgent</code> and calling them;</li>
 </ul>
 <p>Now you can seamlessly integrate MCP tools into LlamaIndex, reducing development costs and providing great flexibility for AI application expansion.</p>
-<p>Welcome to explore the combination of MCP and LlamaIndex, and further expand more practical tools and functions!</p>
+<p>Feel free to experiment with MCP and LlamaIndex and build out more practical tools from here!</p>
 <hr />
 <p>See the <a rel="nofollow noreferrer external" href="https://github.com/psiace/psiace/tree/main/demo/llamaindex-mcp-adapter">demo</a> for more details.</p>
 

@@ -327,8 +327,8 @@ These metrics are valuable to maintainers because they reduce uncertainty when c
 <p>When a system is placed in real environments, real load, and real dependencies, is its behavior predictable?</p>
 </blockquote>
 <p>Once others use a system, their usage almost always deviates from the designer's intent.
-The value of tests is not to enumerate all paths.
-It is to use executable cases to make expected behavior and boundary conditions explicit and fixed.</p>
+The value of tests is not to enumerate every path.
+It is to use executable cases to make expected behavior and boundary conditions explicit and durable.</p>
 <p>When those boundaries are clear:</p>
 <ul>
 <li>Maintainers know which behaviors must not be broken.</li>
@@ -374,7 +374,7 @@ Many issues surface precisely in that gap between assumption and reality.</p>
 <ul>
 <li>Using real services for tests whenever possible.</li>
 <li>Not treating docs or compatibility claims as engineering facts.</li>
-<li>Keeping failure cases long term as part of regression tests.</li>
+<li>Keeping failure cases in the regression suite over the long term.</li>
 </ul>
 <p>The value of these tests is:</p>
 <ul>
@@ -385,7 +385,7 @@ Many issues surface precisely in that gap between assumption and reality.</p>
 They are about keeping maintainer judgment consistent with user reality.</p>
 <h2 id="testing-confidence-a-shared-understanding-of-failure">Testing confidence: a shared understanding of failure<a class="zola-anchor" href="#testing-confidence-a-shared-understanding-of-failure" aria-label="Anchor link for: testing-confidence-a-shared-understanding-of-failure" style="visibility: hidden;"></a>
 </h2>
-<p>Across these practices, I have formed a stable view:</p>
+<p>Across these practices, I have settled on a simple view:</p>
 <blockquote>
 <p>Testing confidence is not that a system "rarely fails," but that when failures happen, maintainers and users share a consistent understanding of their nature.</p>
 </blockquote>

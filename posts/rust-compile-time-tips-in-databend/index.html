@@ -238,7 +238,7 @@
         </li>
         
         <li>
-          <a class="h2" href="#travel-light-pass-the-cold-air-to-every-dependency">Travel Light: Pass the Cold Air to Every Dependency</a>
+          <a class="h2" href="#travel-light-trim-every-dependency">Travel Light: Trim Every Dependency</a>
           
           <ul>
             
@@ -367,6 +367,8 @@
 
 
   
+
+  
     
     
     
@@ -374,8 +376,6 @@
     
     
     
-  
-
   
 
 
@@ -411,7 +411,7 @@ For a medium-to-large Rust program like Databend, compilation is really not an e
 <p>To improve the compilation experience, Databend has done a lot of optimization work over time. Today's article will walk through with you some of the optimizations that improve compile time in Databend.</p>
 <h2 id="observability">Observability<a class="zola-anchor" href="#observability" aria-label="Anchor link for: observability" style="visibility: hidden;"></a>
 </h2>
-<p>Observability is not a means that directly optimizes compilation, but it helps us identify where the current compilation bottleneck lies, so that we can prescribe the right remedy.</p>
+<p>Observability does not directly speed up compilation, but it helps us pinpoint where the bottlenecks actually are so we can target the right fixes.</p>
 <h3 id="cargo-build-timings">cargo build --timings<a class="zola-anchor" href="#cargo-build-timings" aria-label="Anchor link for: cargo-build-timings" style="visibility: hidden;"></a>
 </h3>
 <p>This command helps visualize a program's compilation process.</p>
@@ -446,7 +446,7 @@ By studying the chart, we can decide whether to increase the number of codegen u
 <blockquote>
 <p>CI builds often are closer to from-scratch builds, as changes are typically much bigger than from a local edit-compile cycle. For from-scratch builds, incremental adds an extra dependency-tracking overhead. It also significantly increases the amount of IO and the size of ./target, which make caching less effective.</p>
 </blockquote>
-<h2 id="travel-light-pass-the-cold-air-to-every-dependency">Travel Light: Pass the Cold Air to Every Dependency<a class="zola-anchor" href="#travel-light-pass-the-cold-air-to-every-dependency" aria-label="Anchor link for: travel-light-pass-the-cold-air-to-every-dependency" style="visibility: hidden;"></a>
+<h2 id="travel-light-trim-every-dependency">Travel Light: Trim Every Dependency<a class="zola-anchor" href="#travel-light-trim-every-dependency" aria-label="Anchor link for: travel-light-trim-every-dependency" style="visibility: hidden;"></a>
 </h2>
 <p>There is a very interesting project in the Rust ecosystem, <a rel="nofollow noreferrer external" href="https://github.com/mTvare6/hello-world.rs">https://github.com/mTvare6/hello-world.rs</a>, which goes as far as it can to show you how to make a Rust project as bad as possible.</p>
 <p><img src="https://psiace.me/posts/rust-compile-time-tips-in-databend/images/figure-07.png" alt="Screenshot of the hello-world.rs GitHub repository page" /></p>
