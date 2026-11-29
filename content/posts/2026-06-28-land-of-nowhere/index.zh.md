@@ -30,8 +30,6 @@ lang = "zh"
 
 但我想，“自进化”大概是从我们把用户行为偏好称作“记忆”开始偏离轨道的——毕竟面向一般用户，总需要一个更有感知和号召力的名字。如果真的要讨论进化，我反而更关心怎样更有效地把这些 Agent Trace 表征出来，用来改进模型本身，[badlogic/pi-share-hf](https://github.com/badlogic/pi-share-hf) 就是一个很好的例子。毕竟 Agent = Model + Harness，只是当下我并不在局中。
 
-但这不是这几个月的全部。
-
 ## 无尽的长会话
 
 最开始试图讨论 Tape 的时候，只是为了描述一个无限长的会话，原因很简单：管理大量会话列表本身就是件很困难的事，而且你经常需要召回其中的部分片段。
@@ -53,27 +51,25 @@ Tape 除了服务于 bub 的多人群聊和长期运行需求之外，也从社�
 
 Tape 的设计也并非孤例，稍晚几个月的 [The Log is the Agent](https://arxiv.org/abs/2605.21997) 同样用 append-only event log 作为 source of truth，在其上构建 working graph，并支持 replay、fork 和 lineage tracing。
 
-Agent 需要一个更统一的事实表达空间来承载多样化能力，而不仅仅是聊天记录、memory 和召回的结果。这是 Tape 验证过的旧结构，它仍然有效。
+Agent 需要一个统一的事实表达空间，而不仅仅是聊天记录和 memory。
 
 ## 新的 Infra
 
 现在很多人都在为 Agent 构建更精巧的上下文和数据闭环。
 
-比如 [mem9](https://mem9.ai/)、[db9](https://db9.ai/) 之类的方向，尝试把记忆、检索、数据库、文件、向量、状态和可观测性包装成更适合 Agent 使用的系统。它们当然有价值，但在我看来仍然更像是在应用层回答问题：如何让 Agent 更好地读写数据、管理上下文、形成反馈闭环。
+比如 [mem9](https://mem9.ai/)、[db9](https://db9.ai/) 之类的方向，尝试把数据库、文件和记忆包装成更适合 Agent 使用的系统。它们当然有价值，但在我看来仍然更像是在应用层回答问题。
 
 而讨论 Agent 究竟该基于文件系统还是 Database 来管理上下文，也多少显得片面。前者觉得模型训练决定了 Agent 更常跑 `grep`、`ls` 这类操作，所以应该给它更自然的 FS 抽象；后者则强调 DB 在 scale、多租户、权限、索引、事务和查询上的成熟积累。即便 FS 抽象最后可能还是建在 DB 之上，这个分歧也说明，我们还在借用旧世界的容器来理解 Agent 和数据的关系。
 
 不过，就像之前和 frostming 讨论时他说的那样：其实 session 只是我们对上下文隔离的一个便宜又好用的抽象而已，既然它好用，为什么不要，平白给自己加大难度呢？文件系统和 Database 其实同理。它们本来就是顺手的工具，没必要为了追求某种纯粹而硬把它扔掉。
 
-但顺手归顺手，我还是觉得应当把更多注意力放在 Agent 和数据交互时反复出现的原语上，比如 branch 和 checkpoint。它们不是某个具体应用里的功能点，而是在描述 Agent 的行动如何在时间中存在：如何被记录，如何恢复，如何分叉，如何合流，如何重新进入，如何被构造成不同目的下的上下文、观测视图和训练数据。
+但顺手归顺手，我还是觉得应当把更多注意力放在 Agent 和数据交互时反复出现的原语上，比如 branch 和 checkpoint。它们不是某个具体应用里的功能点，而是在描述 Agent 的行动如何在时间中存在：如何被记录、恢复和分叉，如何被构造成上下文或观测视图。
 
 最近看到的 [Durable Streams](https://durablestreams.com/) 也是一种有意思的尝试。它把自己称为 agent loop 的 data primitive。它和 [Tape](https://tape.systems/) 相同的地方在于，都试图站在 infra 视角下重新理解 Agent 的运行过程；不同的是，Durable Streams 更偏向流的协议和传输原语，而 Tape 更关心事实如何被记录、组织和派生。
 
 我对 [DeltaDB](https://zed.dev/blog/introducing-deltadb) 也很感兴趣。Zed 说 DeltaDB 记录的是 commit 之间的 every operation，让代码、对话和变化过程可以互相追溯。这和我在漩涡构建 Luban 时和他讨论过的形态很接近：如果要利用 Tape 表达协作，可以由人和 Agent 都在上面通过锚点标记关键信息，而所有操作都被跟踪下来，从而形成对任务变更的完整线索。
 
-所以新的 Infra 不是替代旧的 Topic 或 Workflow。
-
-它是在承认这些结构仍然有效的基础上，继续往下追问：支撑它们的原语是什么。不是把数据库包装得更适合 Agent 使用，而是重新思考 Agent 的事实流应该如何存在。
+所以新的 Infra 不是把数据库包装得更适合 Agent 使用，而是重新思考 Agent 的事实流应该如何存在。
 
 ## 结语
 

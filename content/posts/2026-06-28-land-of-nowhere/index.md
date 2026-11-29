@@ -30,8 +30,6 @@ The second question is trickier, because what does "self-evolution" even mean fo
 
 Still, I suspect "self-evolution" went off track the moment we started calling user preference logs "memory." Consumer-facing products naturally want names with intuition and pull. If we're genuinely talking about evolution, I'm much more interested in how to represent agent traces cleanly so they can improve the models themselves—[badlogic/pi-share-hf](https://github.com/badlogic/pi-share-hf) is a good example. After all, Agent = Model + Harness; I'm just not working on the model side right now.
 
-That isn't the whole story of the past few months, though.
-
 ## Endless Sessions
 
 When I first talked about Tape, all I wanted was a way to describe an unbounded session. Managing a sprawling list of separate sessions is hard, and you constantly need to pull back fragments from earlier ones.
@@ -53,27 +51,25 @@ In [tape x topic](https://blog.scnace.me/post/tapextopic/), Topic acts as a doma
 
 Tape isn't an outlier here. A few months later, [The Log is the Agent](https://arxiv.org/abs/2605.21997) also used an append-only event log as the source of truth to build a working graph supporting replay, fork, and lineage tracing.
 
-Agents need a more unified space of facts to support diverse capabilities—not just chat transcripts, ad-hoc memory, and retrieval results. That is the older structure Tape validated, and it still holds up.
+Agents need a unified space of facts, not just chat logs and memory.
 
 ## New Infra
 
 Right now, many teams are building tighter context and data loops for agents.
 
-Directions like [mem9](https://mem9.ai/) and [db9](https://db9.ai/) wrap memory, search, databases, files, vectors, state, and observability into systems tailored for agents. There is real value there, though to me they still feel like application-layer answers to how an agent reads data, manages context, and closes feedback loops.
+Directions like [mem9](https://mem9.ai/) and [db9](https://db9.ai/) wrap databases, files, and memory into systems tailored for agents. There is real value there, though to me they still feel like application-layer answers.
 
 Debating whether agents should manage context on top of a filesystem or a database feels somewhat narrow as well. One side points out that models are trained heavily on CLI tools like `grep` and `ls`, so a filesystem abstraction feels natural; the other emphasizes everything databases already solve well—scale, multi-tenancy, permissions, indexing, transactions, and queries. Even if a filesystem interface ends up built on top of a database, the debate itself shows we are still reaching for containers from the old world to understand how agents relate to data.
 
 Still, as frostming put it when we talked about sessions earlier: a session is just a cheap, handy abstraction for isolating context—if it works well, why throw it away and make life harder for yourself? The same goes for filesystems and databases. They are practical tools, and there is no reason to discard them just for the sake of conceptual purity.
 
-Handy as they are, I still think we should pay closer attention to the primitives that keep showing up whenever agents interact with data, such as branch and checkpoint. They aren't features tied to a single app. They describe how an agent's actions exist over time: how they are recorded, restored, forked, merged, re-entered, and assembled into context, observability views, or training data.
+Handy as they are, I still think we should pay closer attention to the primitives that keep showing up whenever agents interact with data, such as branch and checkpoint. They aren't features tied to a single app. They describe how an agent's actions exist over time: how they are recorded, restored, and forked, and how they are assembled into context or observability views.
 
 [Durable Streams](https://durablestreams.com/), which I came across recently, is another interesting take. It calls itself a data primitive for the agent loop. Like [Tape](https://tape.systems/), it approaches agent execution from an infrastructure angle; the difference is that Durable Streams focuses more on streaming protocol and transport primitives, whereas Tape cares more about how facts are recorded, organized, and derived.
 
 I'm also interested in [DeltaDB](https://zed.dev/blog/introducing-deltadb). Zed describes it as capturing every operation between commits so code, conversations, and edits can be traced back to one another. That is close to something Xuanwo and I talked through when he was building Luban: using Tape for collaboration so both humans and agents can drop anchors to mark key moments while every action stays tracked, forming a complete trail of how a task evolved.
 
-So this new infra isn't meant to replace topics or workflows.
-
-It acknowledges that those structures work, and keeps asking what primitives sit underneath them—not how to wrap a database for agents, but how an agent's stream of facts should exist in the first place.
+So this new infra isn't about wrapping a database for agents; it's about rethinking how an agent's stream of facts should exist in the first place.
 
 ## Closing
 
