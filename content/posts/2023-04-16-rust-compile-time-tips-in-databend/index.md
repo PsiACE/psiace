@@ -35,7 +35,7 @@ To improve the compilation experience, Databend has done a lot of optimization w
 
 ## Observability
 
-Observability is not a means that directly optimizes compilation, but it helps us identify where the current compilation bottleneck lies, so that we can prescribe the right remedy.
+Observability does not directly speed up compilation, but it helps us pinpoint where the bottlenecks actually are so we can target the right fixes.
 
 ### cargo build --timings
 
@@ -90,7 +90,7 @@ Another important change is that the Rust community realized incremental compila
 
 > CI builds often are closer to from-scratch builds, as changes are typically much bigger than from a local edit-compile cycle. For from-scratch builds, incremental adds an extra dependency-tracking overhead. It also significantly increases the amount of IO and the size of ./target, which make caching less effective.
 
-## Travel Light: Pass the Cold Air to Every Dependency
+## Travel Light: Trim Every Dependency
 
 There is a very interesting project in the Rust ecosystem, [https://github.com/mTvare6/hello-world.rs](https://github.com/mTvare6/hello-world.rs), which goes as far as it can to show you how to make a Rust project as bad as possible.
 

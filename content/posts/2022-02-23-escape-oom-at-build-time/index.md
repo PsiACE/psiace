@@ -64,9 +64,9 @@ There are also two ways to enable this feature.
 
 **RUSTFLAGS**
 
-In the latest Rust nightly, `-C symbol-manging-version=v0` can be used as a RUSTFLAG. Slightly older versions may require `-Z symbol-manging-version=v0`.
+In the latest Rust nightly, `-C symbol-mangling-version=v0` can be used in `RUSTFLAGS`. Slightly older versions may require `-Z symbol-mangling-version=v0`.
 
-> RUSTFLAGS="-C symbol-manging-version=v0" cargo <cargo-options-if-any>
+> RUSTFLAGS="-C symbol-mangling-version=v0" cargo <cargo-options-if-any>
 
 **Edit .cargo/config.toml**
 

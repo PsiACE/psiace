@@ -29,13 +29,13 @@ source_tail = ". This translation was prepared for this archive."
 >
 > [GL-Cache: Group-level learning for efficient and high-performance caching | FAST '23](https://www.usenix.org/system/files/fast23-yang.pdf)
 >
-> **Source code** **address:**
+> **Source code:**
 >
 > [github.com/Thesys-lab/…](https://github.com/Thesys-lab/fast23-GLCache)
 >
 > **Paper contributions:**
 >
-> It proposes Group-level Learning , which uses the characteristics of multi-object groups to adapt to the workload and cache size, accumulates stronger learning signals through grouping, and amortizes the learning cost to the object level. GL-Cache not only provides an efficient learned cache, but also guarantees high throughput of the cache system.
+> It proposes Group-level Learning, which uses the characteristics of multi-object groups to adapt to the workload and cache size, accumulates stronger learning signals through grouping, and amortizes the learning cost to the object level. GL-Cache not only provides an efficient learned cache, but also guarantees high throughput of the cache system.
 
 ## **Abstract**
 
@@ -70,12 +70,9 @@ This article mainly adopts the following two evaluation criteria.
 
 ### **Evolution of cache replacement algorithms**
 
-- "Single-type" policies
-  , typical examples include LRU and CLOCK . This kind of static policy cannot adapt to changes in the workload, and lacks comprehensive performance.
-- "Adaptive" policies
-  , typical examples include ARC and 2Q . They usually need to maintain extra metadata to adapt to the workload, and the implementation complexity increases accordingly. Adaptation is not always foolproof.
-- "Learned" policies
-  , typical examples include LeCaR and ACME . They can be regarded as adaptive policies driven by machine learning/deep learning, using learning to improve decisions and thereby gaining in efficiency, but they often cannot guarantee high throughput.
+- "Single-type" policies, typical examples include LRU and CLOCK. This kind of static policy cannot adapt to changes in the workload, and lacks comprehensive performance.
+- "Adaptive" policies, typical examples include ARC and 2Q. They usually need to maintain extra metadata to adapt to the workload, and the implementation complexity increases accordingly. Adaptation is not always foolproof.
+- "Learned" policies, typical examples include LeCaR and ACME. They can be regarded as adaptive policies driven by machine learning/deep learning, using learning to improve decisions and thereby gaining in efficiency, but they often cannot guarantee high throughput.
 
 The work in this paper belongs to the learned policies, but thanks to some decisions in the design and implementation, it achieves fairly good gains in both efficiency and performance.
 
@@ -83,26 +80,23 @@ The work in this paper belongs to the learned policies, but thanks to some decis
 
 The preceding section introduced **learned caches**, a class of methods that combine machine learning to improve cache adaptivity. According to this paper's classification, they can be roughly divided into the following kinds:
 
-- "Object-level" learning
-  , that is, learning the features of each individual object. By predicting the reuse distance, a cache replacement policy similar to Belady's algorithm can be realized. However, the storage and computation costs of object-level learning are both relatively large. Taking LRB as an example, it can learn more than 40 features; if sampling and prediction are performed on every eviction, throughput will be greatly harmed.
-- Learning from a distribution
-  , making decisions based on the request probability distribution. For example, LHD uses the request probability distribution to compute hit density as the eviction metric, which is relatively simple and efficient with low computational cost. However, LHD's hit density computation is based on only two features: age and size , which limits the ceiling of efficiency, while tracking more features would make the computation grow exponentially. In addition, because LHD needs to sample and compare objects on every eviction/random access, its throughput is limited.
-- Expert policy sets
-  , unlike the previous two, which improve the eviction algorithm itself, expert policy sets aim to learn and select the cache replacement policy that best suits the workload. Typical examples are LeCaR and its follow-up work CACHEUS . The drawbacks of expert policy sets are mainly the following two aspects: they need to maintain the state or metadata of different caching algorithms, and the implementation and computational complexity both increase if multiple different algorithms are maintained, while their hit ratio depends strongly on the policy they select; in addition, expert policy sets suffer from "delayed reward" and need to track accesses to objects, while there may be a fairly long interval between two accesses, during which the workload may change.
+- "Object-level" learning, that is, learning the features of each individual object. By predicting the reuse distance, a cache replacement policy similar to Belady's algorithm can be realized. However, the storage and computation costs of object-level learning are both relatively large. Taking LRB as an example, it can learn more than 40 features; if sampling and prediction are performed on every eviction, throughput will be greatly harmed.
+- Learning from a distribution, making decisions based on the request probability distribution. For example, LHD uses the request probability distribution to compute hit density as the eviction metric, which is relatively simple and efficient with low computational cost. However, LHD's hit density computation is based on only two features: age and size, which limits the ceiling of efficiency, while tracking more features would make the computation grow exponentially. In addition, because LHD needs to sample and compare objects on every eviction/random access, its throughput is limited.
+- Expert policy sets, unlike the previous two, which improve the eviction algorithm itself, expert policy sets aim to learn and select the cache replacement policy that best suits the workload. Typical examples are LeCaR and its follow-up work CACHEUS. The drawbacks of expert policy sets are mainly the following two aspects: they need to maintain the state or metadata of different caching algorithms, and the implementation and computational complexity both increase if multiple different algorithms are maintained, while their hit ratio depends strongly on the policy they select; in addition, expert policy sets suffer from "delayed reward" and need to track accesses to objects, while there may be a fairly long interval between two accesses, during which the workload may change.
 
-### **Some trade-offs about whether to introduce** **machine learning**
+### **Some trade-offs of introducing machine learning**
 
 ![MLOps workflow: offline, features feed optimisation, training and evaluation to produce a model; online, the model turns features into predictions](images/figure-03.png)
 
 Machine learning is often used to improve decision-making processes. The main consideration in combining cache management with machine learning is to improve performance, including how to increase throughput and how to improve the hit ratio.
 
-**Why use** **machine learning**
+**Why use machine learning**
 
 - In recent years machine learning has been widely applied and has influenced the design and implementation of caches and indexes. At FAST '23 there were other papers on learned indexes and learned caches accepted in the same period. Algorithms based on machine learning usually have advantages in real-world scenarios.
 - Machine learning can be used to learn the "best" cache replacement policy. LeCaR can be categorized into this class.
 - Machine learning can be used to improve existing cache replacement policies. This paper belongs to this class.
 
-**Why not use** **machine learning**
+**Why not use machine learning**
 
 - The correctness of the implementation needs further evaluation, and the complexity also increases.
 - Many schemes must introduce extra steps, such as model training and deployment. LeCaR introduces an online learning mechanism, avoiding the training and deployment problems.
@@ -110,7 +104,7 @@ Machine learning is often used to improve decision-making processes. The main co
 
 ## **GL-Cache: Group-level Learned Cache**
 
-The previous sections spent a lot of space introducing caches and the application of machine learning in caching. Next, let us turn our attention to the protagonist of this article, GL-Cache .
+The previous sections spent a lot of space introducing caches and the application of machine learning in caching. Next, let us turn our attention to the main subject of this article, GL-Cache.
 
 ![GL-Cache overview (paper Fig. 1): objects are clustered into groups, and feature tracking, model training and inference all happen at the group level](images/figure-04.png)
 
@@ -147,7 +141,7 @@ The main decisions in designing utility are as follows:
 
 - If a group mainly contains small objects, its utility is greater.
 - The smaller the interval to the next request, the greater the utility.
-- If the group size is 1 , that is, when it degenerates to object-level learning, it should behave like Belady's MIN algorithm.
+- If the group size is 1, that is, when it degenerates to object-level learning, it should behave like Belady's MIN algorithm.
 - It is easy to learn, can accurately reflect utility, and can be computed online in real time.
 
 ![Utility formulas: object utility Uo(t) and group utility Ugroup(t) are sums of 1/(Tₒ(t)×Sₒ), with Tₒ(t) and Sₒ defined below](images/figure-07.png)
@@ -171,7 +165,7 @@ GL-Cache selects 7 features for learning, and classifies them.
 - Average object size
 - Age of the group
 
-Among them, the first three static features are also called **context features** , and can reflect changes in the workload. For example, during data backup, one may observe that the write rate, miss ratio, and request rate are all increasing.
+Among them, the first three static features are also called **context features**, and can reflect changes in the workload. For example, during data backup, one may observe that the write rate, miss ratio, and request rate are all increasing.
 
 ![Gradient-boosted trees: several decision trees whose votes produce the prediction used to rank object groups](images/figure-08.png)
 
@@ -183,7 +177,7 @@ GL-Cache uses the trained model to rank object groups, predict their utility, an
 
 ![Ranking and merge eviction (paper Fig. 4): groups are ranked by utility, and evicted objects are merged into the next group by size and age](images/figure-09.png)
 
-However, GL-Cache's eviction does not directly delete the corresponding group; instead, it adopts the idea of Merge Evict :
+However, GL-Cache's eviction does not directly delete the corresponding group; instead, it adopts the idea of Merge Evict:
 
 - First, select the group to be evicted together with several adjacent groups whose insertion times are close to it;
 - Then, delete most of the objects from these groups according to the algorithm in the figure above;
@@ -204,4 +198,4 @@ Let us skip the experiment design and result details of the evaluation, and just
 
 ## **Summary**
 
-This paper proposes a new method called "group-level learning (Group-level Learning)", which uses machine learning to improve cache efficiency. Group-level learning uses features of multiple object groups to predict and evict the object group with the lowest utility; it adapts to the workload and cache size while accumulating stronger signals for learning, and amortizes the learning cost across objects. Therefore, it can make better eviction decisions at an extremely small cost. The authors build GL-Cache in a production-grade cache to demonstrate group-level learning, and evaluate it on 118 production block I/O and CDN traces. Compared with all other known caches, GL-Cache achieves significantly higher throughput while maintaining a high hit ratio. Therefore, GL-Cache paves the way for adopting learned caches in production systems.
+This paper proposes a new method called "group-level learning", which uses machine learning to improve cache efficiency. Group-level learning uses features of multiple object groups to predict and evict the object group with the lowest utility; it adapts to the workload and cache size while accumulating stronger signals for learning, and amortizes the learning cost across objects. Therefore, it can make better eviction decisions at an extremely small cost. The authors build GL-Cache in a production-grade cache to demonstrate group-level learning, and evaluate it on 118 production block I/O and CDN traces. Compared with all other known caches, GL-Cache achieves significantly higher throughput while maintaining a high hit ratio. Therefore, GL-Cache paves the way for adopting learned caches in production systems.

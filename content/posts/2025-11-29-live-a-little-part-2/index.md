@@ -55,7 +55,7 @@ I met Xuanwo when he was handling the website move.
 The storage access layer then was dal, designed by Zhao to favor object storage while staying HDFS friendly.
 Xuanwo suggested a rewrite into a general interface, so dal2 was built and later spun out as opendal.
 
-Cai built the early WebHDFS integration; Databend aslo added Hive support.
+Cai built the early WebHDFS integration; Databend also added Hive support.
 Many data companies had similar needs, so opendal drew attention; with tison's help it entered foundation incubation.
 
 Before opendal I was just a salaried engineer writing open source.
@@ -68,7 +68,7 @@ Here I felt trust and cooperation without a profit goal — “community over co
 After a year of full-time work I went to Macau for Applied Math and Data Science.
 Maybe it was too much time indoors, maybe feeling not good enough; I wanted to get out.
 
-Math classes were heavy; convex optimization cost hair but I made it through.
+Math classes were heavy; convex optimization nearly cost me my hair, but I made it through.
 AI and LLM work entered daily life: Meta's SAM for segmentation, CLIP for interactive captioning, a small nanogpt with tweaks to model structure, optimizers, and schedulers.
 
 I stayed close to Databend: compiler and Rust optimizations with a few talks; studying lakeFS and HuggingFace data; KubeSphere 4.0 integration and a Databend playground; an online hackathon; most Chinese docs plus an LLM workflow to translate English docs; I even skipped class to join the debate on opening enterprise source.
@@ -107,7 +107,7 @@ At Rust Conf 2025 I met Leiysky and Andy; they and tison were starting a new pro
 Later that year at PyCon I spoke on coding agents and met many friends from chat groups.
 
 Side projects:
-- First MCP integration for Llama Index, with the initial implementation contributed to the official repo.
+- First MCP integration for LlamaIndex, with the initial implementation contributed to the official repo.
 - First agentclientprotocol Python SDK, adopted as an official SDK with help from JetBrains friends.
 - Visited their Shanghai office and carried home a basket of swag.
 

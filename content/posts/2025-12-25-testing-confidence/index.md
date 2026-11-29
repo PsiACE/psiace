@@ -34,8 +34,8 @@ But they do not answer the question users really care about:
 > When a system is placed in real environments, real load, and real dependencies, is its behavior predictable?
 
 Once others use a system, their usage almost always deviates from the designer's intent.
-The value of tests is not to enumerate all paths.
-It is to use executable cases to make expected behavior and boundary conditions explicit and fixed.
+The value of tests is not to enumerate every path.
+It is to use executable cases to make expected behavior and boundary conditions explicit and durable.
 
 When those boundaries are clear:
 
@@ -92,7 +92,7 @@ Therefore, in OpenDAL, we insist on:
 
 - Using real services for tests whenever possible.
 - Not treating docs or compatibility claims as engineering facts.
-- Keeping failure cases long term as part of regression tests.
+- Keeping failure cases in the regression suite over the long term.
 
 The value of these tests is:
 
@@ -104,7 +104,7 @@ They are about keeping maintainer judgment consistent with user reality.
 
 ## Testing confidence: a shared understanding of failure
 
-Across these practices, I have formed a stable view:
+Across these practices, I have settled on a simple view:
 
 > Testing confidence is not that a system "rarely fails," but that when failures happen, maintainers and users share a consistent understanding of their nature.
 

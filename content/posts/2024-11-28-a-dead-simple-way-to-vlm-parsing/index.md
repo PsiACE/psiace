@@ -11,7 +11,7 @@ tags = ["VLM", "Parsing", "OpenAI", "Unstructured Data", "MultiModal", "llama-in
 lang = "en"
 +++
 
-This post demonstrates a straightforward approach to using VLMs for parsing unstructured data from images. While simple, this method can be easily extended to handle more complex scenarios, such as extracting information from PDFs. If you want, you can built a more complex parser as [llamaparse](https://www.llamaindex.ai/llamaparse) with more steps, like OCR, table parsing, etc.
+This post demonstrates a straightforward approach to using VLMs for parsing unstructured data from images. While simple, this method can easily be extended to handle more complex scenarios, such as extracting information from PDFs. If you want, you can build a more complete parser like [llamaparse](https://www.llamaindex.ai/llamaparse) with extra stages such as OCR and table parsing.
 
 Let's consider a common scenario: you have a collection of images and need to extract text from them. Or perhaps you want to generate descriptions from pictures to enable full-text search capabilities. It's time to hire a VLM (Visual Language Models or MultiModal Models) to work for you.
 
@@ -19,7 +19,7 @@ Since I work extensively with [llama_index](https://github.com/run-llama/llama_i
 
 ## Show Me The Code
 
-At first, we need to define a prompt for the VLM to follow, to help it understand what we need.
+First, we define a prompt so the VLM knows what we want extracted.
 
 ```python
 BASIC_PROMPT = """
@@ -99,7 +99,7 @@ class SimpleImageParser:
         return str(response)
 ```
 
-The core is, we convert the image to base64 encoding, and then pass it to the VLM.
+The core idea is simple: encode the image as base64 and pass it directly to the VLM.
 
 ## Taking It for a Spin
 

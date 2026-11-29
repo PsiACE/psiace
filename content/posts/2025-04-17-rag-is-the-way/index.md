@@ -11,7 +11,7 @@ tags = ["RAG", "Retrieval", "Agent", "Truth"]
 lang = "en"
 +++
 
-Last year, I had to leave the database infrastructure field (if you remember some of my previous voices) and dive into RAG application development. At the time, I thought I was finally going to break free from the tedious low-level tech stack and do something "more high-level" in applications. The result? Reality gave me a resounding slap in the face.
+Last year, I stepped away from database infrastructure (if you remember some of my earlier posts) and jumped into RAG application development. At the time, I thought I was finally escaping the tedious low-level stack to work on something "higher-level." Reality gave me a resounding slap in the face.
 
 ## You Can Never Escape the Infrastructure Curse
 
@@ -65,13 +65,13 @@ Let me be straight: RAG is ten times more complex than traditional databases.
 
 When dealing with databases before, we at least knew what the data looked like. Now? PDFs, images, videos, audio, 3D models, even IoT sensor data - any garbage gets thrown in. What's more fucked up is that all this heterogeneous data has to maintain semantic consistency.
 
-When doing query optimization before, we cared about index selection and execution plans. Now? We have to consider vector similarity, semantic relevance, multimodal transformations, and worry about whether the large model will suddenly go crazy and return a bunch of nonsense.
+When doing query optimization before, we cared about index selection and execution plans. Now? We have to juggle vector similarity, semantic relevance, and multimodal transforms—while worrying about whether the LLM will suddenly go off the rails and return nonsense.
 
-When ensuring data consistency before, we had ACID. Now? Knowledge evolves in real-time, concepts dynamically reconstruct, even the word "consistency" itself becomes ambiguous.
+When ensuring data consistency before, we had ACID. Now? Knowledge evolves in real time, concepts shift dynamically, and even the word "consistency" itself gets blurry.
 
-My engineer brain is experiencing unprecedented challenges, and I'm actually fucking enjoying this process.
+My engineer brain is facing unprecedented challenges, and honestly, I'm fucking enjoying it.
 
-## Why Am I Still in This Pit?
+## Why Am I Still in This Rabbit Hole?
 
 Why am I still enduring this complexity? Because it's too damn interesting.
 

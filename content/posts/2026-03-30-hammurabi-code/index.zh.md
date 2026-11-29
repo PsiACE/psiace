@@ -40,7 +40,7 @@ lang = "zh"
 在多数系统中，人和 Agent 的交互视图是完全不对称的：人和 Agent 都可以发送图文内容，但只有 Agent 可以调用工具。
 这意味着，人很难在具体环境中体会、理解，乃至复现 Agent 的行为。
 
-而在 bub 的设计里，工具体系是人和 Bub 共用的：以逗号开头的命令（Comma Commands）输入将会转发为对应的工具调用，未知命令则会回退为 Shell。
+而在 Bub 的设计里，工具体系是人和 Bub 共用的：以逗号开头的命令（Comma Commands）输入将会转发为对应的工具调用，未知命令则会回退为 Shell。
 尽管视图不同，但在 Bub 眼里的 Function Calling，与人眼中的 Comma Commands，其对应行为是一致的。
 
 在日常和 Bub 交互的过程中，倘若上下文已经不很理想，但 Bub 未能及时 auto handoff，我们经常会手动执行 `,tape.info` 和 `,tape.handoff`。

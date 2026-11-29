@@ -1,5 +1,5 @@
 +++
-title = "Live a Little · Part 1 (2016–2021) "
+title = "Live a Little · Part 1 (2016–2021)"
 description = "Looking back at the years between sixteen and twenty-one and how code shaped my early path."
 date = 2025-10-20
 slug = "live-a-little-part-1"
@@ -37,7 +37,7 @@ Campus was huge; even the pre-pandemic shuttle only covered half of it.
 Math never came easy, yet coding let me build things, so I stuck with it.
 
 In 2018 I tried to take algorithms and English seriously while already living inside Linux.
-I devoured GNU and Free Software Foundation histories and helped the GNU.org proofread articles.
+I devoured GNU and Free Software Foundation histories and helped proofread articles for GNU.org.
 I barely knew tools beyond basic git, so seniors merged patches for me.
 Mailing lists introduced me to Junyu, whose WebP image service would later go viral on Twitter.
 
@@ -62,7 +62,7 @@ I never imagined a future job would have me writing Rust for real.
 
 Translation carried me farther than I expected.
 In 2019 [LCTT](https://linux.cn/lctt/) was still the most vibrant Linux community in China.
-There I met Wang and teacher Bai Huancheng; we even planned a book that never shipped, yet that collaboration remains unforgettable.
+There I met Wang and Bai Huancheng; we even planned a book that never shipped, yet that collaboration remains unforgettable.
 
 Python was booming.
 I picked up Flask, Django, and FastAPI and became a maintainer of [audreyfeldroy/cookiecutter-pypackage](https://github.com/audreyfeldroy/cookiecutter-pypackage), a project with thousands of stars.
@@ -96,7 +96,7 @@ I donated to the inaugural [Rust China Conf 2020](https://rustcc.cn/2020rustchin
 
 The exam was a mess — I was still fixing lint in [xi-editor](https://github.com/xi-editor/xi-editor) during review weeks.
 I interviewed with Wasmedge for an internship, learned about WebAssembly and the ERC20 standard, and my solution was eventually adopted by the community.
-And forked [riteraft](https://github.com/PsiACE/riteraft) and [ritelinked](https://github.com/PsiACE/ritelinked) from Meilisearch and Hashlink, respectively, earning a modest following.
+I also forked [riteraft](https://github.com/PsiACE/riteraft) and [ritelinked](https://github.com/PsiACE/ritelinked) from Meilisearch and Hashlink, respectively, earning a modest following.
 I also interviewed with PingCAP for [TiChi](https://github.com/ti-community-infra/tichi), learning Prow deployment the hard way.
 
 Meanwhile I contributed to [Databend](https://github.com/datafuselabs/databend) across CI, fuzzing, and upstream Arrow and SQL parser changes.

@@ -43,8 +43,8 @@ Ruby 风头正盛，我用 Rails 搭过小站，也在 GitHub 上部署过 Jekyl
 在邮件列表里，我看到俊余的名字——几年后，他做的 WebP 图像服务在推特上火爆一时。
 
 同年我写信给刚落地中国的 [LeetCode 力扣](https://leetcode.cn/)，想参与题解翻译。
-Hercy 给我了第一封正式回复。
-和 Winston 一起帮我做了 landing 。
+Hercy 给了我第一封正式回复。
+和 Winston 一起帮我做了 landing。
 如今一晃也结缘七年。
 
 当然，2018 也有更多故事：
@@ -86,9 +86,9 @@ Hercy 给我了第一封正式回复。
 
 同年，我在 Rust 中文社区贡献翻译：
 译过 *Writing an OS in Rust* 中的一章，与洛佳结识——后来他做了 [RustSBI](https://github.com/rustsbi/rustsbi)。
-我还翻译了 nrc 的 *“Early Impressions of Go from a Rust Programmer”* 。
+我还翻译了 nrc 的 *“Early Impressions of Go from a Rust Programmer”*。
 PingCAP 的 VLDB 论文成为了毕设开题材料。
-这个内容在获得授权后发布在了 [PsiACE/TiDB-A-Raft-based-HTAP-Database](https://github.com/psiace/tidb-a-raft-based-htap-database)
+这个内容在获得授权后发布在了 [PsiACE/TiDB-A-Raft-based-HTAP-Database](https://github.com/psiace/tidb-a-raft-based-htap-database)。
 
 毕业设计题是 “基于 Rust 的分布式 KV”——Raft + Bitcask。
 熟悉 PingCAP 的同学应该都知道灵感出自何处。

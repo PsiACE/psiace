@@ -11,13 +11,13 @@ tags = ["agent", "bub", "coding-agent", "rag", "context", "memory", "openclaw"]
 lang = "zh"
 +++
 
-> 这篇文章继续献给 bub ，一个在群聊中生活的 agent ，来讲讲背后的问题、范式和模型变迁。
-> [kemingy](https://github.com/kemingy) 吐嘈过：“你的文章疑似太发散了，脱离了科技写作的范畴，需要额外的 context，也不一定能对得上”。
+> 这篇文章继续献给 bub，一个在群聊中生活的 agent，来讲讲背后的问题、范式和模型变迁。
+> [kemingy](https://github.com/kemingy) 吐槽过：“你的文章疑似太发散了，脱离了科技写作的范畴，需要额外的 context，也不一定能对得上”。
 > 好在本次是要在公司内部做一个分享开始撰写的，所以难得正经地会走一下流程。
 
 ## 前言
 
-大家好，我是 PsiACE，花名泉达。以前做数据库，做 RAG，做 Agent，做开源，现在在 OceanBase 做开源生态相关的工作。欢迎关注我的 [GitHub](https://github.com/PsiACE/) 。
+大家好，我是 PsiACE，花名泉达。以前做数据库，做 RAG，做 Agent，做开源，现在在 OceanBase 做开源生态相关的工作。欢迎关注我的 [GitHub](https://github.com/PsiACE/)。
 
 即便只是在 coding agent 这个子领域上，我至少做过 rag、沙箱、agent、protocol 几个方向，其中 [agent-client-protocol](https://github.com/agentclientprotocol/python-sdk) 在整个 python 生态下载量大概前万名（1.2%），而这些都不曾是我的主业。
 
@@ -33,13 +33,13 @@ lang = "zh"
 
 ## 如何得到一个 Coding Agent
 
-大部分人应该都用过 Coding Agent ，Cursor、Codex、Claude Code 。
+大部分人应该都用过 Coding Agent，Cursor、Codex、Claude Code。
 
 Agent 大致可以看作模型 + 工具 + 循环调用。那么一个 Coding Agent 该是什么样子？
 
-最近很火的 Pi ，也是 OpenClaw 内置的 Agent ，里面提供的是 bash，read，write，edit 四个工具，甚至因为其简洁性而一时被热捧。看起来很简单，但是在去年 7 月份，bub 的第一版实现里，提供的也是这几个工具。而 bub 也不是这个故事的原创。更早的时间线上，大概 2025.04 月份，ampcode 就指出了这一点。
+最近很火的 Pi，也是 OpenClaw 内置的 Agent，里面提供的是 bash，read，write，edit 四个工具，甚至因为其简洁性而一时被热捧。看起来很简单，但是在去年 7 月份，bub 的第一版实现里，提供的也是这几个工具。而 bub 也不是这个故事的原创。更早的时间线上，大概 2025.04 月份，ampcode 就指出了这一点。
 
-为什么是这四个工具？读和写是基本能力，代表的就是输入和输出。edit 看似是写的优化，实质上提供的是精准介入的能力，并且有效缩短反馈的链路长度。bash ，则是对接现有庞大命令行和可编程工具的桥梁，能够避免造更多不必要的轮子。
+为什么是这四个工具？读和写是基本能力，代表的就是输入和输出。edit 看似是写的优化，实质上提供的是精准介入的能力，并且有效缩短反馈的链路长度。bash，则是对接现有庞大命令行和可编程工具的桥梁，能够避免造更多不必要的轮子。
 
 欢迎阅读 - [Baby Steps: 用 Python 实现一个能自举的 Coding Agent](/zh/posts/baby-step-coding-agent/)
 
@@ -47,7 +47,7 @@ Agent 大致可以看作模型 + 工具 + 循环调用。那么一个 Coding Age
 
 如果要沿着这个方向继续，我们还会看到一些有意思的话题，比如 RAG。
 
-> 顺带一提，我在之前公司和同事们一起设计和实现的 fusiongraphrag ，是文档领域少有的具备落地能力的 graphrag 方案。
+> 顺带一提，我在之前公司和同事们一起设计和实现的 fusiongraphrag，是文档领域少有的具备落地能力的 graphrag 方案。
 
 R 代表查询，是一个非常宽泛的箩筐，导致我不得不用朴素 RAG 之类的说法来代替以向量、全文或者混合检索为代表的 RAG 策略。
 
@@ -66,11 +66,11 @@ R 代表查询，是一个非常宽泛的箩筐，导致我不得不用朴素 RA
 
 在继续讨论会话、Memory 和 Context 之前，我们可以抽一点时间来聊聊 OpenClaw。尽管我直到昨天才第一次看到“活着”的 OpenClaw 实例（由 MaxClaw 驱动）。
 
-OpenClaw 的定位是个人助手，助手意味着进入生活。或者说，你可以考虑把它当成支持点外卖购物的千问或者问你今天这个文档怎么写的朋友。而且大多数能力都有办法通过所谓的 skills 进行扩展，这些和模型能力，Agent 技术发展，以及现在的 AI 应用趋势是分不开的，但是一个打通路径的先行者，带来的是更广阔的想像空间。
+OpenClaw 的定位是个人助手，助手意味着进入生活。或者说，你可以考虑把它当成支持点外卖购物的千问或者问你今天这个文档怎么写的朋友。而且大多数能力都有办法通过所谓的 skills 进行扩展，这些和模型能力，Agent 技术发展，以及现在的 AI 应用趋势是分不开的，但是一个打通路径的先行者，带来的是更广阔的想象空间。
 
-但，“个人” 是 OpenClaw 的局限性。
+但，“个人”是 OpenClaw 的局限性。
 
-Bub ，至少目前看到的 Bub ，是为多人或者多 Agent 协作设计的。我们 Day 1 就在群聊的场景下生存，当然也能够适应单独对个人的需求。
+Bub，至少目前看到的 Bub，是为多人或者多 Agent 协作设计的。我们 Day 1 就在群聊的场景下生存，当然也能够适应单独对个人的需求。
 
 要适应多人和群聊，其实有两个比较关键的点：
 
@@ -85,7 +85,7 @@ Bub ，至少目前看到的 Bub ，是为多人或者多 Agent 协作设计的�
 
 ## 会话、记忆与上下文
 
-过去的设计源于一个朴素假设：一个会话对应一个任务。为了让有限窗口容纳更长交互，我们发明了 compact、summary；为了让能共享相同的上下文，我们发明了 fork 和 merge；为了让任务能接力，我们有了 handoff。
+过去的设计源于一个朴素假设：一个会话对应一个任务。为了让有限窗口容纳更长交互，我们发明了 compact、summary；为了让会话能共享相同的上下文，我们发明了 fork 和 merge；为了让任务能接力，我们有了 handoff。
 
 当会话边界被打破，Memory 系统被寄予厚望：提取偏好、检索记忆、填充模板，试图让 Agent 在不同会话间保持“人格”一致。
 

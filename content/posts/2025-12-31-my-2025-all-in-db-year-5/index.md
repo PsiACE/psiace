@@ -32,24 +32,24 @@ over the past year — 95% accuracy in domain-specific evaluations, and overall 
 level comparable to vector plus full-text hybrid indexes.
 It almost paved the road for wider adoption of graph-based document RAG.
 
-Work-driven outputs also created some positive impact.
-In March, when I researched MCP integration, I designed and implemented the first MCP
-integration in the LlamaIndex ecosystem, and contributed it upstream as llama-index-tools-mcp.
-After the community refined it further, it became a top 2% download package in the Python ecosystem.
+Side outputs from day-to-day work also had some unexpected reach.
+In March, while researching MCP integration, I designed and implemented the first MCP
+integration in the LlamaIndex ecosystem and contributed it upstream as `llama-index-tools-mcp`.
+After the community built on it further, it grew into a top 2% package by downloads in the Python ecosystem.
 
 I am not a workaholic or a researcher.
-If we talk about code taste, among the colleagues I have worked with, I am probably just average.
-Even so, I can still shine.
-In the NebulaGraph community awards at the end of 2025, I was recognized by my peers.
+When it comes to code taste, among the colleagues I have worked with, I am probably just average.
+Even so, I can still contribute meaningfully.
+At NebulaGraph's 2025 year-end community awards, I was recognized by my peers.
 Thanks to everyone for the support and help.
-Though our paths are far apart, we will meet again.
+Our paths may diverge for now, but I'm sure we'll cross again.
 
 ## May Open Source Bless Us
 
-Because the GenAI platform I work on is a commercial product, my open-source participation
-has changed.
-More often now, I do things from the angle of requirement research and delivery.
-The llama-index-tools-mcp mentioned above is one such result.
+Because the GenAI platform I worked on was a commercial product, the way I participate in open source
+shifted a bit.
+More often now, my contributions start from real product research and delivery needs.
+`llama-index-tools-mcp` was one example of that.
 
 I also explored coding agents.
 Following ampcode's article, I made a simple Python implementation.
@@ -74,8 +74,8 @@ Even so, I still have too many promises left behind and failed to deliver.
 
 The most important change this year is that, because I moved to Hangzhou for work at the end
 of the year, I finally ended a four-year long-distance relationship, now in its eighth year.
-I also unlocked more memories with my girlfriend, like practicing "goldfish mouth" at G.E.M.'s
-concert, and getting fan-made materials from wmls at a Mayday concert.
+I also collected more memories with my girlfriend, like practicing the "goldfish mouth" face at G.E.M.'s
+concert and receiving fan-made merch from fellow fans at a Mayday concert.
 
 I tried to pick up new skills through learning.
 I can still only play "Lan Hua Cao" by following the sheet, but at least I can recognize
@@ -90,10 +90,10 @@ Honestly, I have not taken good enough care of them.
 But Goji still shows me his little belly, and Aloe has been willing to come over for a tiny bite
 of cat treat after we moved to Hangzhou.
 
-Life, oh life.
-Days and nights, but when I pick up the pen I do not know what to write.
-Things are okay, no big storms.
-In a recent checkup, I did not see fatty liver on the report anymore.
+Life goes on.
+Day after day, yet when I sit down to write about it, I hardly know where to begin.
+Things are steady, with no major storms.
+At my latest checkup, fatty liver didn't even show up on the report anymore.
 
 ## A Few Lines for AI
 

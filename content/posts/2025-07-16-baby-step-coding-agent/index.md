@@ -14,7 +14,7 @@ Bub's first milestone: automatically fixing type annotations. Powered by Moonsho
 
 ## 1. Why Build Your Own Agent?
 
-Coding agents have become a crowded market, with many excellent products available—like yetone's avante.nvim, AmpCode recommended by Brother Jintao, and numerous teams drawing grand blueprints in their presentations. However, the "token brute force" phenomenon in coding agents is also quite apparent—consuming hundreds of thousands of tokens while delivering minimal real value. This made me curious: if I built a coding agent myself, could I find a more efficient and practical solution?
+Coding agents have become a crowded space, with plenty of great tools already out there—like yetone's avante.nvim, AmpCode (recommended by my friend Jintao), and countless teams pitching grand roadmaps in slide decks. At the same time, the "brute-force with tokens" trend is hard to miss: burning hundreds of thousands of tokens for minimal real value. That got me wondering: if I built a coding agent myself, could I find a leaner, more practical approach?
 
 So I started working on a CLI assistant called Bub. Its goal is simple: to be a practical command-line assistant with limited self-bootstrapping capabilities. The concept of bootstrapping is nothing new in compilers and operating systems, and many coding agents love to tout "how much code AI engineers contributed." I hope Bub can take its first step by solving the first real problem in its own codebase.
 
@@ -22,7 +22,7 @@ So I started working on a CLI assistant called Bub. Its goal is simple: to be a 
 
 ## 2. Minimum Viable: Get It Running First
 
-My experience is that the smallest working loop is most important—don't start by pursuing "perfect architecture" or spend too much time on data theft.
+My takeaway is that getting the smallest working loop running matters most—don't start out chasing a "perfect architecture" or obsessing over scraping other tools' prompts and traces.
 
 Bub's architecture is straightforward:
 
@@ -56,11 +56,11 @@ class Agent:
                 return assistant_message
 ```
 
-**Pitfalls I encountered:**
+**Pitfalls I ran into:**
 
-- No exception handling—when LLM output format changes, it goes into infinite loops
-- No tool parameter validation—LLM passing random parameters crashes the system
-- Observation feedback too long or lacking useful information, making it hard for LLM to understand
+- Missing error handling: when the LLM drifts from the expected output format, the loop gets stuck forever.
+- Missing parameter validation: random tool arguments from the LLM crash the process.
+- Overly long or low-signal tool observations that confuse the model.
 
 ---
 

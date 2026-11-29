@@ -64,9 +64,9 @@ Rust 目前有一个自己设计符号修饰方案，[rust-lang/rfcs#2603](https
 
 **RUSTFLAGS**
 
-在目前最新的 Rust nightly 中，可以使用 `-C symbol-manging-version=v0` 这个 RUSTFLAG ，相对旧一点的版本可能需要使用 `-Z symbol-manging-version=v0` 。
+在目前最新的 Rust nightly 中，可以使用 `-C symbol-mangling-version=v0` 这个 RUSTFLAG ，相对旧一点的版本可能需要使用 `-Z symbol-mangling-version=v0` 。
 
-> RUSTFLAGS="-C symbol-manging-version=v0" cargo <cargo-options-if-any>
+> RUSTFLAGS="-C symbol-mangling-version=v0" cargo <cargo-options-if-any>
 
 **编辑 .cargo/config.toml**
 

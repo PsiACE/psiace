@@ -1,6 +1,6 @@
 +++
 title = "Agent Has No Secret"
-description = "Events + Queues + CRUD, plus a layer of models. Getting the feedback loop working is more valuable than talking metaphysics."
+description = "Events, queues, and CRUD—plus a model layer. A working feedback loop beats hand-waving."
 date = 2025-08-14
 slug = "agent-has-no-secret"
 
@@ -12,22 +12,22 @@ lang = "en"
 mermaid = true
 +++
 
-> I'm [PsiACE](https://github.com/PsiACE). My recent work focuses on Agent and RAG: **less metaphysics, more getting the feedback loop working**, making systems that can explain themselves clearly, run stably, and be replayed and switched.
+> I'm [PsiACE](https://github.com/PsiACE). My recent work focuses on agents and RAG: **less mystique, more working loops**—building systems that are easy to explain, reliable to run, replayable, and swappable.
 
 ## TL;DR
 
-- **Agent is not a new religion**. It's still engineering practice with events, queues, and CRUD, plus a layer of model collaboration.
-- Share one EventBus, connect `agent.*` and `huey.*` events; print every event immediately; finally use a Cascade tree to review causality and timing.
-- **Single-file demo, run immediately**: first see events, then see causality, finally see results.
+- **Agents are not a new religion.** Underneath, it's still engineering with events, queues, and CRUD—with a model layer plugged in.
+- Share one EventBus across `agent.*` and `huey.*` events, print every event as it happens, and use a Cascade tree view at the end to inspect causality and timing.
+- **Single-file, runnable demo**: see the events first, then the causality, then the result.
 
 ![Cascade Viewer](cascade-viewer.png)
 
 ---
 
-## Why I Write This (And Why This Way)
+## Why Write This (And Why This Way)
 
-- I don't want to discuss "how to draw a complex Agent architecture diagram" anymore. I care more about "**how to make systems explain themselves clearly, fail gracefully, and review transparently**".
-- This article comes with a single-file demo: shared bus, strict ReACT, causality and timing combined, immediate observability. **Ready to use**.
+- I'm tired of debating "how to draw an elaborate agent architecture diagram." What I care about is **making systems easy to explain, graceful when they fail, and transparent to inspect**.
+- This post comes with a single-file demo: a shared bus, strict ReAct, combined causality and timing, and out-of-the-box observability—**ready to run**.
 
 ## How I Did It
 
@@ -133,7 +133,7 @@ Check the code at [PsiACE/psiace](https://github.com/PsiACE/psiace) to get the l
 
 ## Final Thoughts
 
-I admire engineers who can "**explain clearly and make things work**". Agent has no mystery:
+I admire engineers who can **explain things clearly and make them work**. There is no mystery to agents:
 
-- Get the feedback loop working first, then consider fancy features;
-- Make causality and costs visible first, then talk about "smarter".
+- Get the feedback loop working first, then add fancy features.
+- Make causality and cost visible first, then talk about making it "smarter."

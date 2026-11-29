@@ -63,7 +63,7 @@ OpenDAL is not the only project committed to providing a data access abstraction
 ### Powerful Middleware Support
 
 - OpenDAL provides native middleware capabilities, mainly including:
-  - Error retry: OpenDAL supports fine-grained error retry capabilities. Besides common request retries, it supports resuming from breakpoints without rereading the entire file.
+  - Error retry: OpenDAL supports fine-grained retries. Beyond standard request retries, it supports resumable reads so transfers don't have to start over from the beginning of a file.
   - Observability support: OpenDAL implements logging, tracing, and metrics support for all operations. By enabling middleware, users can directly obtain observability for storage.
   - It also includes concurrency control, traffic control, fuzz testing, and more.
 

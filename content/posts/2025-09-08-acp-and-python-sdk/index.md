@@ -11,7 +11,7 @@ tags = ["agent", "zed", "protocol", "acp", "agent-client-protocol"]
 lang = "en"
 +++
 
-> I'm [PsiACE](https://github.com/PsiACE). My recent work focuses on Agent and RAG: **less metaphysics, more getting the feedback loop working**, making systems that can explain themselves clearly, run stably, and be replayed and switched.
+> I'm [PsiACE](https://github.com/PsiACE). My recent work focuses on agents and RAG: **less mystique, more working loops**—building systems that are easy to explain, reliable to run, replayable, and swappable.
 
 ## TL;DR
 

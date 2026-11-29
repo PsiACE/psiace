@@ -31,26 +31,26 @@ The background to introducing this technique is this: static analysis techniques
 
 PGO can collect data based on the application's scenario in production, thereby allowing the optimizer to optimize for speed on hotter code paths and for size on colder code paths, generating faster and smaller code for the application.
 
-rustc supports PGO , allowing you to create a binary with built-in data collection and then collect data while it runs, in preparation for the final compile-time optimization. Its implementation relies entirely on LLVM .
+rustc supports PGO, allowing you to create a binary with built-in data collection and then collect data while it runs, in preparation for the final compile-time optimization. Its implementation relies entirely on LLVM.
 
 ## **Typical Process**
 
 Building a PGO-optimized binary usually requires the following steps:
 
 - Build a binary with built-in data collection
-- Run it and collect data; the data is stored in the form of `.proraw`
-- Convert the `.proraw` files into `.prodata` files
-- Build with optimization guided by the `.prodata` files
+- Run it and collect data; the data is stored in the form of `.profraw`
+- Convert the `.profraw` files into `.profdata` files
+- Build with optimization guided by the `.profdata` files
 
 ## **Prerequisites**
 
-The data collected during the run ultimately has to be converted with `llvm-profdata`. Installing the `llvm-tools-preview` component through `rustup` provides `llvm-profdata` , or you may consider using the one provided by a recent version of LLVM and Clang.
+The data collected during the run ultimately has to be converted with `llvm-profdata`. Installing the `llvm-tools-preview` component through `rustup` provides `llvm-profdata`, or you may consider using the one provided by a recent version of LLVM and Clang.
 
 ```bash
-rustup component add llvm-tools-preview
+rustup component add llvm-tools-preview
 ```
 
-After installation, `llvm-profdata` may need to be added to `PATH` ; the path is as follows:
+After installation, `llvm-profdata` may need to be added to `PATH`; the path is as follows:
 
 ```text
 ~/.rustup/toolchains/<toolchain>/lib/rustlib/<target-triple>/bin/
@@ -65,47 +65,47 @@ Here we do not pick a workload from any particular production environment; inste
 **1. Clear old data**
 
 ```bash
-rm -rf /tmp/pgo-data
+rm -rf /tmp/pgo-data
 ```
 
 **2. Compile a release that supports collecting profile data. Using `RUSTFLAGS` applies the PGO compilation flags to the compilation of all crates.**
 
 ```bash
-RUSTFLAGS="-Cprofile-generate=/tmp/pgo-data" \    
-cargo build --release --target=x86_64-unknown-linux-gnu
+RUSTFLAGS="-Cprofile-generate=/tmp/pgo-data" \
+cargo build --release --target=x86_64-unknown-linux-gnu
 ```
 
 **3. Run the compiled program. In practice, it is recommended to use a dataset and queries that match a typical production workload.**
 
-a.  Start a standalone Databend node via a script. Considering that production environments mostly run in cluster mode, you can also start a Databend cluster.
+a.  Start a standalone Databend node via a script. Considering that production environments mostly run in cluster mode, you can also start a Databend cluster.
 
-b.  Import the dataset and run a typical query workload.
+b.  Import the dataset and run a typical query workload.
 
 In the example we choose to run the SQL logic tests, for reference only.
 
 ```bash
-BUILD_PROFILE=release ./scripts/ci/deploy/databend-query-standalone.sh 
-ulimit -n 10000;ulimit -s 16384; cargo run -p sqllogictests --release -- --enable_sandbox --parallel 16 --no-fail-fast
+BUILD_PROFILE=release ./scripts/ci/deploy/databend-query-standalone.sh
+ulimit -n 10000; ulimit -s 16384; cargo run -p sqllogictests --release -- --enable_sandbox --parallel 16 --no-fail-fast
 ```
 
 **4. Merge the profile data with `llvm-profdata`**
 
 ```bash
-llvm-profdata merge -o /tmp/pgo-data/merged.profdata /tmp/pgo-data
+llvm-profdata merge -o /tmp/pgo-data/merged.profdata /tmp/pgo-data
 ```
 
 **5. Compile under the guidance of the profile data. In fact, you may notice that both builds use the `--release` flag, because in actual runtime situations we always use the release-built binary.**
 
 ```bash
-RUSTFLAGS="-Cprofile-use=/tmp/pgo-data/merged.profdata -Cllvm-args=-pgo-warn-missing-function" \    
-cargo build --release --target=x86_64-unknown-linux-gnu
+RUSTFLAGS="-Cprofile-use=/tmp/pgo-data/merged.profdata -Cllvm-args=-pgo-warn-missing-function" \
+cargo build --release --target=x86_64-unknown-linux-gnu
 ```
 
 **6. Run the compiled program once more, running the previous workload to check performance.**
 
 ```bash
-BUILD_PROFILE=release ./scripts/ci/deploy/databend-query-standalone.sh 
-ulimit -n 10000;ulimit -s 16384; cargo run -p sqllogictests --release -- --enable_sandbox --parallel 16 --no-fail-fast
+BUILD_PROFILE=release ./scripts/ci/deploy/databend-query-standalone.sh
+ulimit -n 10000; ulimit -s 16384; cargo run -p sqllogictests --release -- --enable_sandbox --parallel 16 --no-fail-fast
 ```
 
 ## **References**

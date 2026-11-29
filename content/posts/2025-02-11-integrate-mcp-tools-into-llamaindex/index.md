@@ -1,6 +1,6 @@
 +++
 title = "Integrate MCP tools into LlamaIndex"
-description = "Learn how to integrate MCP tools into LlamaIndex, with a end-to-end demo."
+description = "Learn how to integrate MCP tools into LlamaIndex, with an end-to-end demo."
 date = 2025-02-11
 slug = "integrate-mcp-tools-into-llamaindex"
 
@@ -14,13 +14,13 @@ lang = "en"
 > [!NOTE]
 > This work has been contributed to upstream [llama_index](https://github.com/run-llama/llama_index) as `McpToolSpec` in the [`llama-index-tools-mcp`](https://pypi.org/project/llama-index-tools-mcp/) package. You can find the pull request [llama_index#17795 feat: add mcp tool spec](https://github.com/run-llama/llama_index/pull/17795) and try out the example notebook [llama-index-tools-mcp/examples/mcp.ipynb](https://github.com/run-llama/llama_index/blob/main/llama-index-integrations/tools/llama-index-tools-mcp/examples/mcp.ipynb) directly.
 
-This article mainly introduces how to convert MCP (Model Context Protocol) tools into LlamaIndex tools that can be directly used, allowing [LlamaIndex](https://github.com/run-llama/llama_index) users to seamlessly integrate these services like other modern and popular AI applications like Claude and Cursor, etc.
+This article walks through how to convert MCP (Model Context Protocol) tools into LlamaIndex tools so [LlamaIndex](https://github.com/run-llama/llama_index) users can plug into MCP servers just like Claude, Cursor, and other modern AI applications.
 
 ## 1. Background
 
 ### 1.1 What is MCP?
 
-MCP(Model Context Protocol, https://modelcontextprotocol.io) is a protocol for building services that interact with AI applications. It allows developers to build servers that expose features like data (resources), functions (tools), and prompts. For example, we can define a `fetch_ipinfo` tool that retrieves detailed information about a specified IP address (such as city and timezone). code here: [mcp_server.py](https://github.com/psiace/psiace/tree/main/demo/llamaindex-mcp-adapter/mcp_server.py)
+MCP (Model Context Protocol, https://modelcontextprotocol.io) is a protocol for building services that interact with AI applications. It lets developers build servers that expose data (resources), functions (tools), and prompts. For example, we can define a `fetch_ipinfo` tool that retrieves details about a given IP address (such as city and timezone). Code here: [mcp_server.py](https://github.com/psiace/psiace/tree/main/demo/llamaindex-mcp-adapter/mcp_server.py)
 
 ```python
 @mcp.tool()
@@ -151,9 +151,9 @@ Explanation:
 
   - The helper method `_create_tool_fn` returns an asynchronous function, which internally calls `self.client.call_tool` to implement the actual tool calling logic.
 
-> Why we need to convert MCP tool's input parameters to Pydantic model?
+> Why do we need to convert an MCP tool's input parameters into a Pydantic model?
 >
-> MCP tool defines the input parameters in JSON Schema format (`inputSchema` in `Tool` object, which is `Dict[str, Any]`), and the `create_model_from_json_schema` function converts it to a Pydantic model, which is used as the `fn_schema` of the `FunctionTool` in LlamaIndex.
+> An MCP tool defines its input parameters in JSON Schema (`inputSchema` on the `Tool` object, a `Dict[str, Any]`). `create_model_from_json_schema` converts that schema into a Pydantic model, which LlamaIndex's `FunctionTool` uses as `fn_schema`.
 
 ### 4.2 Usage in LlamaIndex
 
@@ -258,9 +258,9 @@ You can run the demo with the following command:
 python llamaindex_mcp_example.py --client_type stdio
 ```
 
-The demo will start a MCP server using `stdio` mode, and then use the `MCPToolAdapter` to get MCP tools and convert them to LlamaIndex tools. Also, it will use the `AzureOpenAI` to call the tools and generate responses.
+The demo starts an MCP server in `stdio` mode, then uses `MCPToolAdapter` to fetch and convert MCP tools into LlamaIndex tools, with `AzureOpenAI` calling the tools and generating responses.
 
-The demo also provides a `sse` mode, you can run the demo with the following command:
+The demo also supports `sse` mode. You can run it with:
 
 ```bash
 python mcp_server.py --server_type sse
@@ -303,7 +303,7 @@ This article details how to convert MCP tools to LlamaIndex tools. By:
 
 Now you can seamlessly integrate MCP tools into LlamaIndex, reducing development costs and providing great flexibility for AI application expansion.
 
-Welcome to explore the combination of MCP and LlamaIndex, and further expand more practical tools and functions!
+Feel free to experiment with MCP and LlamaIndex and build out more practical tools from here!
 
 ---
 

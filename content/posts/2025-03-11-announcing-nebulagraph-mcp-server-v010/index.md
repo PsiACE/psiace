@@ -29,15 +29,15 @@ While challenges remain in terms of security and reliability, these issues are e
 
 ## Implementation and Features of the NebulaGraph MCP Server
 
-Recently, I have been working on GraphRAG and Agentic Workflow, focusing on deriving insights and mining graph data using large models and intelligent agents. To support this, I quickly developed the **NebulaGraph MCP Server**, which integrates NebulaGraph 3.x into the MCP ecosystem, enabling language models (like Claude, GPT, etc.) to call and use it.
+Recently, I have been working on GraphRAG and agentic workflows, focusing on extracting insights from graph data with LLMs and agents. To support this, I built the **NebulaGraph MCP Server**, which brings NebulaGraph 3.x into the MCP ecosystem so language models (like Claude and GPT) can query it directly.
 
-Currently, the NebulaGraph MCP Server is implemented based on **FastMCP**, adhering to the core MCP specifications. It aims to provide an efficient and lightweight graph database connection service. By exposing NebulaGraph’s functions as standardized tool interfaces, the server empowers large models to easily access NebulaGraph data and perform basic graph exploration tasks.
+Currently, the NebulaGraph MCP Server is built on **FastMCP**, adhering to the core MCP specification. It provides an efficient, lightweight way to connect to a graph database. By exposing NebulaGraph’s functionality as standardized tool interfaces, the server makes it easy for LLMs to access NebulaGraph data and run basic graph exploration tasks.
 
-### Features:
+### Features
 
-1. **Multiple Transmission Modes**:
+1. **Multiple Transport Modes**:
 
-   - Supports **stdio** and **SSE** (Server-Sent Events) transmission modes to cater to different development and deployment scenarios.
+   - Supports **stdio** and **SSE** (Server-Sent Events) transports to fit different development and deployment setups.
 
 2. **Basic Graph Exploration Capabilities**:
 

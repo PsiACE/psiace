@@ -45,7 +45,7 @@ OpenDAL not only simplifies the interfaces of different storage services, but al
 
 - Support for a wide range of storage services, including the local file system, HDFS, S3, OSS, and dozens of other services.
 - A unified data access interface, so there is no need to care about underlying storage details.
-- Support for a variety of common data operations, including `read` , `write` , `list` , and so on.
+- Support for a variety of common data operations, including `read`, `write`, `list`, and so on.
 - Support for automatic retry, request optimization, and observability mechanisms.
 - Zero cost, mapping directly to API calls.
 - Cross-language bindings: Python, Node.js, C (working on), and so on.
@@ -68,11 +68,11 @@ Driven by Xuanwo , [ClSlaid](https://github.com/ClSlaid) and many other contribu
 
 Then came [RisingWave](https://github.com/risingwavelabs/risingwave) and [Vector ](https://github.com/vectordotdev/vector), and OpenDAL's user base began the shift from 1 to an ever-growing +1.
 
-### *Current State: Marching Toward the Sea of Stars*
+### *Current State: Looking Ahead*
 
-OpenDAL has now initially built a small community and formed a product matrix. In addition to the [Rust](https://crates.io/crates/opendal) main code, [Python](https://pypi.org/project/opendal/) and [Nodejs](https://www.npmjs.com/package/opendal) bindings are currently provided.
+OpenDAL has built an early community and a growing ecosystem. In addition to the [Rust](https://crates.io/crates/opendal) core, [Python](https://pypi.org/project/opendal/) and [Node.js](https://www.npmjs.com/package/opendal) bindings are already available.
 
-Since it was open-sourced, OpenDAL has made 99 releases in total, with Github Star 700+, cumulative downloads of 349 K, and 48 contributors in total. The project has remained actively updated, and we sincerely thank every contributor for their effort and dedication.
+Since it was open-sourced, OpenDAL has made 99 releases in total, with 700+ GitHub stars, 349K cumulative downloads, and 48 contributors. The project remains actively maintained, and we sincerely thank every contributor for their effort and dedication.
 
 ![GitHub star history chart for apache/incubator-opendal, rising over time](images/figure-03.png)
 

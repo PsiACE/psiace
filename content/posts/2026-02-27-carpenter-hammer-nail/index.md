@@ -21,17 +21,17 @@ Hi, I’m PsiACE. I used to work on databases, RAG, agents, and open source. Now
 
 Even within the coding-agent subdomain alone, I’ve worked on RAG, sandboxing, agents, and protocols. For example, [agent-client-protocol](https://github.com/agentclientprotocol/python-sdk) ranks around top 10k downloads in the Python ecosystem (about 1.2%), and none of this was ever my official day job.
 
-Today’s sharing is a projection of my thoughts and experiences from years of working on agents, plus my recent restart of [bub](https://github.com/psiace/bub). In just a few days, bub evolved from a simple coding agent into a form that feels OpenClaw-like, but not the same.
+Today’s post brings together lessons from years of working on agents alongside my recent restart of [bub](https://github.com/psiace/bub). In just a few days, bub evolved from a simple coding agent into something OpenClaw-like, yet fundamentally different.
 
-My current lens is somewhat more product-oriented, so this won’t dive too deep into hardcore implementation details. Before we go further, let’s look at the title: *Carpenter, Hammer, Nail*:
+My lens here is more product-oriented, so I won’t dive too deep into low-level implementation details. Before we begin, look back at the title: *Carpenter, Hammer, Nail*:
 
-- If someone has a hammer, everything starts to look like a nail.
-- If someone with a hammer can tell what is actually a nail, that’s success.
-- Once I have a hammer, fewer and fewer things look like “not a nail.”
+- If all you have is a hammer, everything starts to look like a nail.
+- If you hold a hammer and can still tell what is actually a nail, that’s success.
+- Once I hold a hammer, fewer and fewer things look like “not a nail.”
 
-You are also welcome to read my previous posts.
+Feel free to check out my earlier posts as well.
 
-## How to Get a Coding Agent
+## What Makes a Coding Agent
 
 Most people have used coding agents: Cursor, Codex, Claude Code.
 
@@ -117,7 +117,7 @@ Tape is simple:
 - Anchors instead of memory: at phase transitions, write the minimal required state as anchors. Rebuild starts from the latest anchor. History stays, but does not need to be fully loaded.
 - Context assembly instead of inheritance: when a new task arrives, do two things only: explore (retrieve raw fragments) and choose (assemble minimally sufficient context).
 
-The value of tape is not inventing a smarter memory trick. It is reducing assumptions. State does not need to persist forever. History does not need default inheritance. Task appears, construct context. Task ends, end it. Next round, start again.
+The value of tape is not inventing a smarter memory trick; it is making fewer assumptions. State does not need to persist forever, and history does not need to be inherited by default. When a task appears, construct context; when it ends, let it end. Next turn, start fresh.
 
 Looking back, tape + anchor gives us a useful model for context management research: easy to understand, expressive enough to represent mainstream solutions, and good enough for rethinking future designs.
 

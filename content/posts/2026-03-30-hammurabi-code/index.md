@@ -1,6 +1,6 @@
 +++
 title = "The Code of Hammurabi"
-description = "From the Code of Hammurabi to human-Agent interaction: proportionality, shared observability, and equal standing between participants in bub."
+description = "From the Code of Hammurabi to human-agent interaction: proportionality, shared observability, and equal standing between participants in bub."
 date = 2026-03-30
 slug = "hammurabi-code"
 
@@ -66,7 +66,7 @@ Beyond exporting a familiar Trace UI through dashboards, Bub can also inspect an
 One scenario I use frequently is to have Bub go back through poor performances in a group-chat conversation, extract and analyze the relevant execution paths from the actual exchange, determine what caused the failure, and even draw the corresponding DAG.
 Because the data underlying that analysis is visible to me as well, no additional trust assumption is required, and real collaboration becomes possible.
 
-> To avoid making this sound too self-contained, here is another example: both codex and bub support a Dollar Mention mechanism, where `$` triggers the progressive loading of skills and loads specific content from skill files into the current context.
+> To make sure this doesn't sound like a Bub-only quirk, here is another example: both codex and bub support a Dollar Mention mechanism, where `$` triggers progressive loading of skills, pulling specific content from skill files into the current context.
 > This is a typical form of prompt augmentation.
 > What matters more, however, is that the loaded content is equally visible to humans and agents.
 
@@ -98,4 +98,4 @@ What Bub does is not to propose a new mode of interaction, but to acknowledge th
 
 This is where the article ought to end.
 It is late into the night once again.
-Welcome to follow and star Bub: <https://github.com/bubbuild/bub>.
+If you're curious, feel free to follow and star Bub: <https://github.com/bubbuild/bub>.

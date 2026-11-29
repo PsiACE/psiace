@@ -29,7 +29,7 @@ Synopsis: This article introduces the background of sky computing, and how Datab
 
 The beginning of the [cloud computing](https://baike.baidu.com/item/%E4%BA%91%E8%AE%A1%E7%AE%97/9969353) era can be traced back to 2006, when [AWS](https://aws.amazon.com/) began to offer S3 and EC2 services. In 2013, the concept of cloud native had just been proposed, and there was not even a complete vision for it yet. By 2015, when [CNCF](https://www.cncf.io/) was founded, this concept became more and more popular over the next five years and became a topic that technologists could not avoid.
 
-> According to CNCF's definition of cloud native: cloud-native technologies empower organizations to build and run scalable applications in modern, dynamic environments such as public, private, and hybrid clouds. Typical examples include: containers, service meshes, microservices, immutable infrastructure, and declarative APIs .
+> According to CNCF's definition of cloud native: cloud-native technologies empower organizations to build and run scalable applications in modern, dynamic environments such as public, private, and hybrid clouds. Typical examples include: containers, service meshes, microservices, immutable infrastructure, and declarative APIs.
 
 ![Animated "Cloud Native" illustration (originally a GIF), showing two white cloud outlines on a blue field](images/figure-01.gif)
 
@@ -49,18 +49,18 @@ Databend can satisfy users' needs to freely access data and query it across diff
 ![Databend Cloud architecture: cloud services, computing services, storage services and multi-cloud access](images/figure-03.png)
 *(The figure above shows the architecture of Databend Cloud)*
 
-Databend adopts a storage-compute separation architecture and makes design decisions entirely oriented toward cloud object storage. Thanks to the separation of storage and compute, and the separation of storage and state, Databend can achieve fine-grained control over resources, easily deploy and scale Query and Meta nodes , and support a variety of different computing scenarios and storage scenarios without having to consider cross-cloud data management and movement.
+Databend adopts a storage-compute separation architecture and makes design decisions entirely oriented toward cloud object storage. Thanks to the separation of storage and compute, and the separation of storage and state, Databend can achieve fine-grained control over resources, easily deploy and scale Query and Meta nodes, and support a variety of different computing scenarios and storage scenarios without having to consider cross-cloud data management and movement.
 
 Query nodes and Meta nodes are themselves lightweight services, and have no strict dependencies on the deployment environment. But the storage and access management of data is a different matter: we need to consider the API compatibility between different cloud services, and how to interact with the security mechanisms of the cloud services themselves so as to provide a more secure access control mechanism. For Databend, the key to crossing clouds — or to realizing sky computing — lies in the management and access of data.
 
 ![Side-by-side diagram: on the left each application connects directly to several storage services; on the right OpenDAL fronts them all](images/figure-04.png)
-*（OpenDAL can turn the data access problem from M\N into M+N）*
+*(OpenDAL can turn the data access problem from M\N into M+N)*
 
 To solve this problem, Databend abstracts a unified data access layer (OpenDAL, now an incubating project under the Apache Software Foundation), thereby shielding the API compatibility issues between different cloud services. In the following sections, we will observe Databend's painless data access experience from different perspectives, and experience the charm of truly fully cloud-native sky computing.
 
 ### Data storage
 
-The details of Databend's storage backend are hidden behind simple configuration; by modifying the configuration file you can easily switch between a dozen or so storage services. For example, if you want to use AWS S3, you only need to specify the type as `s3` , and Databend will automatically try to authenticate using IAM. If you want to use other S3-compatible object storage services, you can also adjust settings such as `endpoint_url` .
+The details of Databend's storage backend are hidden behind simple configuration; by modifying the configuration file you can easily switch between a dozen or so storage services. For example, if you want to use AWS S3, you only need to specify the type as `s3`, and Databend will automatically try to authenticate using IAM. If you want to use other S3-compatible object storage services, you can also adjust settings such as `endpoint_url`.
 
 ```toml
 [storage]
@@ -101,15 +101,15 @@ COPY INTO mytable
     FILE_FORMAT = (type = CSV);
 ```
 
-Of course, it is not only Azure Blob : the other cloud object storage services supported by Databend, IPFS, and files accessible via HTTPS can all serve as External locations and be loaded through the `COPY INTO` statement.
+Of course, it is not only Azure Blob: the other cloud object storage services supported by Databend, IPFS, and files accessible via HTTPS can all serve as External locations and be loaded through the `COPY INTO` statement.
 
 > Databend's `COPY INTO` statement also supports basic transformation services, which can lighten the burden of ETL work.
 
-#### Stage , data staging area
+#### Stage, data staging area
 
-Just now we mentioned External locations ; in fact, the data files to be loaded into Databend can also be staged in a Stage . Databend likewise supports Internal stage and Named external stage .
+Just now we mentioned External locations; in fact, the data files to be loaded into Databend can also be staged in a Stage. Databend likewise supports Internal stage and Named external stage.
 
-Data files can be uploaded to an Internal Stage via the `PUT_INTO_STAGE API` , and Databend hands them to the currently configured storage backend for unified management. A Named external stage , on the other hand, can be used to mount buckets from the various storage services supported by Databend .
+Data files can be uploaded to an Internal Stage via the `PUT_INTO_STAGE API`, and Databend hands them to the currently configured storage backend for unified management. A Named external stage, on the other hand, can be used to mount buckets from the various storage services supported by Databend.
 
 The example below shows how to create a Stage named whdfs in Databend, importing data files from the data-files directory in HDFS into Databend through the WebHDFS protocol.
 
@@ -127,7 +127,7 @@ Query OK, 2 rows affected (1.83 sec)
 
 Loading data placed in object storage has been solved, but there is another question worth thinking about: what if the data is originally managed by another data analysis system?
 
-Databend provides support for multiple source data catalogs (Multiple Catalog), allowing you to mount external data catalogs such as Hive and Iceberg .
+Databend provides support for multiple source data catalogs (Multiple Catalog), allowing you to mount external data catalogs such as Hive and Iceberg.
 
 The example below shows how to mount a Hive data catalog using the configuration file.
 
@@ -138,7 +138,7 @@ type = "hive"
 address = "<hive-metastore-address>"
 ```
 
-Besides mounting, querying is also a piece of cake `select * from hive.$db.$table limit 10;` .
+Besides mounting, querying is also straightforward: `select * from hive.$db.$table limit 10;`.
 
 Of course, all of this can also be easily done through the `CREATE CATALOG` statement; the example below shows how to mount an Iceberg data catalog.
 
@@ -166,9 +166,9 @@ This capability is likewise supported by the `COPY INTO` syntax, and of course l
 COPY INTO @s2 FROM (SELECT name, age, id FROM test_table LIMIT 100) FILE_FORMAT = (TYPE = CSV);
 ```
 
-This syntax also supports exporting to External locations , truly enabling the free flow of data.
+This syntax also supports exporting to External locations, truly enabling the free flow of data.
 
-> Databend also supports `PRESIGN` , which is used to generate a pre-signed URL for a file in a Stage, and users can freely access that file through a web browser or an API request.
+> Databend also supports `PRESIGN`, which is used to generate a pre-signed URL for a file in a Stage, and users can freely access that file through a web browser or an API request.
 
 ### Data sharing
 
@@ -177,7 +177,7 @@ The cross-cloud nature of the Databend data management described above mainly re
 To better meet database query needs in multi-cloud environments, Databend designed and implemented a set of RESTful APIs to support data sharing.
 
 ![Data-sharing workflow: a provider tenant shares db 1 and db 2, surfacing as read-only shared databases in two consumer tenants](images/figure-06.png)
-*（The figure above shows the workflow of data sharing）*
+*(The figure above shows the workflow of data sharing)*
 
 By adding the relevant `share_endpoint_address` configuration to the configuration file, users can use a pre-deployed `open-sharing` service to share databases or tables managed by Databend through familiar cloud storage services.
 
@@ -211,7 +211,7 @@ Sky computing is a method that unifies public clouds, private clouds, and edge d
 
 Databend is an open-source modern data warehouse fully oriented toward cloud architecture. It adopts a storage-compute separation architecture and abstracts a unified data access layer (OpenDAL), thereby shielding the API compatibility issues between different cloud services. Databend can satisfy users' needs to freely access data and query it across different clouds without worrying about compatibility and migration costs. At the same time, Databend can also provide more efficient, more secure, and more reliable computing services, thereby satisfying users' growing demands for cloud computing.
 
-You are welcome to deploy Databend or visit Databend Cloud , and explore the endless charm of sky computing right away.
+You are welcome to deploy Databend or visit Databend Cloud, and explore the endless charm of sky computing right away.
 
 ## About Databend
 
