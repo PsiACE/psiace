@@ -2604,6 +2604,150 @@ And Cloudflare also provides a &lt;a rel=&quot;nofollow noreferrer external&quot
         
     </entry>
     <entry xml:lang="en">
+        <title>Caching for Modern Tiered Storage</title>
+        <published>2024-07-18T00:00:00+00:00</published>
+        <updated>2024-07-18T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://psiace.me/posts/caching-for-modern-tiered-storage/"/>
+        <id>https://psiace.me/posts/caching-for-modern-tiered-storage/</id>
+        
+        <content type="html" xml:base="https://psiace.me/posts/caching-for-modern-tiered-storage/">&lt;blockquote&gt;
+&lt;p&gt;Based on my July 13, 2024 talk at Data Infra Study Group (Episode 19):&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Video recording: &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;www.bilibili.com&#x2F;video&#x2F;BV11S411c7iQ?t=209.2&quot;&gt;Bilibili (Chinese)&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
+&lt;li&gt;Slides &amp;amp; references: &lt;a rel=&quot;nofollow noreferrer external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;databendcn&#x2F;data-infra&#x2F;tree&#x2F;main&#x2F;%E7%AC%AC19%E6%9C%9F-20240709&quot;&gt;databendcn&#x2F;data-infra Episode 19&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Hi everyone, I&#x27;m Chojan Shang (PsiACE), an engineer at Databend. It&#x27;s been a while since I last spoke at Data Infra, and today I want to talk about &lt;em&gt;Caching for Modern Tiered Storage&lt;&#x2F;em&gt;. Caching is a staple of data-intensive systems like Databend, yet recent research has surfaced several new design trends, including approaches combined with machine learning. This talk walks through those ideas and the papers behind them.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;part-1-caching-vs-tiering&quot;&gt;Part 1: Caching vs. Tiering&lt;a class=&quot;zola-anchor&quot; href=&quot;#part-1-caching-vs-tiering&quot; aria-label=&quot;Anchor link for: part-1-caching-vs-tiering&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;In a full tiered storage model, different hardware layers (memory, flash, HDD, remote object storage, tape, and so on) form a pyramid. Every layer has to account for its latency, bandwidth, and data movement trade-offs. To keep the discussion focused, we can simplify tiered storage into two layers:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Capacity tier&lt;&#x2F;strong&gt;: large, slower, cheap—meant for storing large volumes of data.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Performance tier&lt;&#x2F;strong&gt;: smaller, faster, more expensive—meant for holding hot data on the critical access path.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;The goal of tiered storage is straightforward: use a small amount of fast storage to lift overall system performance while keeping total cost of ownership under control.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-01.webp&quot; alt=&quot;Tiered storage pyramid: performance tier and capacity tier&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Caching&lt;&#x2F;strong&gt; and &lt;strong&gt;tiering&lt;&#x2F;strong&gt; are two classic ways to optimize data access across these layers. Both keep frequently accessed data on faster media, but they differ in how data moves:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;How data moves&lt;&#x2F;strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Caching&lt;&#x2F;strong&gt; copies data from the capacity tier to the performance tier and evicts the least useful entries. The capacity tier always keeps the full copy.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Tiering&lt;&#x2F;strong&gt; moves data between layers; the capacity tier and performance tier together form the complete dataset.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Movement frequency and granularity&lt;&#x2F;strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Caching&lt;&#x2F;strong&gt; operates at fine granularity and high frequency, reacting quickly to dynamic workloads.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Tiering&lt;&#x2F;strong&gt; operates at coarser granularity and lower frequency, typically on a schedule of hours or days.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Typical use cases&lt;&#x2F;strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Caching&lt;&#x2F;strong&gt; fits latency-sensitive systems such as high-traffic web services and interactive analytics.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Tiering&lt;&#x2F;strong&gt; fits cost-driven, large-scale storage systems and data lakes.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-02.webp&quot; alt=&quot;Comparison between caching and tiering&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Both classic warehouses and modern cloud data warehouses can be simplified into a &quot;local vs. remote&quot; two-tier model, where either caching or tiering can deliver strong gains. Earlier HDFS-based warehouse papers studied tiering extensively, whereas modern object-storage-native cloud warehouses (such as Databend and Snowflake) rely much more heavily on caching. A typical cloud warehouse spans three tiers: memory for metadata and query results, local SSD for active working data, and remote object storage as the durable backing store. Even persisting computed result sets back to object storage can be viewed as a form of caching, since compute time far outweighs storage access time.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-03.webp&quot; alt=&quot;Three-tier storage layout in modern cloud data warehouses&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Since periodic tiering can look cheaper on paper, why do modern cloud data warehouses overwhelmingly favor caching over tiering?&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Economics&lt;&#x2F;strong&gt;: Managed cloud object storage and EBS eliminate hardware procurement, refresh cycles, and operational overhead. Paired with pay-as-you-go pricing, total maintenance cost is often lower.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Elastic compute instances&lt;&#x2F;strong&gt;: Cloud-native nodes spin up and shut down constantly, which makes scheduling tiering transitions awkward. Caching avoids that—on a miss, you simply fetch and cache, with lower opportunity cost. And because tiering moves data rather than copying it, terminating an instance creates data-management and durability headaches, whereas a cache can simply be dropped.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Multi-tenancy and dynamic workloads&lt;&#x2F;strong&gt;: Workloads vary sharply across tenants and queries. Caching adapts organically, while hand-crafting tiering policies for every pattern is hard to sustain.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Shrinking hardware performance gaps&lt;&#x2F;strong&gt;: Modern fast storage has narrowed the speed gap between tiers from 100x+ down to under 10x in many cases. Because the capacity tier holds the complete dataset, a cache can spill or route requests straight to the capacity tier when the performance tier saturates, utilizing both layers rather than bottlenecking on one.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;h2 id=&quot;part-2-paradigm-shift-lru-like-vs-fifo-like&quot;&gt;Part 2: Paradigm Shift — LRU-like vs. FIFO-like&lt;a class=&quot;zola-anchor&quot; href=&quot;#part-2-paradigm-shift-lru-like-vs-fifo-like&quot; aria-label=&quot;Anchor link for: part-2-paradigm-shift-lru-like-vs-fifo-like&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;Eviction algorithms have been undergoing a clear shift from traditional &lt;strong&gt;LRU-like&lt;&#x2F;strong&gt; designs toward &lt;strong&gt;FIFO-like&lt;&#x2F;strong&gt; designs. We typically evaluate cache algorithms along five dimensions:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Efficiency&lt;&#x2F;strong&gt;: Lower miss ratio means fewer backend reads to the capacity tier, keeping hot data in the performance tier. Depending on the workload, byte miss ratio may matter more than object miss ratio.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Throughput&lt;&#x2F;strong&gt;: How many requests per second the cache can serve.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Scalability&lt;&#x2F;strong&gt;: On modern multi-core CPUs, cache performance should scale with cores and threads—or at least not degrade under high concurrency.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Flash-friendliness&lt;&#x2F;strong&gt;: Many modern deployments (such as Google&#x27;s object storage and Meta&#x27;s CacheLib) cache on SSDs rather than RAM. Minimizing writes and write amplification directly extends flash lifetime.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Simplicity&lt;&#x2F;strong&gt;: Simple algorithms like LRU and FIFO are easy to implement and port across systems, which is why they dominate production, whereas complex ML-heavy schemes often struggle to see adoption.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-04.webp&quot; alt=&quot;Five evaluation dimensions and taxonomy of cache eviction algorithms&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;LRU-like policies remain the most familiar—Databend itself uses a classic optimized LRU implementation—because access patterns exhibit temporal locality. Under high concurrency, however, LRU-like designs hit scaling bottlenecks, often requiring mitigations like hot&#x2F;cold partitioning or front-end FIFO queues.&lt;&#x2F;p&gt;
+&lt;p&gt;FIFO-like policies are common on flash caches because write order matches eviction order, reducing write amplification. To improve multi-core scalability, some in-memory caches (such as RocksDB&#x27;s) have also moved toward FIFO-like designs. A classic example is FIFO-Reinsertion (another way of describing the CLOCK algorithm), and newer designs like &lt;strong&gt;S3-FIFO&lt;&#x2F;strong&gt; build on empirical workload insights to achieve strong miss ratios.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;how-to-tell-lru-like-and-fifo-like-apart&quot;&gt;How to Tell LRU-like and FIFO-like Apart&lt;a class=&quot;zola-anchor&quot; href=&quot;#how-to-tell-lru-like-and-fifo-like-apart&quot; aria-label=&quot;Anchor link for: how-to-tell-lru-like-and-fifo-like-apart&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;&#x2F;h3&gt;
+&lt;p&gt;An LRU-like algorithm updates a global data structure (such as unlinking and re-inserting a node in a doubly linked list) on every cache hit. Paradoxically, as hit ratio rises, lock contention and pointer updates spike, causing throughput to drop. Even RL-based algorithms like LeCaR fall into the LRU-like family because they build on LRU and LFU underneath.&lt;&#x2F;p&gt;
+&lt;p&gt;FIFO-like algorithms avoid mutating a global structure on cache hits, so higher hit ratios don&#x27;t lengthen queues on the bottleneck resource. They fall into two main groups:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;FIFO-based structures&lt;&#x2F;strong&gt;: CLOCK variants, S3-FIFO, QDLP, and SIEVE.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Global-structure-free sampling&lt;&#x2F;strong&gt;: algorithms like LHD, LRB, and Hyperbolic that pick eviction candidates via random sampling, keeping throughput rising alongside hit ratio.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-05.webp&quot; alt=&quot;Reasons for the shift from LRU-like to FIFO-like caches&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;If FIFO-like caches scale so well, why weren&#x27;t they widely used in memory before? Traditionally, hit ratio was the primary yardstick, and plain FIFO lagged behind. Large-scale workload studies over the past few years showed that weak-LRU designs using &lt;strong&gt;lazy promotion&lt;&#x2F;strong&gt;—such as FIFO-Reinsertion—can actually beat standard LRU overall.&lt;&#x2F;p&gt;
+&lt;p&gt;Two design patterns—&lt;strong&gt;Lazy Promotion&lt;&#x2F;strong&gt; and &lt;strong&gt;Quick Demotion&lt;&#x2F;strong&gt;—help guide both LRU-like and FIFO-like designs, allowing modern FIFO-like algorithms to match state-of-the-art hit ratios (such as S3-FIFO on object storage&#x2F;CDN traces and SIEVE on web workloads).&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-06.webp&quot; alt=&quot;Lazy Promotion and Quick Demotion cache design patterns&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Lazy Promotion&lt;&#x2F;strong&gt; promotes an object only at eviction time: if it was accessed since insertion, re-insert it instead of evicting it. FIFO with lazy promotion acts as a lightweight approximation of LRU.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Quick Demotion&lt;&#x2F;strong&gt; avoids the opportunity cost of letting one-hit wonders travel through the whole cache. A typical setup places a small FIFO queue in front of the main cache and quickly evicts anything that isn&#x27;t hit there. Admission filters can be seen as an even more aggressive form of quick demotion, though their aggressiveness often hurts miss ratio.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-07.webp&quot; alt=&quot;Comparison between SIEVE and FIFO-Reinsertion&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;SIEVE and FIFO-Reinsertion look very close—both keep objects that were accessed before eviction—but differ in one key detail:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;SIEVE&lt;&#x2F;strong&gt; leaves surviving objects in place while a moving pointer scans newer entries, naturally clustering survivors together.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;FIFO-Reinsertion&lt;&#x2F;strong&gt; moves surviving objects back to the head of the queue, mixing old and new entries together.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;As a result, SIEVE gets a Quick-Demotion-like effect for free, striking a clean balance between discovering newly popular items and retaining long-lived hot items.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;part-3-caching-and-machine-learning&quot;&gt;Part 3: Caching and Machine Learning&lt;a class=&quot;zola-anchor&quot; href=&quot;#part-3-caching-and-machine-learning&quot; aria-label=&quot;Anchor link for: part-3-caching-and-machine-learning&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;Combining caching with machine learning has been widely studied. A common setup uses supervised regression to predict a utility score and evicts the lowest-utility objects.&lt;&#x2F;p&gt;
+&lt;p&gt;ML-based caches run into two core obstacles:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Model overhead&lt;&#x2F;strong&gt;: Frequent training and inference to keep up with shifting access patterns can be expensive.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Metadata overhead&lt;&#x2F;strong&gt;: Tracking features to infer workload patterns or select policies requires substantial memory and bookkeeping.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-08.webp&quot; alt=&quot;Two main approaches to combining machine learning with caching&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Broadly, ML enters caching in two ways:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Improving the eviction policy itself (deciding which objects to keep or evict).&lt;&#x2F;li&gt;
+&lt;li&gt;Selecting the best existing eviction policy for the current workload.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-09.webp&quot; alt=&quot;LRB (Learning-based Replacement) overview&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;For example, &lt;strong&gt;LRB (Learning-based Replacement)&lt;&#x2F;strong&gt; uses over 40 per-object features to predict the next access time and evicts objects predicted to be needed furthest in the future. More features improve accuracy, but memory and compute overhead quickly rule it out for resource-constrained, high-throughput caches. Batching helps somewhat, yet gradient-boosted trees still take milliseconds to tens of milliseconds per train&#x2F;predict cycle—far too slow for the hot path.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-10.webp&quot; alt=&quot;Policy selection with LeCaR and CACHEUS&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;For policy selection, multi-armed bandit reinforcement learning (such as &lt;strong&gt;LeCaR&lt;&#x2F;strong&gt; and &lt;strong&gt;CACHEUS&lt;&#x2F;strong&gt;) has been popular, with two well-known drawbacks:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Policy ceiling&lt;&#x2F;strong&gt;: Performance is bounded by the base heuristics in the pool. LeCaR mixes only LRU and LFU, while CACHEUS adds policies tailored for scan and loop patterns.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Delayed rewards&lt;&#x2F;strong&gt;: RL feedback arrives late, slowing adaptation when workloads shift and hurting hit ratio.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;Supervised approaches like FTRL and gradient-boosted trees have seen wider study in CDN caching, where raw lookup throughput is less of a bottleneck. In all cases, however, metadata collection and model overhead remain the main barriers to broad production adoption.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;part-4-learning-based-caching-toward-lightweight-low-overhead-designs&quot;&gt;Part 4: Learning-Based Caching — Toward Lightweight, Low-Overhead Designs&lt;a class=&quot;zola-anchor&quot; href=&quot;#part-4-learning-based-caching-toward-lightweight-low-overhead-designs&quot; aria-label=&quot;Anchor link for: part-4-learning-based-caching-toward-lightweight-low-overhead-designs&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;To fit modern high-concurrency, high-throughput in-memory caches, research on learning-based caching has shifted away from chasing miss ratio alone toward throughput, scalability, and lean metadata.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-11.webp&quot; alt=&quot;Group-level learning in GL-Cache&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;One notable direction is &lt;strong&gt;group-level learning&lt;&#x2F;strong&gt;, which I covered earlier in a &lt;a href=&quot;&#x2F;posts&#x2F;gl-cache-group-level-learning&#x2F;&quot;&gt;walkthrough of GL-Cache&lt;&#x2F;a&gt;. By grouping objects and aggregating learning signals per group, training and inference costs are amortized across many objects. The trade-off is implementation complexity and update cadence—in the paper, training and prediction happen on a coarse schedule (tens of milliseconds per run), keeping ML off the hot path at the cost of slower reaction to sudden workload shifts. Even so, the idea has inspired follow-up work applying block-level grouping and framing to caches.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-12.webp&quot; alt=&quot;MAT (Machine Learning At Tail) overview&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Another practical idea is pairing ML with a heuristic filter to shrink the number of samples. &lt;strong&gt;MAT (Machine Learning At Tail)&lt;&#x2F;strong&gt; places the ML model at the tail of a heuristic cache so inference runs only when an object is about to be evicted. Better yet, if the ML module ever becomes a bottleneck, the cache can fall back to the heuristic alone. Because MAT builds mainly on LRU-like structures, though, its concurrency scalability remains limited.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-13.webp&quot; alt=&quot;ALPS: sketch-based feature tracking and policy prediction&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Using &lt;strong&gt;sketches&lt;&#x2F;strong&gt; for feature management is another promising direction. Sketches already appear in caches like TinyLFU and Bloom-filtered designs. &lt;strong&gt;ALPS&lt;&#x2F;strong&gt; splits the access stream into frames, summarizes heuristic signals (recency, frequency, etc.) into compact sketches, and uses ML at the end of each frame to choose the best heuristic policy for the next frame. In theory this delivers low overhead and high throughput, though its published experiments ran on high-end DGX hardware.&lt;&#x2F;p&gt;
+&lt;p&gt;Together, group-level learning, tail filtering, and sketch-based features show how learning-based caches are steadily moving toward leaner, more practical designs.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;part-5-what-often-gets-overlooked&quot;&gt;Part 5: What Often Gets Overlooked&lt;a class=&quot;zola-anchor&quot; href=&quot;#part-5-what-often-gets-overlooked&quot; aria-label=&quot;Anchor link for: part-5-what-often-gets-overlooked&quot; style=&quot;visibility: hidden;&quot;&gt;&lt;&#x2F;a&gt;
+&lt;&#x2F;h2&gt;
+&lt;p&gt;Finally, two areas that didn&#x27;t fit cleanly into the earlier sections deserve attention.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-14.webp&quot; alt=&quot;Cache admission policies overview&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Eviction gets most of the spotlight, but &lt;strong&gt;admission&lt;&#x2F;strong&gt; matters just as much—especially at scale. Admission decides what enters the cache in the first place, either actively or passively. In large databases, active admission lets you target specific tables for caching, improving performance while cutting unnecessary SSD writes. Passive admission can be viewed as an aggressive form of quick demotion.&lt;&#x2F;p&gt;
+&lt;p&gt;Two well-known heuristic admission policies are &lt;strong&gt;TinyLFU&lt;&#x2F;strong&gt; and &lt;strong&gt;Window-TinyLFU&lt;&#x2F;strong&gt; (used in Rust&#x27;s Moka and Java&#x27;s Caffeine). Still, strong general-purpose admission policies remain surprisingly scarce. Putting a simple Bloom filter in front of LRU, for instance, rejects objects on their first request and admits them only on the second—great for scan resistance, but blind to short-term locality, so it often ends up with a worse miss ratio than plain LRU.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;psiace.me&#x2F;posts&#x2F;caching-for-modern-tiered-storage&#x2F;images&#x2F;figure-15.webp&quot; alt=&quot;Cross-tier caching overview&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Cross-tier caching&lt;&#x2F;strong&gt; is another open area. The move toward FIFO-like algorithms makes it easier to use the same policy across both memory and disk, simplifying maintenance. Yet memory and flash still differ in access characteristics and wear constraints, and a three-tier cache needs coordinated ways to manage hot and warm data across media. Research here is still sparse, making cross-tier coordination one of the most worthwhile problems left to explore.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
         <title>You Don&#x27;t Need the Fucking DevRel</title>
         <published>2024-03-08T00:00:00+00:00</published>
         <updated>2024-03-08T00:00:00+00:00</updated>

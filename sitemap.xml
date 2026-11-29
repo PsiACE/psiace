@@ -56,6 +56,10 @@
         <lastmod>2022-01-23</lastmod>
     </url>
     <url>
+        <loc>https://psiace.me/posts/caching-for-modern-tiered-storage/</loc>
+        <lastmod>2024-07-18</lastmod>
+    </url>
+    <url>
         <loc>https://psiace.me/posts/carpenter-hammer-nail/</loc>
         <lastmod>2026-02-27</lastmod>
     </url>
@@ -182,6 +186,9 @@
     </url>
     <url>
         <loc>https://psiace.me/tags/2023/</loc>
+    </url>
+    <url>
+        <loc>https://psiace.me/tags/2024/</loc>
     </url>
     <url>
         <loc>https://psiace.me/tags/acp/</loc>
@@ -494,6 +501,10 @@
         <lastmod>2022-01-23</lastmod>
     </url>
     <url>
+        <loc>https://psiace.me/zh/posts/caching-for-modern-tiered-storage/</loc>
+        <lastmod>2024-07-18</lastmod>
+    </url>
+    <url>
         <loc>https://psiace.me/zh/posts/carpenter-hammer-nail/</loc>
         <lastmod>2026-02-27</lastmod>
     </url>
@@ -620,6 +631,9 @@
     </url>
     <url>
         <loc>https://psiace.me/zh/tags/2023/</loc>
+    </url>
+    <url>
+        <loc>https://psiace.me/zh/tags/2024/</loc>
     </url>
     <url>
         <loc>https://psiace.me/zh/tags/acp/</loc>
