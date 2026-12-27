@@ -12,7 +12,7 @@ I'm Chojan Shang, building **open, efficient, human-centered agent infra**.
 
 ## ASF & Open Source
 
-- [Apache Software Foundation](https://www.apache.org/): ASF Member, [OpenDAL](https://opendal.apache.org/) & [DataSketches](https://datasketches.apache.org/) PMC, [Libcloud](https://libcloud.apache.org/) Committer, [Maka](https://github.com/apache/maka) Mentor, and contributor across Apache projects.
+- [Apache Software Foundation](https://www.apache.org/): ASF Member, PMC Member of [OpenDAL](https://opendal.apache.org/),  [DataSketches](https://datasketches.apache.org/) & [Libcloud](https://libcloud.apache.org/), [Maka](https://github.com/apache/maka) Mentor, and contributor across Apache projects.
 - [Databend](https://github.com/databendlabs/databend): Cloud-native data warehouse in Rust.
 
 If our work overlaps, feel free to reach out.
